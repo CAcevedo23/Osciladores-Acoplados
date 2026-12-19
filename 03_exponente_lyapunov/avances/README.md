@@ -4,6 +4,6 @@
 - Con 43 kΩ (período 2) y 37 kΩ (período 4): λ = 0.
 - Anillos de 3 y 6 con 43 kΩ y 50 MΩ: λ = 0.
 
-**Falta:** calcularlo a lo largo del barrido de R4 y sobre los CSV de RO.
+**Falta:** calcularlo a lo largo del barrido de R4.
 
 Detalle: [03_lyapunov.md](03_lyapunov.md).

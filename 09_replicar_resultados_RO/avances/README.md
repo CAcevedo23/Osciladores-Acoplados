@@ -10,10 +10,8 @@
 | tres | no oscila ninguno | no oscila ninguno |
 
 - Es una forma de que N = 3 deje de oscilar con Rc bajo, como ve RO. **No explica todo:** no da un borde entre 100 y 300 kΩ ni el oscilador distinto con 200 kΩ.
-- **Cómo comprobarlo:** cuando no oscile, medir con voltímetro la salida y de cada oscilador. Cerca de −12,7 V está trabado; cerca de 0 V la causa es otra. Después, apagar y prender la fuente y ver si vuelve.
+- **Cómo se reconoce:** la salida y se queda cerca de −12,7 V. Si está cerca de 0 V, no oscila por otra causa.
 
 **Antes:** el barrido de Rc con el acoplador corregido se sincroniza en todo 100 kΩ – 1 MΩ; se pierde entre 24,5 y 24,6 MΩ. Un offset de 3 mV en los opamps no explica la falla.
-
-**Falta:** repetir esta tabla con las condiciones exactas de RO.
 
 Detalle: [barrido de Rc](04_barrido_rc.md), [límite 23–25 MΩ](05_limite_sincronizacion.md).

@@ -23,7 +23,7 @@ Cada placa sorteada se partió 100 veces con cargas al azar (±0,3 V en cada con
 2. **Acoplar más fuerte los borra**, y en las redes chicas primero: con 10 MΩ, N = 2 y 3 ya tienen un solo estado, y N = 6 todavía tiene 3 (mediana).
 3. **Los opamps casi no cambian cuántos estados hay.** Sí cambian cuánto se separan los osciladores dentro de cada uno.
 4. **Los componentes dispares no siempre quitan estados.** Con 50 MΩ suelen quitar. Con 10 MΩ, N = 5 ideal tiene uno solo y las placas sorteadas llegan a 10.
-5. **Cada estado es muy repetible:** dentro de un mismo estado, el E/A cambia típicamente menos de 0,0001 entre un arranque y otro. En una placa real, medir siempre los mismos pocos valores de E/A al apagar y encender sería la señal de multiestabilidad.
+5. **Cada estado es muy repetible:** dentro de un mismo estado, el E/A cambia típicamente menos de 0,0001 entre un arranque y otro. Por eso basta el E/A para saber en cuál cayó.
 
 ## N = 5 también tiene una onda
 

@@ -27,7 +27,7 @@ Los TL082 reales no son iguales: cada uno tiene su tensión de **offset**, unos 
 | ambos | 8 | 2 | 0 | 0 | 0 |
 
 - **Con 2 MΩ casi ninguna placa pasa el límite de 0,05, aunque todas van a la misma frecuencia.** El E/A queda cerca de 0,12.
-- Cerca de la mitad de ese error es **nivel medio**: las señales van juntas pero corridas unos milivolts. Al medir con osciloscopio conviene restar la media de cada señal antes de calcular E/A, y anotar las dos cifras.
+- Cerca de la mitad de ese error es **nivel medio**: las señales van juntas pero corridas unos milivolts. Conviene restar la media de cada señal antes de calcular E/A, y anotar las dos cifras.
 - Con 50 MΩ y R4 = 43 kΩ siguen enganchadas 48, 54, 26, 8 y 7 % de las placas (solo offset). Ajustando R4 de cada oscilador para igualar las frecuencias, con resistencias y offsets sorteados, suben a 98, 99, 98, 88 y 94 %.
 - **R de quiebre** (mediana, solo offset): 50, 52, 41, 27 y 28 MΩ para N = 2 a 6. Baja con N igual que con las resistencias (carpeta 10).
 

@@ -8,7 +8,7 @@ unidades. Tambien sirve cualquier CSV cuyas tres primeras columnas sean tiempo (
   --modo xy    CH1 = x, CH2 = y del mismo oscilador: senales y diagrama de fase contra un oscilador simulado
   --modo par   CH1 y CH2 = la misma variable de dos osciladores: cuanto se separan (E/A) medido y simulado
 
-  python3 compara_RO.py ../../07_datos_RO/resultados/csv/Prueba1.CSV --modo xy --R4 43000 -o ../../07_datos_RO/resultados/png/Prueba1.png
+  python3 compara_RO.py Prueba1.CSV --modo xy --R4 43000 -o Prueba1.png
   python3 compara_RO.py par12.CSV --modo par --N 3 --par 1 2 --variable x --Rc 300k --R4 43k,41k,40k -o par12.png
 """
 import argparse

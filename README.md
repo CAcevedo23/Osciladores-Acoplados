@@ -33,8 +33,8 @@ Sobre unos 45 kΩ todos los picos son iguales; entre 38 y 45 kΩ se alternan uno
 → [Barrido de R4](08_barrido_R4/avances/README.md) · [R4 y carga inicial](02_montecarlo_N1_a_N6/avances/README.md#4-efecto-de-r4-sobre-la-carga-inicial-19-12-2026) · [Espacio-tiempo](06_espacio_tiempo_barrido_R4/avances/README.md) · [Exponente de Lyapunov](03_exponente_lyapunov/avances/README.md)
 
 **6. Un oscilador puede quedar trabado, y dos trabados detienen al tercero.**
-Si parte con demasiada carga, sus opamps se saturan y deja de oscilar. Es una explicación posible, aún sin comprobar, de que tres osciladores no oscilen con Rc bajo en las placas.
-→ [Comparación con lo que mide RO](09_replicar_resultados_RO/avances/README.md)
+Si parte con demasiada carga, sus opamps se saturan y deja de oscilar. Con tres osciladores y Rc de hasta 2 MΩ, dos trabados bastan para que no oscile ninguno.
+→ [Osciladores trabados y barrido de Rc](09_replicar_resultados_RO/avances/README.md)
 
 **7. Hay un programa propio miles de veces más rápido que ngspice, con casi los mismos resultados.**
 Coincide con ngspice en 29 de 30 anillos (N = 1 a 30). Esos 30 sumaron 13 horas de ngspice y 4 segundos con el programa propio. No sirve para osciladores trabados, porque no satura los opamps.
@@ -63,9 +63,8 @@ Cada carpeta tiene cuatro partes:
 | [04_conexiones_N1_a_N6](04_conexiones_N1_a_N6) | Las seis formas de conectar los osciladores que pidió JC, con resistencias ideales |
 | [05_limite_ngspice_anillos](05_limite_ngspice_anillos) | Hasta cuántos osciladores en anillo llega ngspice, y un método propio más rápido |
 | [06_espacio_tiempo_barrido_R4](06_espacio_tiempo_barrido_R4) | Cómo cambia el espacio-tiempo al subir R4 |
-| [07_datos_RO](07_datos_RO) | Mediciones de RO en las placas |
 | [08_barrido_R4](08_barrido_R4) | Qué hacen 1 a 6 osciladores al subir R4 |
-| [09_replicar_resultados_RO](09_replicar_resultados_RO) | Intentos de llegar a lo mismo que mide RO |
+| [09_replicar_resultados_RO](09_replicar_resultados_RO) | Simulaciones de 3 osciladores para entender lo que observó RO: barrido de Rc y osciladores trabados |
 | [10_R_quiebre_segun_N](10_R_quiebre_segun_N) | El Rc donde se pierde la sincronía, según cuántos osciladores hay |
 
 ## Cómo correr
