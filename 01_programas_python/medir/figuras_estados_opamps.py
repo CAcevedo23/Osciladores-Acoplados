@@ -55,7 +55,7 @@ def catalogo(tabla, salida):
             a.scatter(*zip(*pos[N]), s=55, c=col, edgecolors="k", linewidths=.6, zorder=2)
             a.text(0, -1.5, f"{p50.get(q, 0):.0f} | {p20.get(q, 0):.0f} %\nE/A " + f"{x[x.patron == q].EA_peor_par.median():.2f}".replace(".", ","), ha="center", va="top", fontsize=7)
             if q == "onda" or (q == "juntos" and N == 2): a.text(0, 1.4 if q == "onda" else 1., q, ha="center", va="bottom")
-            if N == 5 and k == len(L) - 1: a.text(1.7, 0, f"y {len(p50) - len(L)} más,\nsolo con 50 MΩ", va="center", fontsize=7)
+            if N == 5 and k == len(L) - 1: a.text(1.7, 0, f"y {len(p50) - len(L) - 1} más y una onda,\nsolo con 50 MΩ", va="center", fontsize=7)
     fig.text(.02, .965, "Azul y naranja hacen el pico alto en turnos distintos. Debajo: % de arranques con Rc de 50 | 20 MΩ", fontsize=8.5); fig.savefig(os.path.join(salida, "catalogo_patrones.png")); plt.close(fig)
 
 

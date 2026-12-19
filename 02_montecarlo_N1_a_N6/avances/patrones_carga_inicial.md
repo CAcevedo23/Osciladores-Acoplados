@@ -37,8 +37,8 @@ Porcentaje de pares con los picos al revés; 50 % es azar puro.
 
 1000 arranques al azar (±0,3 V en cada condensador) por N y por Rc.
 
-1. **Los estados finales son pocos y siempre los mismos:** 2 para N = 2 y 3, 4 para N = 4, 16 para N = 5, y 8 más la onda para N = 6. La carga inicial solo elige cuál.
-2. **Cada patrón tiene su E/A.** Con componentes ideales, medir E/A por par permite reconocer el patrón. La onda de N = 6 se distingue sola (1,08).
+1. **Los estados finales son pocos y siempre los mismos:** 2 para N = 2 y 3, 4 para N = 4, 16 más una onda para N = 5, y 8 más la onda para N = 6. (En N = 2, 3, 4 y 6 se cuentan como uno los que son iguales por simetría.) La carga inicial solo elige cuál.
+2. **Cada patrón tiene su E/A.** Con componentes ideales, medir E/A por par permite reconocer el patrón. La onda se distingue sola: 1,08 en N = 6 y más de 1 en N = 5.
 3. **Al acoplar más fuerte desaparecen primero los que están solos.** Un oscilador al revés entre dos vecinos del otro turno se corrige; un bloque de vecinos al revés aguanta más. En N = 4, uno solo baja de 46 % (50 MΩ) a 0 % (20 MΩ), y dos juntos, de 27 a 19 %.
 4. **N = 3 se arregla entero con 20 MΩ:** en un triángulo el que va al revés siempre está solo.
 5. **Con 5 MΩ o menos** todos terminan juntos, salvo la onda de N = 6, que sigue en 8 a 13 % de los arranques.

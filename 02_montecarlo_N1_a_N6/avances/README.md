@@ -81,7 +81,7 @@ Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los
 
 ![Catálogo de patrones](../resultados/png/estados_iniciales/catalogo_patrones.png)
 
-- Los estados finales son pocos y cada uno tiene su E/A: 2 patrones para N = 2 y 3, 4 para N = 4, 16 para N = 5, y 8 más una onda para N = 6. La carga inicial solo elige cuál.
+- Los estados finales son pocos y cada uno tiene su E/A: 2 patrones para N = 2 y 3, 4 para N = 4, 16 más una onda para N = 5, y 8 más una onda para N = 6. La carga inicial solo elige cuál.
 - Un oscilador al revés que está solo se corrige al acoplar más fuerte; un bloque de vecinos al revés aguanta más.
 - Simular cada oscilador solo ya predice con 50 MΩ si un par quedará al revés, en 82 a 93 % de los casos.
 
@@ -97,7 +97,17 @@ Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los
 
 [Detalle y tablas](montecarlo_opamps.md)
 
-## 7. Antes
+## 7. Multiestabilidad en placas con componentes reales (19-12-2026)
+
+![Estados por placa](../resultados/png/multiestabilidad/multiestabilidad.png)
+
+- **Una misma placa puede terminar en varios estados según la carga inicial**, también con resistencias y opamps sorteados: con 50 MΩ, 68 de 75 placas tienen más de uno.
+- El número de estados crece con N (2 a unos 20 con 50 MΩ) y baja al acoplar más fuerte.
+- ngspice llega a los cuatro estados de una misma placa de N = 4 cambiando solo la carga.
+
+[Detalle y tablas](multiestabilidad.md)
+
+## 8. Antes
 
 - [Monte Carlo a 50 MΩ](10_montecarlo.md): sin ajustar R4, casi ninguna placa se sincroniza.
 - [Monte Carlo a 2 MΩ, 200 placas](sincronizacion_Rc_2M.md): pasan por peor par 72, 64, 45, 24 y 25 % (N = 2 a 6).
@@ -116,4 +126,5 @@ python3 compara_ic.py --salida ../../02_montecarlo_N1_a_N6/circuitos/cir/condici
 python3 pares_dominantes.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/pares
 python3 estados_iniciales.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/estados_iniciales
 python3 mc_opamps.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/opamps
+python3 multiestabilidad.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/multiestabilidad
 ```

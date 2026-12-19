@@ -24,6 +24,7 @@ import compara_arranques as ca
 
 T = {2: 2.0, 5: 2.0, 10: 3.0, 20: 4.0, 50: 6.0}
 ORDEN = {3: [0, 1, 2], 4: [0, 1, 3, 2], 6: [0, 1, 2, 3, 4, 5]}                # recorrido del anillo
+VUELTA = {**ORDEN, 5: [0, 1, 3, 2]}                                             # en N = 5 la onda recorre el lazo de cuatro
 
 
 def ideal(N, Rc):
@@ -62,7 +63,7 @@ def corre(N, Rc, X0, placas=None, Tt=None):
     for b in range(B):
         if not vivo[b].all(): salida.append((f"trabados_{N - vivo[b].sum()}", 0, np.nan, np.zeros(N))); continue
         d, s = fases(t, X[:, [b]], f[b]); d, s = d[0], s[0]
-        onda = int(round(envuelve(np.diff(s[ORDEN[N] + [ORDEN[N][0]]])).sum() / 2 / np.pi)) if N in ORDEN else 0
+        onda = int(round(envuelve(np.diff(s[VUELTA[N] + [VUELTA[N][0]]])).sum() / 2 / np.pi)) if N in VUELTA else 0
         if N in ORDEN:                                         # se recorre el anillo vecino a vecino, para que un atraso no se confunda con un cambio de pico
             o = ORDEN[N]; r = np.zeros(N, int)
             for a, c in zip(o[:-1], o[1:]): r[c] = r[a] ^ int(abs(envuelve(d[c] - d[a])) > np.pi / 2)

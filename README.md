@@ -37,5 +37,6 @@ ngspice se corre desde la carpeta del circuito, porque cada `.cir` busca `models
 - **E/A**: distancia media entre dos osciladores dividida por la amplitud. Bajo 0,05 se cuentan como sincronizados.
 - **Peor par**: una placa pasa solo si todos sus pares conectados están bajo 0,05. El promedio esconde a los pares que fallan.
 - **Placa**: un sorteo de resistencias al 1 % (3 sigma). La placa k usa siempre la semilla k.
+- **Multiestabilidad**: el mismo circuito, con los mismos componentes, puede terminar en varios estados. La carga inicial elige en cuál.
 - **JC** y **RO**: abreviaturas de las personas del proyecto. JC pidió cómo conectar los osciladores y RO mide en las placas.
 - **R4**: resistencia de control de cada oscilador. **Rc**: resistencia de acoplamiento; más baja acopla más fuerte.
