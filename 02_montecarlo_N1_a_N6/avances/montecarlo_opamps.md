@@ -52,7 +52,7 @@ Con offsets en el modelo Boyle del TL082, en un oscilador (4 sorteos) y en redes
 ## Límites
 
 - Solo se sortea el offset. No entran el ancho de banda, la corriente de entrada ni la temperatura.
-- Falta medir el offset de los TL082 de las placas. Es una medida rápida y fijaría el sigma real.
+- El sigma de 5 mV es un supuesto, no una medición de las placas.
 
 ```
 cd 01_programas_python/experimentos

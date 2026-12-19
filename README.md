@@ -1,8 +1,8 @@
 # Osciladores de Rössler acoplados
 
-Simulación del circuito de Heagy, Carroll y Pecora (1994) con 1 a 6 osciladores y en anillos grandes, en ngspice y con un programa propio, para compararla con las placas reales.
+Simulación del circuito de Heagy, Carroll y Pecora (1994) con 1 a 6 osciladores y en anillos grandes, en ngspice y con un programa propio.
 
-> Todo lo que sigue sale de **simulaciones**. Todavía no hay mediciones de las placas reales en el repositorio. El significado de E/A, Rc, R4 y otras palabras está en el [glosario](#palabras-que-se-repiten--glosario).
+> Este repositorio es la parte de **simulación** del proyecto: todo lo que sigue sale de simulaciones. La parte experimental la lleva RO, con hasta 6 osciladores en las placas actuales. El significado de E/A, Rc, R4 y otras palabras está en el [glosario](#palabras-que-se-repiten--glosario).
 
 ## Lo más importante
 
@@ -21,7 +21,7 @@ El Rc donde se pierde la frecuencia común baja de 46 MΩ (N = 2) a 20 MΩ (N = 
 ![R de quiebre según N](10_R_quiebre_segun_N/resultados/png/r_quiebre_vs_N.png)
 
 **3. El offset de los opamps separa a los osciladores más que las resistencias al 1 %.**
-Con Rc = 2 MΩ el error E/A sube de 0,03 a 0,12, aunque todos siguen a la misma frecuencia. Cerca de la mitad es solo un corrimiento del nivel medio. Supone offsets de 5 mV; falta medir los de las placas.
+Con Rc = 2 MΩ el error E/A sube de 0,03 a 0,12, aunque todos siguen a la misma frecuencia. Cerca de la mitad es solo un corrimiento del nivel medio. Supone offsets de 5 mV; con 1 mV o menos el efecto es chico.
 → [Monte Carlo de opamps](02_montecarlo_N1_a_N6/avances/montecarlo_opamps.md)
 
 **4. Los pares que se sincronizan bien no arrastran a los demás.**
@@ -42,8 +42,8 @@ Coincide con ngspice en 29 de 30 anillos (N = 1 a 30). Esos 30 sumaron 13 horas 
 
 ## Qué falta
 
-- Comparar con mediciones de las placas reales de RO.
-- Medir el offset de los TL082 y sortear también los condensadores.
+- Sortear también los condensadores.
+- Calcular el exponente de Lyapunov a lo largo del barrido de R4.
 - Anillos de 31 a 50 en ngspice, para completar la comparación.
 
 ## Carpetas

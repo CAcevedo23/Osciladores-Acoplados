@@ -115,7 +115,6 @@ Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los
 ## Qué falta
 
 - Sortear también los condensadores.
-- Medir el offset de los TL082 de las placas, para usar el sigma real.
 
 ## Cómo repetirlo
 
