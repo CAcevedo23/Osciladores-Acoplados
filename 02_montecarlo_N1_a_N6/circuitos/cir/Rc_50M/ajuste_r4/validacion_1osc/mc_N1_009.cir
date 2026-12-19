@@ -1,0 +1,106 @@
+* Anillo de 1 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=ring acoplador=fixed R4=42771 Rc=50Meg seed=1 alimentacion=+-9 V
+* Monte Carlo: tolerancia 1 % (3 sigma) en todas las resistencias fijas, R4 fija, mc_seed=9
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=42771   $ resistencia de control (si es igual en todos)
+.param Rcval=50Meg   $ resistencia de acoplamiento
+V1 V+ 0 9
+V2 0 V- 9
+
+* ---------------- oscilador 1  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 199373
+R2_1 nx_1 z1 100074
+R3_1 x1 nx_1 2.00862e+06
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 10051.2
+R4_1 ninv_1 y1 {R4val}
+R6_1 inv_1 ninv_1 10039.4
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100016
+R13_1 y1 ny_1 5.00549e+06
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 9991.84
+R9_1 nd_1 0 67704.2
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 149768
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 100315
+R12_1 z1 nz_1 100083
+C3_1 z1 nz_1 1n
+
+.include ../../../../../../models.lib
+.ic V(x1)=0.0634 V(y1)=0.1347 V(z1)=0.1000 V(nx_1)=0 V(ny_1)=0 V(nz_1)=0
+.tran 10u 4 0.72 10u
+.save v(x1) v(y1) v(z1)
+.control
+set nomoremode
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+set lista = ( 50Meg )
+let tini = 0.8
+let tfin = 3.996
+echo "=== Resumen: 1 oscilador, barrido de Rcval ===" > mc_N1_009_resumen.txt
+set tabla = ( )
+let corrida = 0
+foreach valor $lista
+  alterparam Rcval = $valor
+  reset
+  if corrida > 0
+    destroy all
+  end
+  run
+  let corrida = corrida + 1
+  meas tran ta when v(x1)=0 rise=2 td=$&tini
+  meas tran tb when v(x1)=0 rise=102 td=$&tini
+  let f1 = 100/(tb-ta)
+  meas tran xmax max v(x1) from=$&tini to=$&tfin
+  meas tran xmin min v(x1) from=$&tini to=$&tfin
+  meas tran ymax max v(y1) from=$&tini to=$&tfin
+  meas tran zmax max v(z1) from=$&tini to=$&tfin
+  echo
+  echo "------------- Rcval = $valor -------------"
+  echo "Frecuencia (Hz):" $&f1
+  echo "x entre" $&xmin "y" $&xmax "V;  max y =" $&ymax "V;  max z =" $&zmax "V"
+  echo "Rcval=$valor  f=$&f1  xmin=$&xmin  xmax=$&xmax  ymax=$&ymax  zmax=$&zmax" >> mc_N1_009_resumen.txt
+  set tabla = ( $tabla "Rcval=$valor  f=$&f1  xmax=$&xmax  zmax=$&zmax" )
+end
+echo
+echo "=============== RESUMEN (tambien en mc_N1_009_resumen.txt) ==============="
+foreach fila $tabla
+  echo $fila
+end
+
+* ---- datos: solo los últimos 0.1 s, a paso uniforme
+set ptran = $curplot
+linearize v(x1) v(y1) v(z1)
+set plin = $curplot
+let dtl = time[1] - time[0]
+let n2 = length(time) - 1
+let n1 = n2 - floor(0.1/dtl)
+set i1 = "$&n1"
+set i2 = "$&n2"
+setplot new
+let tiempo = {$plin}.time[{$i1},{$i2}]
+let x1 = {$plin}.v(x1)[{$i1},{$i2}]
+let y1 = {$plin}.v(y1)[{$i1},{$i2}]
+let z1 = {$plin}.v(z1)[{$i1},{$i2}]
+setscale tiempo
+wrdata mc_N1_009.dat x1 y1 z1
+setplot $ptran
+
+if $?batchmode
+  echo "(modo batch: sin graficos)"
+else
+  let tw = tfin - 0.01
+  plot v(x1) v(y1) v(z1) xlimit $&tw $&tfin title 'x, y, z: ultimos 10 ms'
+  plot v(y1) vs v(x1) retraceplot title 'Diagrama de fase x-y'
+end
+.endc
+.end

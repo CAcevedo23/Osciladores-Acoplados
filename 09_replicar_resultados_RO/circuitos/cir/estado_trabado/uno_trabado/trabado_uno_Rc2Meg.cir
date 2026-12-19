@@ -1,0 +1,136 @@
+* Red de 3 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=1-2,1-3,2-3 acoplador=fixed R4=43k,41k,40k Rc=2Meg,2Meg,2Meg seed=1 alimentacion=+-15 V
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=43k   $ resistencia de control (si es igual en todos)
+.param Rcval=2Meg   $ resistencia de acoplamiento
+V1 V+ 0 15
+V2 0 V- 15
+
+* ---------------- oscilador 1  (R4 = 43k, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 200k
+R2_1 nx_1 z1 100k
+R3_1 x1 nx_1 2000k
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 10k
+R4_1 ninv_1 y1 43k
+R6_1 inv_1 ninv_1 10k
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100k
+R13_1 y1 ny_1 5000k
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 10k
+R9_1 nd_1 0 68k
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 150k
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 100k
+R12_1 z1 nz_1 100k
+C3_1 z1 nz_1 1n
+XUc_1_2 cp_1_2 cm_1_2 V+ V- c_1_2 TL082
+Rca_1_2 cm_1_2 y1 1k
+Rcf_1_2 c_1_2 cm_1_2 1k
+Rcb_1_2 cp_1_2 y2 1k
+Rcg_1_2 cp_1_2 0 1k
+XUc_1_3 cp_1_3 cm_1_3 V+ V- c_1_3 TL082
+Rca_1_3 cm_1_3 y1 1k
+Rcf_1_3 c_1_3 cm_1_3 1k
+Rcb_1_3 cp_1_3 y3 1k
+Rcg_1_3 cp_1_3 0 1k
+XUs_1 0 ns_1 V+ V- s_1 TL082
+Rsf_1 s_1 ns_1 1k
+Rs_1_2 ns_1 c_1_2 1k
+Rs_1_3 ns_1 c_1_3 1k
+Rcoup_1 ny_1 s_1 {Rcval}
+
+* ---------------- oscilador 2  (R4 = 41k, Rc = {Rcval}) ----------------
+XUx_2 0 nx_2 V+ V- x2 TL082
+R1_2 nx_2 y2 200k
+R2_2 nx_2 z2 100k
+R3_2 x2 nx_2 2000k
+C1_2 x2 nx_2 1n
+XU8_2 0 ninv_2 V+ V- inv_2 TL082
+R5_2 ninv_2 x2 10k
+R4_2 ninv_2 y2 41k
+R6_2 inv_2 ninv_2 10k
+XUy_2 0 ny_2 V+ V- y2 TL082
+R7_2 ny_2 inv_2 100k
+R13_2 y2 ny_2 5000k
+C2_2 y2 ny_2 1n
+R8_2 x2 nd_2 10k
+R9_2 nd_2 0 68k
+D1_2 nd_2 ng_2 1N4148
+XU4_2 0 ng_2 V+ V- g_2 TL082
+R10_2 g_2 ng_2 150k
+XUz_2 0 nz_2 V+ V- z2 TL082
+R11_2 nz_2 g_2 100k
+R12_2 z2 nz_2 100k
+C3_2 z2 nz_2 1n
+XUc_2_1 cp_2_1 cm_2_1 V+ V- c_2_1 TL082
+Rca_2_1 cm_2_1 y2 1k
+Rcf_2_1 c_2_1 cm_2_1 1k
+Rcb_2_1 cp_2_1 y1 1k
+Rcg_2_1 cp_2_1 0 1k
+XUc_2_3 cp_2_3 cm_2_3 V+ V- c_2_3 TL082
+Rca_2_3 cm_2_3 y2 1k
+Rcf_2_3 c_2_3 cm_2_3 1k
+Rcb_2_3 cp_2_3 y3 1k
+Rcg_2_3 cp_2_3 0 1k
+XUs_2 0 ns_2 V+ V- s_2 TL082
+Rsf_2 s_2 ns_2 1k
+Rs_2_1 ns_2 c_2_1 1k
+Rs_2_3 ns_2 c_2_3 1k
+Rcoup_2 ny_2 s_2 {Rcval}
+
+* ---------------- oscilador 3  (R4 = 40k, Rc = {Rcval}) ----------------
+XUx_3 0 nx_3 V+ V- x3 TL082
+R1_3 nx_3 y3 200k
+R2_3 nx_3 z3 100k
+R3_3 x3 nx_3 2000k
+C1_3 x3 nx_3 1n
+XU8_3 0 ninv_3 V+ V- inv_3 TL082
+R5_3 ninv_3 x3 10k
+R4_3 ninv_3 y3 40k
+R6_3 inv_3 ninv_3 10k
+XUy_3 0 ny_3 V+ V- y3 TL082
+R7_3 ny_3 inv_3 100k
+R13_3 y3 ny_3 5000k
+C2_3 y3 ny_3 1n
+R8_3 x3 nd_3 10k
+R9_3 nd_3 0 68k
+D1_3 nd_3 ng_3 1N4148
+XU4_3 0 ng_3 V+ V- g_3 TL082
+R10_3 g_3 ng_3 150k
+XUz_3 0 nz_3 V+ V- z3 TL082
+R11_3 nz_3 g_3 100k
+R12_3 z3 nz_3 100k
+C3_3 z3 nz_3 1n
+XUc_3_1 cp_3_1 cm_3_1 V+ V- c_3_1 TL082
+Rca_3_1 cm_3_1 y3 1k
+Rcf_3_1 c_3_1 cm_3_1 1k
+Rcb_3_1 cp_3_1 y1 1k
+Rcg_3_1 cp_3_1 0 1k
+XUc_3_2 cp_3_2 cm_3_2 V+ V- c_3_2 TL082
+Rca_3_2 cm_3_2 y3 1k
+Rcf_3_2 c_3_2 cm_3_2 1k
+Rcb_3_2 cp_3_2 y2 1k
+Rcg_3_2 cp_3_2 0 1k
+XUs_3 0 ns_3 V+ V- s_3 TL082
+Rsf_3 s_3 ns_3 1k
+Rs_3_1 ns_3 c_3_1 1k
+Rs_3_2 ns_3 c_3_2 1k
+Rcoup_3 ny_3 s_3 {Rcval}
+
+.include ../../../../../models.lib
+.ic V(x1)=0.6 V(y1)=-4 V(z1)=1.6 V(nx_1)=0 V(ny_1)=0 V(nz_1)=0
+.ic V(x2)=0.1264 V(y2)=0.0755 V(z2)=0.1000 V(nx_2)=0 V(ny_2)=0 V(nz_2)=0
+.ic V(x3)=0.0995 V(y3)=0.0949 V(z3)=0.1000 V(nx_3)=0 V(ny_3)=0 V(nz_3)=0
+.tran 20u 0.3 0 10u
+.save v(x1) v(y1) v(z1) v(x2) v(y2) v(z2) v(x3) v(y3) v(z3)
+.options klu
+.end

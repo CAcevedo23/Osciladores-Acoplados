@@ -1,0 +1,46 @@
+* Ejemplo para lyapunov.py: oscilador individual con R4 = 35.5k, 2 s simulados.
+* Oscilador de Rössler individual (osc1 de roessler_with_coupler2.asc, sin red de acoplamiento)
+* Heagy, Carroll, Pecora (1994). R4 = resistencia de control.
+.param R4val=35.5k
+V1 V+ 0 9
+V2 0 V- 9
+* --- integrador x
+XUx 0 nx V+ V- x TL082
+R1 nx y 200k
+R2 nx z 100k
+R3 x nx 2000k
+C1 x nx 1n
+* --- inversor -(x + 10k/R4 * y)
+XU8 0 ninv V+ V- inv TL082
+R5 ninv x 10k
+R4 y ninv {R4val}
+R6 inv ninv 10k
+* --- integrador y
+XUy 0 ny V+ V- y TL082
+R7 ny inv 100k
+R13 y ny 5000k
+C2 y ny 1n
+* --- no linealidad (diodo) y integrador z
+R8 x nd 10k
+R9 nd 0 68k
+D1 nd ng 1N4148
+XU4 0 ng V+ V- g TL082
+R10 g ng 150k
+XUz 0 nz V+ V- z TL082
+R11 nz g 100k
+R12 z nz 100k
+C3 z nz 1n
+.include ../../../models.lib
+* nx, ny, nz (entradas de los integradores) en 0 V para que el capacitor arranque con la tensión indicada
+.ic V(x)=0.1 V(y)=0.1 V(z)=0.1 V(nx)=0 V(ny)=0 V(nz)=0
+.tran 10u 2 0.05 10u
+.control
+* Ejecuta y guarda t, x, y, z en texto (una columna por vector)
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+run
+wrdata lyap_r35_5k.dat v(x) v(y) v(z)
+* En modo interactivo: plot v(y) vs v(x)
+.endc
+.end

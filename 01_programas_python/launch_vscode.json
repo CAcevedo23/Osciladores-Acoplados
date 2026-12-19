@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Lyapunov: validar con Rössler matemático",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/01_programas_python/medir/lyapunov.py",
+      "args": ["--test"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Lyapunov: archivo .dat abierto en el editor",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/01_programas_python/medir/lyapunov.py",
+      "args": ["${file}"],
+      "cwd": "${fileDirname}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Espacio-temporal: archivo .dat abierto en el editor",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/01_programas_python/medir/analyze_st.py",
+      "args": ["${file}", "--skip", "0.2", "-o", "${fileDirname}/${fileBasenameNoExtension}"],
+      "cwd": "${fileDirname}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Lyapunov: ejemplo caótico (01_un_oscilador/lyap_r35_5k.dat)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/01_programas_python/medir/lyapunov.py",
+      "args": ["lyap_r35_5k.dat", "--titulo", "1 oscilador, R4 = 35,5k"],
+      "cwd": "${workspaceFolder}/03_exponente_lyapunov/circuitos/cir", "console": "integratedTerminal"
+    }
+  ]
+}

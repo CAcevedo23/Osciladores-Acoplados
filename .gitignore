@@ -1,0 +1,14 @@
+# salidas de simulacion: se vuelven a generar
+*.dat
+*.raw
+*.out
+*.log
+*.tmp
+_klu_*.cir
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+# entornos y sistema
+.DS_Store
+Thumbs.db

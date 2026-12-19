@@ -1,0 +1,250 @@
+* Red de 6 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=1-2,2-3,3-4,4-5,5-6,6-1 acoplador=fixed R4=43k,43k,43k,43k,43k,43k Rc=50Meg,50Meg,50Meg,50Meg,50Meg,50Meg seed=1 alimentacion=+-9 V
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=43k   $ resistencia de control (si es igual en todos)
+.param Rcval=50Meg   $ resistencia de acoplamiento
+V1 V+ 0 9
+V2 0 V- 9
+
+* ---------------- oscilador 1  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 200k
+R2_1 nx_1 z1 100k
+R3_1 x1 nx_1 2000k
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 10k
+R4_1 ninv_1 y1 {R4val}
+R6_1 inv_1 ninv_1 10k
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100k
+R13_1 y1 ny_1 5000k
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 10k
+R9_1 nd_1 0 68k
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 150k
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 100k
+R12_1 z1 nz_1 100k
+C3_1 z1 nz_1 1n
+XUc_1_2 cp_1_2 cm_1_2 V+ V- c_1_2 TL082
+Rca_1_2 cm_1_2 y1 1k
+Rcf_1_2 c_1_2 cm_1_2 1k
+Rcb_1_2 cp_1_2 y2 1k
+Rcg_1_2 cp_1_2 0 1k
+XUc_1_6 cp_1_6 cm_1_6 V+ V- c_1_6 TL082
+Rca_1_6 cm_1_6 y1 1k
+Rcf_1_6 c_1_6 cm_1_6 1k
+Rcb_1_6 cp_1_6 y6 1k
+Rcg_1_6 cp_1_6 0 1k
+XUs_1 0 ns_1 V+ V- s_1 TL082
+Rsf_1 s_1 ns_1 1k
+Rs_1_2 ns_1 c_1_2 1k
+Rs_1_6 ns_1 c_1_6 1k
+Rcoup_1 ny_1 s_1 {Rcval}
+
+* ---------------- oscilador 2  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_2 0 nx_2 V+ V- x2 TL082
+R1_2 nx_2 y2 200k
+R2_2 nx_2 z2 100k
+R3_2 x2 nx_2 2000k
+C1_2 x2 nx_2 1n
+XU8_2 0 ninv_2 V+ V- inv_2 TL082
+R5_2 ninv_2 x2 10k
+R4_2 ninv_2 y2 {R4val}
+R6_2 inv_2 ninv_2 10k
+XUy_2 0 ny_2 V+ V- y2 TL082
+R7_2 ny_2 inv_2 100k
+R13_2 y2 ny_2 5000k
+C2_2 y2 ny_2 1n
+R8_2 x2 nd_2 10k
+R9_2 nd_2 0 68k
+D1_2 nd_2 ng_2 1N4148
+XU4_2 0 ng_2 V+ V- g_2 TL082
+R10_2 g_2 ng_2 150k
+XUz_2 0 nz_2 V+ V- z2 TL082
+R11_2 nz_2 g_2 100k
+R12_2 z2 nz_2 100k
+C3_2 z2 nz_2 1n
+XUc_2_1 cp_2_1 cm_2_1 V+ V- c_2_1 TL082
+Rca_2_1 cm_2_1 y2 1k
+Rcf_2_1 c_2_1 cm_2_1 1k
+Rcb_2_1 cp_2_1 y1 1k
+Rcg_2_1 cp_2_1 0 1k
+XUc_2_3 cp_2_3 cm_2_3 V+ V- c_2_3 TL082
+Rca_2_3 cm_2_3 y2 1k
+Rcf_2_3 c_2_3 cm_2_3 1k
+Rcb_2_3 cp_2_3 y3 1k
+Rcg_2_3 cp_2_3 0 1k
+XUs_2 0 ns_2 V+ V- s_2 TL082
+Rsf_2 s_2 ns_2 1k
+Rs_2_1 ns_2 c_2_1 1k
+Rs_2_3 ns_2 c_2_3 1k
+Rcoup_2 ny_2 s_2 {Rcval}
+
+* ---------------- oscilador 3  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_3 0 nx_3 V+ V- x3 TL082
+R1_3 nx_3 y3 200k
+R2_3 nx_3 z3 100k
+R3_3 x3 nx_3 2000k
+C1_3 x3 nx_3 1n
+XU8_3 0 ninv_3 V+ V- inv_3 TL082
+R5_3 ninv_3 x3 10k
+R4_3 ninv_3 y3 {R4val}
+R6_3 inv_3 ninv_3 10k
+XUy_3 0 ny_3 V+ V- y3 TL082
+R7_3 ny_3 inv_3 100k
+R13_3 y3 ny_3 5000k
+C2_3 y3 ny_3 1n
+R8_3 x3 nd_3 10k
+R9_3 nd_3 0 68k
+D1_3 nd_3 ng_3 1N4148
+XU4_3 0 ng_3 V+ V- g_3 TL082
+R10_3 g_3 ng_3 150k
+XUz_3 0 nz_3 V+ V- z3 TL082
+R11_3 nz_3 g_3 100k
+R12_3 z3 nz_3 100k
+C3_3 z3 nz_3 1n
+XUc_3_2 cp_3_2 cm_3_2 V+ V- c_3_2 TL082
+Rca_3_2 cm_3_2 y3 1k
+Rcf_3_2 c_3_2 cm_3_2 1k
+Rcb_3_2 cp_3_2 y2 1k
+Rcg_3_2 cp_3_2 0 1k
+XUc_3_4 cp_3_4 cm_3_4 V+ V- c_3_4 TL082
+Rca_3_4 cm_3_4 y3 1k
+Rcf_3_4 c_3_4 cm_3_4 1k
+Rcb_3_4 cp_3_4 y4 1k
+Rcg_3_4 cp_3_4 0 1k
+XUs_3 0 ns_3 V+ V- s_3 TL082
+Rsf_3 s_3 ns_3 1k
+Rs_3_2 ns_3 c_3_2 1k
+Rs_3_4 ns_3 c_3_4 1k
+Rcoup_3 ny_3 s_3 {Rcval}
+
+* ---------------- oscilador 4  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_4 0 nx_4 V+ V- x4 TL082
+R1_4 nx_4 y4 200k
+R2_4 nx_4 z4 100k
+R3_4 x4 nx_4 2000k
+C1_4 x4 nx_4 1n
+XU8_4 0 ninv_4 V+ V- inv_4 TL082
+R5_4 ninv_4 x4 10k
+R4_4 ninv_4 y4 {R4val}
+R6_4 inv_4 ninv_4 10k
+XUy_4 0 ny_4 V+ V- y4 TL082
+R7_4 ny_4 inv_4 100k
+R13_4 y4 ny_4 5000k
+C2_4 y4 ny_4 1n
+R8_4 x4 nd_4 10k
+R9_4 nd_4 0 68k
+D1_4 nd_4 ng_4 1N4148
+XU4_4 0 ng_4 V+ V- g_4 TL082
+R10_4 g_4 ng_4 150k
+XUz_4 0 nz_4 V+ V- z4 TL082
+R11_4 nz_4 g_4 100k
+R12_4 z4 nz_4 100k
+C3_4 z4 nz_4 1n
+XUc_4_3 cp_4_3 cm_4_3 V+ V- c_4_3 TL082
+Rca_4_3 cm_4_3 y4 1k
+Rcf_4_3 c_4_3 cm_4_3 1k
+Rcb_4_3 cp_4_3 y3 1k
+Rcg_4_3 cp_4_3 0 1k
+XUc_4_5 cp_4_5 cm_4_5 V+ V- c_4_5 TL082
+Rca_4_5 cm_4_5 y4 1k
+Rcf_4_5 c_4_5 cm_4_5 1k
+Rcb_4_5 cp_4_5 y5 1k
+Rcg_4_5 cp_4_5 0 1k
+XUs_4 0 ns_4 V+ V- s_4 TL082
+Rsf_4 s_4 ns_4 1k
+Rs_4_3 ns_4 c_4_3 1k
+Rs_4_5 ns_4 c_4_5 1k
+Rcoup_4 ny_4 s_4 {Rcval}
+
+* ---------------- oscilador 5  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_5 0 nx_5 V+ V- x5 TL082
+R1_5 nx_5 y5 200k
+R2_5 nx_5 z5 100k
+R3_5 x5 nx_5 2000k
+C1_5 x5 nx_5 1n
+XU8_5 0 ninv_5 V+ V- inv_5 TL082
+R5_5 ninv_5 x5 10k
+R4_5 ninv_5 y5 {R4val}
+R6_5 inv_5 ninv_5 10k
+XUy_5 0 ny_5 V+ V- y5 TL082
+R7_5 ny_5 inv_5 100k
+R13_5 y5 ny_5 5000k
+C2_5 y5 ny_5 1n
+R8_5 x5 nd_5 10k
+R9_5 nd_5 0 68k
+D1_5 nd_5 ng_5 1N4148
+XU4_5 0 ng_5 V+ V- g_5 TL082
+R10_5 g_5 ng_5 150k
+XUz_5 0 nz_5 V+ V- z5 TL082
+R11_5 nz_5 g_5 100k
+R12_5 z5 nz_5 100k
+C3_5 z5 nz_5 1n
+XUc_5_4 cp_5_4 cm_5_4 V+ V- c_5_4 TL082
+Rca_5_4 cm_5_4 y5 1k
+Rcf_5_4 c_5_4 cm_5_4 1k
+Rcb_5_4 cp_5_4 y4 1k
+Rcg_5_4 cp_5_4 0 1k
+XUc_5_6 cp_5_6 cm_5_6 V+ V- c_5_6 TL082
+Rca_5_6 cm_5_6 y5 1k
+Rcf_5_6 c_5_6 cm_5_6 1k
+Rcb_5_6 cp_5_6 y6 1k
+Rcg_5_6 cp_5_6 0 1k
+XUs_5 0 ns_5 V+ V- s_5 TL082
+Rsf_5 s_5 ns_5 1k
+Rs_5_4 ns_5 c_5_4 1k
+Rs_5_6 ns_5 c_5_6 1k
+Rcoup_5 ny_5 s_5 {Rcval}
+
+* ---------------- oscilador 6  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_6 0 nx_6 V+ V- x6 TL082
+R1_6 nx_6 y6 200k
+R2_6 nx_6 z6 100k
+R3_6 x6 nx_6 2000k
+C1_6 x6 nx_6 1n
+XU8_6 0 ninv_6 V+ V- inv_6 TL082
+R5_6 ninv_6 x6 10k
+R4_6 ninv_6 y6 {R4val}
+R6_6 inv_6 ninv_6 10k
+XUy_6 0 ny_6 V+ V- y6 TL082
+R7_6 ny_6 inv_6 100k
+R13_6 y6 ny_6 5000k
+C2_6 y6 ny_6 1n
+R8_6 x6 nd_6 10k
+R9_6 nd_6 0 68k
+D1_6 nd_6 ng_6 1N4148
+XU4_6 0 ng_6 V+ V- g_6 TL082
+R10_6 g_6 ng_6 150k
+XUz_6 0 nz_6 V+ V- z6 TL082
+R11_6 nz_6 g_6 100k
+R12_6 z6 nz_6 100k
+C3_6 z6 nz_6 1n
+XUc_6_5 cp_6_5 cm_6_5 V+ V- c_6_5 TL082
+Rca_6_5 cm_6_5 y6 1k
+Rcf_6_5 c_6_5 cm_6_5 1k
+Rcb_6_5 cp_6_5 y5 1k
+Rcg_6_5 cp_6_5 0 1k
+XUc_6_1 cp_6_1 cm_6_1 V+ V- c_6_1 TL082
+Rca_6_1 cm_6_1 y6 1k
+Rcf_6_1 c_6_1 cm_6_1 1k
+Rcb_6_1 cp_6_1 y1 1k
+Rcg_6_1 cp_6_1 0 1k
+XUs_6 0 ns_6 V+ V- s_6 TL082
+Rsf_6 s_6 ns_6 1k
+Rs_6_5 ns_6 c_6_5 1k
+Rs_6_1 ns_6 c_6_1 1k
+Rcoup_6 ny_6 s_6 {Rcval}
+
+.include ../../../../../models.lib
+.tran 20u 1.5 0 10u
+.save v(x1) v(y1) v(z1) v(x2) v(y2) v(z2) v(x3) v(y3) v(z3) v(x4) v(y4) v(z4) v(x5) v(y5) v(z5) v(x6) v(y6) v(z6)
+.options klu
+.end

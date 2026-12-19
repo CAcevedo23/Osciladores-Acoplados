@@ -1,0 +1,109 @@
+--- a/src/spicelib/analysis/cktfbran.c
++++ b/src/spicelib/analysis/cktfbran.c
+@@ -14,6 +14,9 @@
+ #include "ngspice/ngspice.h"
+ #include "ngspice/cktdefs.h"
+ #include "ngspice/devdefs.h"
++#include "ngspice/sperror.h"
++#include "ngspice/hash.h"
++#include "../devices/vsrc/vsrcdefs.h"
+ 
+ 
+ 
+@@ -23,6 +26,23 @@
+     int i;
+     int j;
+ 
++    /* atajo: fuente de tension buscada en la tabla por nombre en vez de recorrer todas */
++    {
++        GENinstance *g = (GENinstance *) nghash_find(ckt->DEVnameHash, name);
++        static int vtype = -2;
++        if (vtype == -2) vtype = CKTtypelook("Vsource");
++        if (g && g->GENname == name && vtype >= 0 && g->GENmodPtr->GENmodType == vtype) {
++            VSRCinstance *here = (VSRCinstance *) g;
++            if (here->VSRCbranch == 0) {
++                CKTnode *tmp;
++                int error = CKTmkCur(ckt, &tmp, here->VSRCname, "branch");
++                if (error) return error;
++                here->VSRCbranch = tmp->number;
++            }
++            return here->VSRCbranch;
++        }
++    }
++
+     for (i=0;i<DEVmaxnum;i++) {
+         if ( DEVices[i] && DEVices[i]->DEVfindBranch && ckt->CKThead[i] ) {
+             j = DEVices[i]->DEVfindBranch (ckt, ckt->CKThead[i], name);
+--- a/src/spicelib/analysis/cktload.c
++++ b/src/spicelib/analysis/cktload.c
+@@ -172,6 +172,37 @@
+     int         currents;
+ 
+     currents = 0;
++#ifdef KLU
++    /* indice por filas de la matriz KLU: evita recorrer todos los nodos por cada fila */
++    if (matrix->CKTkluMODE && matrix->SMPkluMatrix->KLUmatrixIsComplex == KLUmatrixReal) {
++        static int *ap0 = NULL, *start = NULL, *pos = NULL, *col = NULL;
++        static char *iscur = NULL;
++        static CKTnode *nodes0 = NULL;
++        static int n0 = 0, nz0 = 0;
++        int N = (int) matrix->SMPkluMatrix->KLUmatrixN, i, j, nz;
++        int *Ap = matrix->SMPkluMatrix->KLUmatrixAp, *Ai = matrix->SMPkluMatrix->KLUmatrixAi;
++        nz = Ap[N];
++        if (ap0 != Ap || nodes0 != nodes || n0 != N || nz0 != nz) {
++            start = TREALLOC(int, start, N + 2); pos = TREALLOC(int, pos, nz + 1);
++            col = TREALLOC(int, col, nz + 1); iscur = TREALLOC(char, iscur, N + 2);
++            for (i = 0; i <= N + 1; i++) { start[i] = 0; iscur[i] = 2; }
++            for (n = nodes; n; n = n->next)
++                if (n->number > 0 && n->number <= N) iscur[n->number] = (n->type == SP_CURRENT);
++            for (i = 0; i < nz; i++) start[Ai[i] + 1]++;
++            for (i = 0; i < N; i++) start[i + 1] += start[i];
++            for (j = 0; j < N; j++)
++                for (i = Ap[j]; i < Ap[j + 1]; i++) { int k = start[Ai[i]]++; pos[k] = i; col[k] = j + 1; }
++            for (i = N; i > 0; i--) start[i] = start[i - 1];
++            start[0] = 0;
++            ap0 = Ap; nodes0 = nodes; n0 = N; nz0 = nz;
++        }
++        for (i = start[rownum - 1]; i < start[rownum]; i++) {
++            if (iscur[col[i]] == 1) currents = 1;
++            else if (iscur[col[i]] == 0) matrix->SMPkluMatrix->KLUmatrixAx[pos[i]] = 0.0;
++        }
++        return currents;
++    }
++#endif
+     for (n = nodes; n; n = n->next) {
+         x = (double *) SMPfindElt(matrix, rownum, n->number, 0);
+         if (x) {
+--- a/src/spicelib/parser/inplkmod.c
++++ b/src/spicelib/parser/inplkmod.c
+@@ -7,7 +7,9 @@
+ #include "ngspice/inpdefs.h"
+ #include <string.h>
+ 
++#include "ngspice/hash.h"
+ extern INPmodel *modtab;
++extern NGHASHPTR modtabhash;
+ 
+ 
+ /*-----------------------------------------------------------------
+@@ -20,6 +22,9 @@
+ {
+     INPmodel *i;
+ 
++    if (modtabhash)
++        return (INPmodel *) nghash_find(modtabhash, (void *) name);
++
+     for (i = modtab; i; i = i->INPnextModel)
+         if (strcmp(i->INPmodName, name) == 0)
+             return i;
+--- a/src/xspice/mif/mifgetmod.c
++++ b/src/xspice/mif/mifgetmod.c
+@@ -125,7 +125,7 @@
+     --------------------------*/
+ 
+     /* loop through modtable looking for this model (*name) */
+-    for (modtmp = modtab; modtmp != NULL; modtmp = modtmp->INPnextModel) {
++    for (modtmp = INPlookMod(name); modtmp != NULL; modtmp = modtmp->INPnextModel) {
+ 
+ #ifdef TRACE
+       /* SDB debug statement */

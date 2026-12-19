@@ -1,0 +1,85 @@
+* Red de 2 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=1-2 acoplador=fixed R4=43k,43k Rc=239.250Meg,239.250Meg seed=1 alimentacion=+-9 V
+* Monte Carlo: tolerancia 1 % (3 sigma) en todas las resistencias fijas, R4 fija, mc_seed=1
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=43k   $ resistencia de control (si es igual en todos)
+.param Rcval=239.250Meg   $ resistencia de acoplamiento
+V1 V+ 0 9
+V2 0 V- 9
+
+* ---------------- oscilador 1  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 200859
+R2_1 nx_1 z1 100483
+R3_1 x1 nx_1 2.00044e+06
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 9974.52
+R4_1 ninv_1 y1 {R4val}
+R6_1 inv_1 ninv_1 9963.59
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100010
+R13_1 y1 ny_1 4.98296e+06
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 9952.11
+R9_1 nd_1 0 68045.2
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 150067
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 100182
+R12_1 z1 nz_1 99695.3
+C3_1 z1 nz_1 1n
+XUc_1_2 cp_1_2 cm_1_2 V+ V- c_1_2 TL082
+Rca_1_2 cm_1_2 y1 1000.02
+Rcf_1_2 c_1_2 cm_1_2 999.784
+Rcb_1_2 cp_1_2 y2 994.981
+Rcg_1_2 cp_1_2 0 1001.79
+XUs_1 0 ns_1 V+ V- s_1 TL082
+Rsf_1 s_1 ns_1 1001.07
+Rs_1_2 ns_1 c_1_2 1007.96
+Rcoup_1 ny_1 s_1 {Rcval*1.000677}
+
+* ---------------- oscilador 2  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_2 0 nx_2 V+ V- x2 TL082
+R1_2 nx_2 y2 199904
+R2_2 nx_2 z2 100411
+R3_2 x2 nx_2 2.00133e+06
+C1_2 x2 nx_2 1n
+XU8_2 0 ninv_2 V+ V- inv_2 TL082
+R5_2 ninv_2 x2 10030.3
+R4_2 ninv_2 y2 {R4val}
+R6_2 inv_2 ninv_2 9987.82
+XUy_2 0 ny_2 V+ V- y2 TL082
+R7_2 ny_2 inv_2 100073
+R13_2 y2 ny_2 5.01707e+06
+C2_2 y2 ny_2 1n
+R8_2 x2 nd_2 10023.2
+R9_2 nd_2 0 68029.1
+D1_2 nd_2 ng_2 1N4148
+XU4_2 0 ng_2 V+ V- g_2 TL082
+R10_2 g_2 ng_2 149459
+XUz_2 0 nz_2 V+ V- z2 TL082
+R11_2 nz_2 g_2 100148
+R12_2 z2 nz_2 100026
+C3_2 z2 nz_2 1n
+XUc_2_1 cp_2_1 cm_2_1 V+ V- c_2_1 TL082
+Rca_2_1 cm_2_1 y2 1002.4
+Rcf_2_1 c_2_1 cm_2_1 1000.72
+Rcb_2_1 cp_2_1 y1 1003.63
+Rcg_2_1 cp_2_1 0 999.828
+XUs_2 0 ns_2 V+ V- s_2 TL082
+Rsf_2 s_2 ns_2 1000.67
+Rs_2_1 ns_2 c_2_1 1002.22
+Rcoup_2 ny_2 s_2 {Rcval*0.996377}
+
+.include ../../../models.lib
+.ic V(x1)=0 V(y1)=0 V(z1)=0 V(nx_1)=0 V(ny_1)=0 V(nz_1)=0
+.ic V(x2)=0 V(y2)=0 V(z2)=0 V(nx_2)=0 V(ny_2)=0 V(nz_2)=0
+.tran 50u 3.0 0 10u
+.save v(x1) v(y1) v(z1) v(x2) v(y2) v(z2)
+.options klu
+.end

@@ -1,0 +1,581 @@
+* Red de 6 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=1-2,2-3,3-4,4-5,5-6,6-1 acoplador=fixed R4=42664,42495,43159,42848,43820,43407 Rc=2Meg,2Meg,2Meg,2Meg,2Meg,2Meg seed=1 alimentacion=+-9 V
+* Monte Carlo: tolerancia 1 % (3 sigma) en todas las resistencias fijas, R4 fija, mc_seed=9
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=43k   $ resistencia de control (si es igual en todos)
+.param Rcval=2Meg   $ resistencia de acoplamiento
+V1 V+ 0 9
+V2 0 V- 9
+
+* ---------------- oscilador 1  (R4 = 42664, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 199373
+R2_1 nx_1 z1 100074
+R3_1 x1 nx_1 2.00862e+06
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 10051.2
+R4_1 ninv_1 y1 42664
+R6_1 inv_1 ninv_1 10039.4
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100016
+R13_1 y1 ny_1 5.00549e+06
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 9991.84
+R9_1 nd_1 0 67704.2
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 149768
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 100315
+R12_1 z1 nz_1 100083
+C3_1 z1 nz_1 1n
+XUc_1_2 cp_1_2 cm_1_2 V+ V- c_1_2 TL082
+Rca_1_2 cm_1_2 y1 998.947
+Rcf_1_2 c_1_2 cm_1_2 996.499
+Rcb_1_2 cp_1_2 y2 999.696
+Rcg_1_2 cp_1_2 0 998.075
+XUc_1_6 cp_1_6 cm_1_6 V+ V- c_1_6 TL082
+Rca_1_6 cm_1_6 y1 1000.12
+Rcf_1_6 c_1_6 cm_1_6 1001.61
+Rcb_1_6 cp_1_6 y6 992.442
+Rcg_1_6 cp_1_6 0 999.702
+XUs_1 0 ns_1 V+ V- s_1 TL082
+Rsf_1 s_1 ns_1 995.153
+Rs_1_2 ns_1 c_1_2 996.906
+Rs_1_6 ns_1 c_1_6 995.891
+Rcoup_1 ny_1 s_1 {Rcval*1.003685}
+
+* ---------------- oscilador 2  (R4 = 42495, Rc = {Rcval}) ----------------
+XUx_2 0 nx_2 V+ V- x2 TL082
+R1_2 nx_2 y2 200444
+R2_2 nx_2 z2 100165
+R3_2 x2 nx_2 1.99509e+06
+C1_2 x2 nx_2 1n
+XU8_2 0 ninv_2 V+ V- inv_2 TL082
+R5_2 ninv_2 x2 9952.35
+R4_2 ninv_2 y2 42495
+R6_2 inv_2 ninv_2 9987.41
+XUy_2 0 ny_2 V+ V- y2 TL082
+R7_2 ny_2 inv_2 100067
+R13_2 y2 ny_2 4.9988e+06
+C2_2 y2 ny_2 1n
+R8_2 x2 nd_2 10022.8
+R9_2 nd_2 0 67919.6
+D1_2 nd_2 ng_2 1N4148
+XU4_2 0 ng_2 V+ V- g_2 TL082
+R10_2 g_2 ng_2 150893
+XUz_2 0 nz_2 V+ V- z2 TL082
+R11_2 nz_2 g_2 100217
+R12_2 z2 nz_2 100661
+C3_2 z2 nz_2 1n
+XUc_2_1 cp_2_1 cm_2_1 V+ V- c_2_1 TL082
+Rca_2_1 cm_2_1 y2 1000.81
+Rcf_2_1 c_2_1 cm_2_1 999.231
+Rcb_2_1 cp_2_1 y1 997.193
+Rcg_2_1 cp_2_1 0 1002.68
+XUc_2_3 cp_2_3 cm_2_3 V+ V- c_2_3 TL082
+Rca_2_3 cm_2_3 y2 1003.47
+Rcf_2_3 c_2_3 cm_2_3 1000.52
+Rcb_2_3 cp_2_3 y3 1001.35
+Rcg_2_3 cp_2_3 0 999.099
+XUs_2 0 ns_2 V+ V- s_2 TL082
+Rsf_2 s_2 ns_2 998.61
+Rs_2_1 ns_2 c_2_1 999.031
+Rs_2_3 ns_2 c_2_3 993.767
+Rcoup_2 ny_2 s_2 {Rcval*0.996639}
+
+* ---------------- oscilador 3  (R4 = 43159, Rc = {Rcval}) ----------------
+XUx_3 0 nx_3 V+ V- x3 TL082
+R1_3 nx_3 y3 200025
+R2_3 nx_3 z3 100041
+R3_3 x3 nx_3 2.00719e+06
+C1_3 x3 nx_3 1n
+XU8_3 0 ninv_3 V+ V- inv_3 TL082
+R5_3 ninv_3 x3 10020.8
+R4_3 ninv_3 y3 43159
+R6_3 inv_3 ninv_3 10014
+XUy_3 0 ny_3 V+ V- y3 TL082
+R7_3 ny_3 inv_3 100015
+R13_3 y3 ny_3 4.96246e+06
+C2_3 y3 ny_3 1n
+R8_3 x3 nd_3 10001.5
+R9_3 nd_3 0 67799.8
+D1_3 nd_3 ng_3 1N4148
+XU4_3 0 ng_3 V+ V- g_3 TL082
+R10_3 g_3 ng_3 150242
+XUz_3 0 nz_3 V+ V- z3 TL082
+R11_3 nz_3 g_3 99905
+R12_3 z3 nz_3 99887
+C3_3 z3 nz_3 1n
+XUc_3_2 cp_3_2 cm_3_2 V+ V- c_3_2 TL082
+Rca_3_2 cm_3_2 y3 998.201
+Rcf_3_2 c_3_2 cm_3_2 999.014
+Rcb_3_2 cp_3_2 y2 993.488
+Rcg_3_2 cp_3_2 0 994.689
+XUc_3_4 cp_3_4 cm_3_4 V+ V- c_3_4 TL082
+Rca_3_4 cm_3_4 y3 1004
+Rcf_3_4 c_3_4 cm_3_4 1001.42
+Rcb_3_4 cp_3_4 y4 998.512
+Rcg_3_4 cp_3_4 0 998.825
+XUs_3 0 ns_3 V+ V- s_3 TL082
+Rsf_3 s_3 ns_3 998.757
+Rs_3_2 ns_3 c_3_2 1010.76
+Rs_3_4 ns_3 c_3_4 1001.7
+Rcoup_3 ny_3 s_3 {Rcval*0.999978}
+
+* ---------------- oscilador 4  (R4 = 42848, Rc = {Rcval}) ----------------
+XUx_4 0 nx_4 V+ V- x4 TL082
+R1_4 nx_4 y4 199548
+R2_4 nx_4 z4 99213.4
+R3_4 x4 nx_4 2.00076e+06
+C1_4 x4 nx_4 1n
+XU8_4 0 ninv_4 V+ V- inv_4 TL082
+R5_4 ninv_4 x4 10045.7
+R4_4 ninv_4 y4 42848
+R6_4 inv_4 ninv_4 10030.7
+XUy_4 0 ny_4 V+ V- y4 TL082
+R7_4 ny_4 inv_4 100085
+R13_4 y4 ny_4 4.98978e+06
+C2_4 y4 ny_4 1n
+R8_4 x4 nd_4 9960.44
+R9_4 nd_4 0 68014.9
+D1_4 nd_4 ng_4 1N4148
+XU4_4 0 ng_4 V+ V- g_4 TL082
+R10_4 g_4 ng_4 149790
+XUz_4 0 nz_4 V+ V- z4 TL082
+R11_4 nz_4 g_4 99618.1
+R12_4 z4 nz_4 100546
+C3_4 z4 nz_4 1n
+XUc_4_3 cp_4_3 cm_4_3 V+ V- c_4_3 TL082
+Rca_4_3 cm_4_3 y4 996.846
+Rcf_4_3 c_4_3 cm_4_3 998.158
+Rcb_4_3 cp_4_3 y3 992.038
+Rcg_4_3 cp_4_3 0 1005.62
+XUc_4_5 cp_4_5 cm_4_5 V+ V- c_4_5 TL082
+Rca_4_5 cm_4_5 y4 999.427
+Rcf_4_5 c_4_5 cm_4_5 999.711
+Rcb_4_5 cp_4_5 y5 1000.91
+Rcg_4_5 cp_4_5 0 997.166
+XUs_4 0 ns_4 V+ V- s_4 TL082
+Rsf_4 s_4 ns_4 997.889
+Rs_4_3 ns_4 c_4_3 1000.94
+Rs_4_5 ns_4 c_4_5 997.227
+Rcoup_4 ny_4 s_4 {Rcval*1.001018}
+
+* ---------------- oscilador 5  (R4 = 43820, Rc = {Rcval}) ----------------
+XUx_5 0 nx_5 V+ V- x5 TL082
+R1_5 nx_5 y5 200797
+R2_5 nx_5 z5 100249
+R3_5 x5 nx_5 2.00931e+06
+C1_5 x5 nx_5 1n
+XU8_5 0 ninv_5 V+ V- inv_5 TL082
+R5_5 ninv_5 x5 10035.2
+R4_5 ninv_5 y5 43820
+R6_5 inv_5 ninv_5 10057.3
+XUy_5 0 ny_5 V+ V- y5 TL082
+R7_5 ny_5 inv_5 100092
+R13_5 y5 ny_5 5.00692e+06
+C2_5 y5 ny_5 1n
+R8_5 x5 nd_5 9963.43
+R9_5 nd_5 0 67956.8
+D1_5 nd_5 ng_5 1N4148
+XU4_5 0 ng_5 V+ V- g_5 TL082
+R10_5 g_5 ng_5 149634
+XUz_5 0 nz_5 V+ V- z5 TL082
+R11_5 nz_5 g_5 99972.7
+R12_5 z5 nz_5 99650.4
+C3_5 z5 nz_5 1n
+XUc_5_4 cp_5_4 cm_5_4 V+ V- c_5_4 TL082
+Rca_5_4 cm_5_4 y5 1001.03
+Rcf_5_4 c_5_4 cm_5_4 1008.54
+Rcb_5_4 cp_5_4 y4 997.384
+Rcg_5_4 cp_5_4 0 1001.88
+XUc_5_6 cp_5_6 cm_5_6 V+ V- c_5_6 TL082
+Rca_5_6 cm_5_6 y5 1002.04
+Rcf_5_6 c_5_6 cm_5_6 997.533
+Rcb_5_6 cp_5_6 y6 998.988
+Rcg_5_6 cp_5_6 0 998.226
+XUs_5 0 ns_5 V+ V- s_5 TL082
+Rsf_5 s_5 ns_5 1001.43
+Rs_5_4 ns_5 c_5_4 997.85
+Rs_5_6 ns_5 c_5_6 1008.61
+Rcoup_5 ny_5 s_5 {Rcval*1.002829}
+
+* ---------------- oscilador 6  (R4 = 43407, Rc = {Rcval}) ----------------
+XUx_6 0 nx_6 V+ V- x6 TL082
+R1_6 nx_6 y6 200753
+R2_6 nx_6 z6 100714
+R3_6 x6 nx_6 2.00907e+06
+C1_6 x6 nx_6 1n
+XU8_6 0 ninv_6 V+ V- inv_6 TL082
+R5_6 ninv_6 x6 9996.05
+R4_6 ninv_6 y6 43407
+R6_6 inv_6 ninv_6 10011.8
+XUy_6 0 ny_6 V+ V- y6 TL082
+R7_6 ny_6 inv_6 100009
+R13_6 y6 ny_6 5.00425e+06
+C2_6 y6 ny_6 1n
+R8_6 x6 nd_6 10032
+R9_6 nd_6 0 67548.6
+D1_6 nd_6 ng_6 1N4148
+XU4_6 0 ng_6 V+ V- g_6 TL082
+R10_6 g_6 ng_6 149160
+XUz_6 0 nz_6 V+ V- z6 TL082
+R11_6 nz_6 g_6 99887.9
+R12_6 z6 nz_6 100145
+C3_6 z6 nz_6 1n
+XUc_6_5 cp_6_5 cm_6_5 V+ V- c_6_5 TL082
+Rca_6_5 cm_6_5 y6 998.324
+Rcf_6_5 c_6_5 cm_6_5 999.313
+Rcb_6_5 cp_6_5 y5 1003.63
+Rcg_6_5 cp_6_5 0 1002.2
+XUc_6_1 cp_6_1 cm_6_1 V+ V- c_6_1 TL082
+Rca_6_1 cm_6_1 y6 999.591
+Rcf_6_1 c_6_1 cm_6_1 998.842
+Rcb_6_1 cp_6_1 y1 995.04
+Rcg_6_1 cp_6_1 0 1001.56
+XUs_6 0 ns_6 V+ V- s_6 TL082
+Rsf_6 s_6 ns_6 1000.29
+Rs_6_5 ns_6 c_6_5 996.737
+Rs_6_1 ns_6 c_6_1 1001.54
+Rcoup_6 ny_6 s_6 {Rcval*0.998679}
+
+.include ../../../../../../models.lib
+.ic V(x1)=0 V(y1)=0 V(z1)=0 V(nx_1)=0 V(ny_1)=0 V(nz_1)=0
+.ic V(x2)=0 V(y2)=0 V(z2)=0 V(nx_2)=0 V(ny_2)=0 V(nz_2)=0
+.ic V(x3)=0 V(y3)=0 V(z3)=0 V(nx_3)=0 V(ny_3)=0 V(nz_3)=0
+.ic V(x4)=0 V(y4)=0 V(z4)=0 V(nx_4)=0 V(ny_4)=0 V(nz_4)=0
+.ic V(x5)=0 V(y5)=0 V(z5)=0 V(nx_5)=0 V(ny_5)=0 V(nz_5)=0
+.ic V(x6)=0 V(y6)=0 V(z6)=0 V(nx_6)=0 V(ny_6)=0 V(nz_6)=0
+.tran 10u 0.8 0.144 10u
+.save v(x1) v(y1) v(z1) v(x2) v(y2) v(z2) v(x3) v(y3) v(z3) v(x4) v(y4) v(z4) v(x5) v(y5) v(z5) v(x6) v(y6) v(z6)
+.options klu
+.control
+set nomoremode
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+* ===================== PARÁMETROS DE LA CORRIDA (editables) =====================
+* Lista de valores de Rcval a simular. Un solo valor = una corrida;
+* varios valores = barrido. Ejemplo: set lista = ( 46k 43k 40k 37k 35k )
+set lista = ( 2Meg )
+* tini: inicio de la ventana de medición (descarta el transitorio)
+let tini = 0.16
+* tfin: fin de la ventana (un poco antes de tstop)
+let tfin = 0.7992
+* ncic: ciclos usados para medir fases
+let ncic = 50
+let mypi = 3.14159265
+
+echo
+echo "=== Resumen: N=6  barrido de Rcval ===" > N6_placa009_resumen.txt
+let corrida = 0
+set tabla = ( )
+foreach valor $lista
+  alterparam Rcval = $valor
+  reset
+  if corrida > 0
+    destroy all
+  end
+  run
+  let corrida = corrida + 1
+
+  * ---- 1) frecuencia media de cada oscilador: 100 cruces de x_i por cero (subida)
+  * estimación de cuántos ciclos caben en la ventana (con margen del 10%)
+  meas tran tq0 when v(x1)=0 rise=1 td=$&tini
+  meas tran tq1 when v(x1)=0 rise=11 td=$&tini
+  let ncyc = floor(0.9*(tfin-tini)/((tq1-tq0)/10))
+  let paso = floor((ncyc-2)/ncic)
+  if paso < 1
+    let paso = 1
+  end
+  meas tran ta1 when v(x1)=0 rise=1 td=$&tini
+  meas tran tb1 when v(x1)=0 rise=$&ncyc td=$&tini
+  let per1 = (tb1-ta1)/(ncyc-1)
+  let f1 = 1/per1
+  meas tran ta2 when v(x2)=0 rise=1 td=$&tini
+  meas tran tb2 when v(x2)=0 rise=$&ncyc td=$&tini
+  let per2 = (tb2-ta2)/(ncyc-1)
+  let f2 = 1/per2
+  meas tran ta3 when v(x3)=0 rise=1 td=$&tini
+  meas tran tb3 when v(x3)=0 rise=$&ncyc td=$&tini
+  let per3 = (tb3-ta3)/(ncyc-1)
+  let f3 = 1/per3
+  meas tran ta4 when v(x4)=0 rise=1 td=$&tini
+  meas tran tb4 when v(x4)=0 rise=$&ncyc td=$&tini
+  let per4 = (tb4-ta4)/(ncyc-1)
+  let f4 = 1/per4
+  meas tran ta5 when v(x5)=0 rise=1 td=$&tini
+  meas tran tb5 when v(x5)=0 rise=$&ncyc td=$&tini
+  let per5 = (tb5-ta5)/(ncyc-1)
+  let f5 = 1/per5
+  meas tran ta6 when v(x6)=0 rise=1 td=$&tini
+  meas tran tb6 when v(x6)=0 rise=$&ncyc td=$&tini
+  let per6 = (tb6-ta6)/(ncyc-1)
+  let f6 = 1/per6
+
+  * ---- 2) amplitud RMS del atractor (sin la media), A
+  meas tran av_x1 avg v(x1) from=$&tini to=$&tfin
+  meas tran rm_x1 rms v(x1) from=$&tini to=$&tfin
+  meas tran av_y1 avg v(y1) from=$&tini to=$&tfin
+  meas tran rm_y1 rms v(y1) from=$&tini to=$&tfin
+  meas tran av_z1 avg v(z1) from=$&tini to=$&tfin
+  meas tran rm_z1 rms v(z1) from=$&tini to=$&tfin
+  meas tran av_x2 avg v(x2) from=$&tini to=$&tfin
+  meas tran rm_x2 rms v(x2) from=$&tini to=$&tfin
+  meas tran av_y2 avg v(y2) from=$&tini to=$&tfin
+  meas tran rm_y2 rms v(y2) from=$&tini to=$&tfin
+  meas tran av_z2 avg v(z2) from=$&tini to=$&tfin
+  meas tran rm_z2 rms v(z2) from=$&tini to=$&tfin
+  meas tran av_x3 avg v(x3) from=$&tini to=$&tfin
+  meas tran rm_x3 rms v(x3) from=$&tini to=$&tfin
+  meas tran av_y3 avg v(y3) from=$&tini to=$&tfin
+  meas tran rm_y3 rms v(y3) from=$&tini to=$&tfin
+  meas tran av_z3 avg v(z3) from=$&tini to=$&tfin
+  meas tran rm_z3 rms v(z3) from=$&tini to=$&tfin
+  meas tran av_x4 avg v(x4) from=$&tini to=$&tfin
+  meas tran rm_x4 rms v(x4) from=$&tini to=$&tfin
+  meas tran av_y4 avg v(y4) from=$&tini to=$&tfin
+  meas tran rm_y4 rms v(y4) from=$&tini to=$&tfin
+  meas tran av_z4 avg v(z4) from=$&tini to=$&tfin
+  meas tran rm_z4 rms v(z4) from=$&tini to=$&tfin
+  meas tran av_x5 avg v(x5) from=$&tini to=$&tfin
+  meas tran rm_x5 rms v(x5) from=$&tini to=$&tfin
+  meas tran av_y5 avg v(y5) from=$&tini to=$&tfin
+  meas tran rm_y5 rms v(y5) from=$&tini to=$&tfin
+  meas tran av_z5 avg v(z5) from=$&tini to=$&tfin
+  meas tran rm_z5 rms v(z5) from=$&tini to=$&tfin
+  meas tran av_x6 avg v(x6) from=$&tini to=$&tfin
+  meas tran rm_x6 rms v(x6) from=$&tini to=$&tfin
+  meas tran av_y6 avg v(y6) from=$&tini to=$&tfin
+  meas tran rm_y6 rms v(y6) from=$&tini to=$&tfin
+  meas tran av_z6 avg v(z6) from=$&tini to=$&tfin
+  meas tran rm_z6 rms v(z6) from=$&tini to=$&tfin
+  let A2 = (rm_x1^2-av_x1^2 + rm_y1^2-av_y1^2 + rm_z1^2-av_z1^2 + rm_x2^2-av_x2^2 + rm_y2^2-av_y2^2 + rm_z2^2-av_z2^2 + rm_x3^2-av_x3^2 + rm_y3^2-av_y3^2 + rm_z3^2-av_z3^2 + rm_x4^2-av_x4^2 + rm_y4^2-av_y4^2 + rm_z4^2-av_z4^2 + rm_x5^2-av_x5^2 + rm_y5^2-av_y5^2 + rm_z5^2-av_z5^2 + rm_x6^2-av_x6^2 + rm_y6^2-av_y6^2 + rm_z6^2-av_z6^2)
+  let A = sqrt(A2/6)
+
+  * ---- 3) error de sincronización entre vecinos: e_ij(t) = |X_i - X_j|, X=(x,y,z)
+  let e_1_2 = sqrt((v(x1)-v(x2))^2+(v(y1)-v(y2))^2+(v(z1)-v(z2))^2)
+  meas tran Em_1_2 avg e_1_2 from=$&tini to=$&tfin
+  let e_1_6 = sqrt((v(x1)-v(x6))^2+(v(y1)-v(y6))^2+(v(z1)-v(z6))^2)
+  meas tran Em_1_6 avg e_1_6 from=$&tini to=$&tfin
+  let e_2_3 = sqrt((v(x2)-v(x3))^2+(v(y2)-v(y3))^2+(v(z2)-v(z3))^2)
+  meas tran Em_2_3 avg e_2_3 from=$&tini to=$&tfin
+  let e_3_4 = sqrt((v(x3)-v(x4))^2+(v(y3)-v(y4))^2+(v(z3)-v(z4))^2)
+  meas tran Em_3_4 avg e_3_4 from=$&tini to=$&tfin
+  let e_4_5 = sqrt((v(x4)-v(x5))^2+(v(y4)-v(y5))^2+(v(z4)-v(z5))^2)
+  meas tran Em_4_5 avg e_4_5 from=$&tini to=$&tfin
+  let e_5_6 = sqrt((v(x5)-v(x6))^2+(v(y5)-v(y6))^2+(v(z5)-v(z6))^2)
+  meas tran Em_5_6 avg e_5_6 from=$&tini to=$&tfin
+  let Et = (e_1_2 + e_1_6 + e_2_3 + e_3_4 + e_4_5 + e_5_6)/6
+  let EA = (Em_1_2 + Em_1_6 + Em_2_3 + Em_3_4 + Em_4_5 + Em_5_6)/6/A
+
+  * ---- 4) fases. En cada cruce por cero de x1 (fase de referencia = 0) se busca el
+  *      siguiente cruce de x_j: phi_j = -2*pi*(t_j - t_ref)/T_j. Los ncic cruces
+  *      de referencia se reparten en toda la ventana.
+  *      Con eso: PLV y desfase medio por par de vecinos, y orden de Kuramoto R.
+  let rsum = 0
+  let c_1_2 = 0
+  let s_1_2 = 0
+  let c_1_6 = 0
+  let s_1_6 = 0
+  let c_2_3 = 0
+  let s_2_3 = 0
+  let c_3_4 = 0
+  let s_3_4 = 0
+  let c_4_5 = 0
+  let s_4_5 = 0
+  let c_5_6 = 0
+  let s_5_6 = 0
+  let k = 1
+  while k <= ncic
+    let rk = 1 + (k-1)*paso
+    meas tran tref when v(x1)=0 rise=$&rk td=$&tini
+    let ph1 = 0
+    meas tran tc2 when v(x2)=0 rise=1 td=$&tref
+    let ph2 = -2*mypi*(tc2-tref)/per2
+    meas tran tc3 when v(x3)=0 rise=1 td=$&tref
+    let ph3 = -2*mypi*(tc3-tref)/per3
+    meas tran tc4 when v(x4)=0 rise=1 td=$&tref
+    let ph4 = -2*mypi*(tc4-tref)/per4
+    meas tran tc5 when v(x5)=0 rise=1 td=$&tref
+    let ph5 = -2*mypi*(tc5-tref)/per5
+    meas tran tc6 when v(x6)=0 rise=1 td=$&tref
+    let ph6 = -2*mypi*(tc6-tref)/per6
+    let rc = (cos(ph1) + cos(ph2) + cos(ph3) + cos(ph4) + cos(ph5) + cos(ph6))
+    let rs = (sin(ph1) + sin(ph2) + sin(ph3) + sin(ph4) + sin(ph5) + sin(ph6))
+    let rsum = rsum + sqrt(rc^2+rs^2)/6
+    let c_1_2 = c_1_2 + cos(ph2-ph1)
+    let s_1_2 = s_1_2 + sin(ph2-ph1)
+    let c_1_6 = c_1_6 + cos(ph6-ph1)
+    let s_1_6 = s_1_6 + sin(ph6-ph1)
+    let c_2_3 = c_2_3 + cos(ph3-ph2)
+    let s_2_3 = s_2_3 + sin(ph3-ph2)
+    let c_3_4 = c_3_4 + cos(ph4-ph3)
+    let s_3_4 = s_3_4 + sin(ph4-ph3)
+    let c_4_5 = c_4_5 + cos(ph5-ph4)
+    let s_4_5 = s_4_5 + sin(ph5-ph4)
+    let c_5_6 = c_5_6 + cos(ph6-ph5)
+    let s_5_6 = s_5_6 + sin(ph6-ph5)
+    let k = k + 1
+  end
+  let R = rsum/ncic
+  let plv_1_2 = sqrt(c_1_2^2+s_1_2^2)/ncic
+  let dphi_1_2 = atan(s_1_2/(c_1_2+1e-30))
+  if c_1_2 < 0
+    if s_1_2 >= 0
+      let dphi_1_2 = dphi_1_2 + mypi
+    else
+      let dphi_1_2 = dphi_1_2 - mypi
+    end
+  end
+  let plv_1_6 = sqrt(c_1_6^2+s_1_6^2)/ncic
+  let dphi_1_6 = atan(s_1_6/(c_1_6+1e-30))
+  if c_1_6 < 0
+    if s_1_6 >= 0
+      let dphi_1_6 = dphi_1_6 + mypi
+    else
+      let dphi_1_6 = dphi_1_6 - mypi
+    end
+  end
+  let plv_2_3 = sqrt(c_2_3^2+s_2_3^2)/ncic
+  let dphi_2_3 = atan(s_2_3/(c_2_3+1e-30))
+  if c_2_3 < 0
+    if s_2_3 >= 0
+      let dphi_2_3 = dphi_2_3 + mypi
+    else
+      let dphi_2_3 = dphi_2_3 - mypi
+    end
+  end
+  let plv_3_4 = sqrt(c_3_4^2+s_3_4^2)/ncic
+  let dphi_3_4 = atan(s_3_4/(c_3_4+1e-30))
+  if c_3_4 < 0
+    if s_3_4 >= 0
+      let dphi_3_4 = dphi_3_4 + mypi
+    else
+      let dphi_3_4 = dphi_3_4 - mypi
+    end
+  end
+  let plv_4_5 = sqrt(c_4_5^2+s_4_5^2)/ncic
+  let dphi_4_5 = atan(s_4_5/(c_4_5+1e-30))
+  if c_4_5 < 0
+    if s_4_5 >= 0
+      let dphi_4_5 = dphi_4_5 + mypi
+    else
+      let dphi_4_5 = dphi_4_5 - mypi
+    end
+  end
+  let plv_5_6 = sqrt(c_5_6^2+s_5_6^2)/ncic
+  let dphi_5_6 = atan(s_5_6/(c_5_6+1e-30))
+  if c_5_6 < 0
+    if s_5_6 >= 0
+      let dphi_5_6 = dphi_5_6 + mypi
+    else
+      let dphi_5_6 = dphi_5_6 - mypi
+    end
+  end
+
+  * ---- 5) resumen de esta corrida
+  let fv = unitvec(6)
+  let fv[0] = f1
+  let fv[1] = f2
+  let fv[2] = f3
+  let fv[3] = f4
+  let fv[4] = f5
+  let fv[5] = f6
+  let pv = unitvec(6)
+  let pv[0] = plv_1_2
+  let pv[1] = plv_1_6
+  let pv[2] = plv_2_3
+  let pv[3] = plv_3_4
+  let pv[4] = plv_4_5
+  let pv[5] = plv_5_6
+  let fmax = vecmax(fv)
+  let fmin = vecmin(fv)
+  let df = fmax - fmin
+  let plvmin = vecmin(pv)
+  echo
+  echo "------------- Rcval = $valor -------------"
+  echo "Frecuencias (Hz):" $&fv
+  echo "Dispersion de frecuencias df (Hz):" $&df
+  echo "Amplitud RMS A (V):" $&A
+  echo "Error de sincronizacion E/A:" $&EA
+  echo "Orden de Kuramoto R:" $&R
+  echo "Par 1-2:  PLV =" $&plv_1_2 "  desfase (rad) =" $&dphi_1_2
+  echo "Par 1-6:  PLV =" $&plv_1_6 "  desfase (rad) =" $&dphi_1_6
+  echo "Par 2-3:  PLV =" $&plv_2_3 "  desfase (rad) =" $&dphi_2_3
+  echo "Par 3-4:  PLV =" $&plv_3_4 "  desfase (rad) =" $&dphi_3_4
+  echo "Par 4-5:  PLV =" $&plv_4_5 "  desfase (rad) =" $&dphi_4_5
+  echo "Par 5-6:  PLV =" $&plv_5_6 "  desfase (rad) =" $&dphi_5_6
+  if EA < 0.05
+    echo "=> REGIMEN: sincronizacion completa"
+    set regimen = sincronizacion_completa
+  else
+    if plvmin > 0.95
+      echo "=> REGIMEN: enganche de fase (misma frecuencia, desfases fijos)"
+      set regimen = enganche_de_fase
+    else
+      echo "=> REGIMEN: sin sincronia (las fases se deslizan)"
+      set regimen = sin_sincronia
+    end
+  end
+  echo "Rcval=$valor  E/A=$&EA  R=$&R  PLVmin=$&plvmin  df=$&df  $regimen" >> N6_placa009_resumen.txt
+  set tabla = ( $tabla "Rcval=$valor  E/A=$&EA  R=$&R  PLVmin=$&plvmin  df=$&df  $regimen" )
+end
+
+echo
+echo "=============== RESUMEN (tambien en N6_placa009_resumen.txt) ==============="
+foreach fila $tabla
+  echo $fila
+end
+
+* ---- datos de la última corrida: solo los últimos 0.1 s, a paso uniforme
+set ptran = $curplot
+linearize
+set plin = $curplot
+let dtl = time[1] - time[0]
+let n2 = length(time) - 1
+let n1 = n2 - floor(0.1/dtl)
+set i1 = "$&n1"
+set i2 = "$&n2"
+setplot new
+let tiempo = {$plin}.time[{$i1},{$i2}]
+let x1 = {$plin}.v(x1)[{$i1},{$i2}]
+let y1 = {$plin}.v(y1)[{$i1},{$i2}]
+let z1 = {$plin}.v(z1)[{$i1},{$i2}]
+let x2 = {$plin}.v(x2)[{$i1},{$i2}]
+let y2 = {$plin}.v(y2)[{$i1},{$i2}]
+let z2 = {$plin}.v(z2)[{$i1},{$i2}]
+let x3 = {$plin}.v(x3)[{$i1},{$i2}]
+let y3 = {$plin}.v(y3)[{$i1},{$i2}]
+let z3 = {$plin}.v(z3)[{$i1},{$i2}]
+let x4 = {$plin}.v(x4)[{$i1},{$i2}]
+let y4 = {$plin}.v(y4)[{$i1},{$i2}]
+let z4 = {$plin}.v(z4)[{$i1},{$i2}]
+let x5 = {$plin}.v(x5)[{$i1},{$i2}]
+let y5 = {$plin}.v(y5)[{$i1},{$i2}]
+let z5 = {$plin}.v(z5)[{$i1},{$i2}]
+let x6 = {$plin}.v(x6)[{$i1},{$i2}]
+let y6 = {$plin}.v(y6)[{$i1},{$i2}]
+let z6 = {$plin}.v(z6)[{$i1},{$i2}]
+setscale tiempo
+wrdata N6_placa009.dat x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 x5 y5 z5 x6 y6 z6
+setplot $ptran
+
+* ---- gráficos de la última corrida (solo en modo interactivo)
+if $?batchmode
+  echo "(modo batch: sin graficos)"
+else
+  let tw = tfin - 0.02
+  plot v(y1)+0.0 v(y2)+1.2 v(y3)+2.4 v(y4)+3.6 v(y5)+4.8 v(y6)+6.0 xlimit $&tw $&tfin ylimit -0.8 6.6 title 'Espacio-tiempo: y_i(t) desplazadas 1.2 V (osc 1 abajo)'
+  let EAmedia = Et*0 + EA
+  plot Et/A EAmedia xlimit $&tw $&tfin title 'Error de sincronizacion E(t)/A, ultimos 20 ms (azul = promedio)'
+  plot v(y1) vs v(x1) retraceplot title 'Diagrama de fase osc 1'
+end
+.endc
+.end

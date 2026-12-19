@@ -1,0 +1,2 @@
+=== Resumen: N=6  barrido de R4val ===
+R4val=43000  E/A=0.327293  R=0.953651  PLVmin=0.999585  df=0.0479856  enganche_de_fase

@@ -1,0 +1,2 @@
+=== Resumen: 1 oscilador, barrido de R4val ===
+R4val=43000  f=1136.38  xmin=-0.316866  xmax=0.373701  ymax=0.376039  zmax=0.187348

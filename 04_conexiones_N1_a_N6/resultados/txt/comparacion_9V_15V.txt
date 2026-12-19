@@ -1,0 +1,26 @@
+Comparacion alimentacion +-9 V vs +-15 V (ngspice, TL082). Resumen de cada corrida.
+
+== 6 configuraciones, R4 = 50k, Rc = 50 MOhm, 4 s
+t1  9V: r4val=50000 f=1144.28 xmax=0.329229 zmax=0.103112
+t1 15V: r4val=50000 f=1144.28 xmax=0.32923 zmax=0.103112
+t2  9V: r4val=50000 e/a=3.45767E-10 r=1 plvmin=0.999999 df=0 sincronizacion_completa
+t2 15V: r4val=50000 e/a=3.45541E-10 r=1 plvmin=0.999999 df=0 sincronizacion_completa
+t3  9V: r4val=50000 e/a=2.08574E-12 r=1 plvmin=1 df=0 sincronizacion_completa
+t3 15V: r4val=50000 e/a=2.04474E-12 r=1 plvmin=0.999999 df=0 sincronizacion_completa
+t4  9V: r4val=50000 e/a=9.54874E-11 r=1 plvmin=0.999999 df=0 sincronizacion_completa
+t4 15V: r4val=50000 e/a=9.55153E-11 r=1 plvmin=0.999999 df=0 sincronizacion_completa
+t5  9V: r4val=50000 e/a=0.0123196 r=0.999928 plvmin=0.999994 df=0.000159174 sincronizacion_completa
+t5 15V: r4val=50000 e/a=0.0123195 r=0.999926 plvmin=0.999994 df=0.000198967 sincronizacion_completa
+t6  9V: r4val=50000 e/a=2.81021E-07 r=1 plvmin=1 df=0 sincronizacion_completa
+t6 15V: r4val=50000 e/a=2.80965E-07 r=1 plvmin=1 df=0 sincronizacion_completa
+
+== 3 osciladores 43k/41k/40k, limite de sincronizacion, 4 s
+lim_9V_24.5M: rcval=24500000 e/a=0.993439 r=0.775123 plvmin=0.999978 df=0.000669954 enganche_de_fase
+lim_15V_24.5M: rcval=24500000 e/a=0.9935 r=0.775062 plvmin=0.999979 df=0.000788182 enganche_de_fase
+lim_9V_24.6M: rcval=24600000 e/a=1.01295 r=0.741398 plvmin=0.903209 df=0.99963 sin_sincronia
+lim_15V_24.6M: rcval=24600000 e/a=1.01313 r=0.741754 plvmin=0.913784 df=0.989664 sin_sincronia
+
+== 3 osciladores, acoplador cableado como en el original, Rc = 50 MOhm, 1 s
+9V: rcval=50000000 e/a=1.28862 r=0.528461 plvmin=0.0449517 df=10.6446 sin_sincronia | Frecuencias (Hz): 1140.04 1133.3 1129.39
+15V: rcval=50000000 e/a=1.27858 r=0.534627 plvmin=0.0150445 df=9.85174 sin_sincronia | Frecuencias (Hz): 1142.81 1136.74 1132.96
+Salida de los restadores saturados: -7.48 V (9 V) / -13.48 V (15 V)

@@ -1,0 +1,2 @@
+=== Resumen: N=2  barrido de Rcval ===
+Rcval=2000000  E/A=0.0503931  R=0.999449  PLVmin=0.999762  df=0.00158477  enganche_de_fase

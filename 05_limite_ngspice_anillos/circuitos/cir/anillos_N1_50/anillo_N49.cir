@@ -1,0 +1,3717 @@
+* Anillo de 49 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=ring acoplador=fixed R4=43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k,43k Rc=50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg,50Meg seed=1 alimentacion=+-9 V
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=43k   $ resistencia de control (si es igual en todos)
+.param Rcval=50Meg   $ resistencia de acoplamiento
+V1 V+ 0 9
+V2 0 V- 9
+
+* ---------------- oscilador 1  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 200k
+R2_1 nx_1 z1 100k
+R3_1 x1 nx_1 2000k
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 10k
+R4_1 ninv_1 y1 {R4val}
+R6_1 inv_1 ninv_1 10k
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100k
+R13_1 y1 ny_1 5000k
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 10k
+R9_1 nd_1 0 68k
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 150k
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 100k
+R12_1 z1 nz_1 100k
+C3_1 z1 nz_1 1n
+XUc_1_49 cp_1_49 cm_1_49 V+ V- c_1_49 TL082
+Rca_1_49 cm_1_49 y1 1k
+Rcf_1_49 c_1_49 cm_1_49 1k
+Rcb_1_49 cp_1_49 y49 1k
+Rcg_1_49 cp_1_49 0 1k
+XUc_1_2 cp_1_2 cm_1_2 V+ V- c_1_2 TL082
+Rca_1_2 cm_1_2 y1 1k
+Rcf_1_2 c_1_2 cm_1_2 1k
+Rcb_1_2 cp_1_2 y2 1k
+Rcg_1_2 cp_1_2 0 1k
+XUs_1 0 ns_1 V+ V- s_1 TL082
+Rsf_1 s_1 ns_1 1k
+Rs_1_49 ns_1 c_1_49 1k
+Rs_1_2 ns_1 c_1_2 1k
+Rcoup_1 ny_1 s_1 {Rcval}
+
+* ---------------- oscilador 2  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_2 0 nx_2 V+ V- x2 TL082
+R1_2 nx_2 y2 200k
+R2_2 nx_2 z2 100k
+R3_2 x2 nx_2 2000k
+C1_2 x2 nx_2 1n
+XU8_2 0 ninv_2 V+ V- inv_2 TL082
+R5_2 ninv_2 x2 10k
+R4_2 ninv_2 y2 {R4val}
+R6_2 inv_2 ninv_2 10k
+XUy_2 0 ny_2 V+ V- y2 TL082
+R7_2 ny_2 inv_2 100k
+R13_2 y2 ny_2 5000k
+C2_2 y2 ny_2 1n
+R8_2 x2 nd_2 10k
+R9_2 nd_2 0 68k
+D1_2 nd_2 ng_2 1N4148
+XU4_2 0 ng_2 V+ V- g_2 TL082
+R10_2 g_2 ng_2 150k
+XUz_2 0 nz_2 V+ V- z2 TL082
+R11_2 nz_2 g_2 100k
+R12_2 z2 nz_2 100k
+C3_2 z2 nz_2 1n
+XUc_2_1 cp_2_1 cm_2_1 V+ V- c_2_1 TL082
+Rca_2_1 cm_2_1 y2 1k
+Rcf_2_1 c_2_1 cm_2_1 1k
+Rcb_2_1 cp_2_1 y1 1k
+Rcg_2_1 cp_2_1 0 1k
+XUc_2_3 cp_2_3 cm_2_3 V+ V- c_2_3 TL082
+Rca_2_3 cm_2_3 y2 1k
+Rcf_2_3 c_2_3 cm_2_3 1k
+Rcb_2_3 cp_2_3 y3 1k
+Rcg_2_3 cp_2_3 0 1k
+XUs_2 0 ns_2 V+ V- s_2 TL082
+Rsf_2 s_2 ns_2 1k
+Rs_2_1 ns_2 c_2_1 1k
+Rs_2_3 ns_2 c_2_3 1k
+Rcoup_2 ny_2 s_2 {Rcval}
+
+* ---------------- oscilador 3  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_3 0 nx_3 V+ V- x3 TL082
+R1_3 nx_3 y3 200k
+R2_3 nx_3 z3 100k
+R3_3 x3 nx_3 2000k
+C1_3 x3 nx_3 1n
+XU8_3 0 ninv_3 V+ V- inv_3 TL082
+R5_3 ninv_3 x3 10k
+R4_3 ninv_3 y3 {R4val}
+R6_3 inv_3 ninv_3 10k
+XUy_3 0 ny_3 V+ V- y3 TL082
+R7_3 ny_3 inv_3 100k
+R13_3 y3 ny_3 5000k
+C2_3 y3 ny_3 1n
+R8_3 x3 nd_3 10k
+R9_3 nd_3 0 68k
+D1_3 nd_3 ng_3 1N4148
+XU4_3 0 ng_3 V+ V- g_3 TL082
+R10_3 g_3 ng_3 150k
+XUz_3 0 nz_3 V+ V- z3 TL082
+R11_3 nz_3 g_3 100k
+R12_3 z3 nz_3 100k
+C3_3 z3 nz_3 1n
+XUc_3_2 cp_3_2 cm_3_2 V+ V- c_3_2 TL082
+Rca_3_2 cm_3_2 y3 1k
+Rcf_3_2 c_3_2 cm_3_2 1k
+Rcb_3_2 cp_3_2 y2 1k
+Rcg_3_2 cp_3_2 0 1k
+XUc_3_4 cp_3_4 cm_3_4 V+ V- c_3_4 TL082
+Rca_3_4 cm_3_4 y3 1k
+Rcf_3_4 c_3_4 cm_3_4 1k
+Rcb_3_4 cp_3_4 y4 1k
+Rcg_3_4 cp_3_4 0 1k
+XUs_3 0 ns_3 V+ V- s_3 TL082
+Rsf_3 s_3 ns_3 1k
+Rs_3_2 ns_3 c_3_2 1k
+Rs_3_4 ns_3 c_3_4 1k
+Rcoup_3 ny_3 s_3 {Rcval}
+
+* ---------------- oscilador 4  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_4 0 nx_4 V+ V- x4 TL082
+R1_4 nx_4 y4 200k
+R2_4 nx_4 z4 100k
+R3_4 x4 nx_4 2000k
+C1_4 x4 nx_4 1n
+XU8_4 0 ninv_4 V+ V- inv_4 TL082
+R5_4 ninv_4 x4 10k
+R4_4 ninv_4 y4 {R4val}
+R6_4 inv_4 ninv_4 10k
+XUy_4 0 ny_4 V+ V- y4 TL082
+R7_4 ny_4 inv_4 100k
+R13_4 y4 ny_4 5000k
+C2_4 y4 ny_4 1n
+R8_4 x4 nd_4 10k
+R9_4 nd_4 0 68k
+D1_4 nd_4 ng_4 1N4148
+XU4_4 0 ng_4 V+ V- g_4 TL082
+R10_4 g_4 ng_4 150k
+XUz_4 0 nz_4 V+ V- z4 TL082
+R11_4 nz_4 g_4 100k
+R12_4 z4 nz_4 100k
+C3_4 z4 nz_4 1n
+XUc_4_3 cp_4_3 cm_4_3 V+ V- c_4_3 TL082
+Rca_4_3 cm_4_3 y4 1k
+Rcf_4_3 c_4_3 cm_4_3 1k
+Rcb_4_3 cp_4_3 y3 1k
+Rcg_4_3 cp_4_3 0 1k
+XUc_4_5 cp_4_5 cm_4_5 V+ V- c_4_5 TL082
+Rca_4_5 cm_4_5 y4 1k
+Rcf_4_5 c_4_5 cm_4_5 1k
+Rcb_4_5 cp_4_5 y5 1k
+Rcg_4_5 cp_4_5 0 1k
+XUs_4 0 ns_4 V+ V- s_4 TL082
+Rsf_4 s_4 ns_4 1k
+Rs_4_3 ns_4 c_4_3 1k
+Rs_4_5 ns_4 c_4_5 1k
+Rcoup_4 ny_4 s_4 {Rcval}
+
+* ---------------- oscilador 5  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_5 0 nx_5 V+ V- x5 TL082
+R1_5 nx_5 y5 200k
+R2_5 nx_5 z5 100k
+R3_5 x5 nx_5 2000k
+C1_5 x5 nx_5 1n
+XU8_5 0 ninv_5 V+ V- inv_5 TL082
+R5_5 ninv_5 x5 10k
+R4_5 ninv_5 y5 {R4val}
+R6_5 inv_5 ninv_5 10k
+XUy_5 0 ny_5 V+ V- y5 TL082
+R7_5 ny_5 inv_5 100k
+R13_5 y5 ny_5 5000k
+C2_5 y5 ny_5 1n
+R8_5 x5 nd_5 10k
+R9_5 nd_5 0 68k
+D1_5 nd_5 ng_5 1N4148
+XU4_5 0 ng_5 V+ V- g_5 TL082
+R10_5 g_5 ng_5 150k
+XUz_5 0 nz_5 V+ V- z5 TL082
+R11_5 nz_5 g_5 100k
+R12_5 z5 nz_5 100k
+C3_5 z5 nz_5 1n
+XUc_5_4 cp_5_4 cm_5_4 V+ V- c_5_4 TL082
+Rca_5_4 cm_5_4 y5 1k
+Rcf_5_4 c_5_4 cm_5_4 1k
+Rcb_5_4 cp_5_4 y4 1k
+Rcg_5_4 cp_5_4 0 1k
+XUc_5_6 cp_5_6 cm_5_6 V+ V- c_5_6 TL082
+Rca_5_6 cm_5_6 y5 1k
+Rcf_5_6 c_5_6 cm_5_6 1k
+Rcb_5_6 cp_5_6 y6 1k
+Rcg_5_6 cp_5_6 0 1k
+XUs_5 0 ns_5 V+ V- s_5 TL082
+Rsf_5 s_5 ns_5 1k
+Rs_5_4 ns_5 c_5_4 1k
+Rs_5_6 ns_5 c_5_6 1k
+Rcoup_5 ny_5 s_5 {Rcval}
+
+* ---------------- oscilador 6  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_6 0 nx_6 V+ V- x6 TL082
+R1_6 nx_6 y6 200k
+R2_6 nx_6 z6 100k
+R3_6 x6 nx_6 2000k
+C1_6 x6 nx_6 1n
+XU8_6 0 ninv_6 V+ V- inv_6 TL082
+R5_6 ninv_6 x6 10k
+R4_6 ninv_6 y6 {R4val}
+R6_6 inv_6 ninv_6 10k
+XUy_6 0 ny_6 V+ V- y6 TL082
+R7_6 ny_6 inv_6 100k
+R13_6 y6 ny_6 5000k
+C2_6 y6 ny_6 1n
+R8_6 x6 nd_6 10k
+R9_6 nd_6 0 68k
+D1_6 nd_6 ng_6 1N4148
+XU4_6 0 ng_6 V+ V- g_6 TL082
+R10_6 g_6 ng_6 150k
+XUz_6 0 nz_6 V+ V- z6 TL082
+R11_6 nz_6 g_6 100k
+R12_6 z6 nz_6 100k
+C3_6 z6 nz_6 1n
+XUc_6_5 cp_6_5 cm_6_5 V+ V- c_6_5 TL082
+Rca_6_5 cm_6_5 y6 1k
+Rcf_6_5 c_6_5 cm_6_5 1k
+Rcb_6_5 cp_6_5 y5 1k
+Rcg_6_5 cp_6_5 0 1k
+XUc_6_7 cp_6_7 cm_6_7 V+ V- c_6_7 TL082
+Rca_6_7 cm_6_7 y6 1k
+Rcf_6_7 c_6_7 cm_6_7 1k
+Rcb_6_7 cp_6_7 y7 1k
+Rcg_6_7 cp_6_7 0 1k
+XUs_6 0 ns_6 V+ V- s_6 TL082
+Rsf_6 s_6 ns_6 1k
+Rs_6_5 ns_6 c_6_5 1k
+Rs_6_7 ns_6 c_6_7 1k
+Rcoup_6 ny_6 s_6 {Rcval}
+
+* ---------------- oscilador 7  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_7 0 nx_7 V+ V- x7 TL082
+R1_7 nx_7 y7 200k
+R2_7 nx_7 z7 100k
+R3_7 x7 nx_7 2000k
+C1_7 x7 nx_7 1n
+XU8_7 0 ninv_7 V+ V- inv_7 TL082
+R5_7 ninv_7 x7 10k
+R4_7 ninv_7 y7 {R4val}
+R6_7 inv_7 ninv_7 10k
+XUy_7 0 ny_7 V+ V- y7 TL082
+R7_7 ny_7 inv_7 100k
+R13_7 y7 ny_7 5000k
+C2_7 y7 ny_7 1n
+R8_7 x7 nd_7 10k
+R9_7 nd_7 0 68k
+D1_7 nd_7 ng_7 1N4148
+XU4_7 0 ng_7 V+ V- g_7 TL082
+R10_7 g_7 ng_7 150k
+XUz_7 0 nz_7 V+ V- z7 TL082
+R11_7 nz_7 g_7 100k
+R12_7 z7 nz_7 100k
+C3_7 z7 nz_7 1n
+XUc_7_6 cp_7_6 cm_7_6 V+ V- c_7_6 TL082
+Rca_7_6 cm_7_6 y7 1k
+Rcf_7_6 c_7_6 cm_7_6 1k
+Rcb_7_6 cp_7_6 y6 1k
+Rcg_7_6 cp_7_6 0 1k
+XUc_7_8 cp_7_8 cm_7_8 V+ V- c_7_8 TL082
+Rca_7_8 cm_7_8 y7 1k
+Rcf_7_8 c_7_8 cm_7_8 1k
+Rcb_7_8 cp_7_8 y8 1k
+Rcg_7_8 cp_7_8 0 1k
+XUs_7 0 ns_7 V+ V- s_7 TL082
+Rsf_7 s_7 ns_7 1k
+Rs_7_6 ns_7 c_7_6 1k
+Rs_7_8 ns_7 c_7_8 1k
+Rcoup_7 ny_7 s_7 {Rcval}
+
+* ---------------- oscilador 8  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_8 0 nx_8 V+ V- x8 TL082
+R1_8 nx_8 y8 200k
+R2_8 nx_8 z8 100k
+R3_8 x8 nx_8 2000k
+C1_8 x8 nx_8 1n
+XU8_8 0 ninv_8 V+ V- inv_8 TL082
+R5_8 ninv_8 x8 10k
+R4_8 ninv_8 y8 {R4val}
+R6_8 inv_8 ninv_8 10k
+XUy_8 0 ny_8 V+ V- y8 TL082
+R7_8 ny_8 inv_8 100k
+R13_8 y8 ny_8 5000k
+C2_8 y8 ny_8 1n
+R8_8 x8 nd_8 10k
+R9_8 nd_8 0 68k
+D1_8 nd_8 ng_8 1N4148
+XU4_8 0 ng_8 V+ V- g_8 TL082
+R10_8 g_8 ng_8 150k
+XUz_8 0 nz_8 V+ V- z8 TL082
+R11_8 nz_8 g_8 100k
+R12_8 z8 nz_8 100k
+C3_8 z8 nz_8 1n
+XUc_8_7 cp_8_7 cm_8_7 V+ V- c_8_7 TL082
+Rca_8_7 cm_8_7 y8 1k
+Rcf_8_7 c_8_7 cm_8_7 1k
+Rcb_8_7 cp_8_7 y7 1k
+Rcg_8_7 cp_8_7 0 1k
+XUc_8_9 cp_8_9 cm_8_9 V+ V- c_8_9 TL082
+Rca_8_9 cm_8_9 y8 1k
+Rcf_8_9 c_8_9 cm_8_9 1k
+Rcb_8_9 cp_8_9 y9 1k
+Rcg_8_9 cp_8_9 0 1k
+XUs_8 0 ns_8 V+ V- s_8 TL082
+Rsf_8 s_8 ns_8 1k
+Rs_8_7 ns_8 c_8_7 1k
+Rs_8_9 ns_8 c_8_9 1k
+Rcoup_8 ny_8 s_8 {Rcval}
+
+* ---------------- oscilador 9  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_9 0 nx_9 V+ V- x9 TL082
+R1_9 nx_9 y9 200k
+R2_9 nx_9 z9 100k
+R3_9 x9 nx_9 2000k
+C1_9 x9 nx_9 1n
+XU8_9 0 ninv_9 V+ V- inv_9 TL082
+R5_9 ninv_9 x9 10k
+R4_9 ninv_9 y9 {R4val}
+R6_9 inv_9 ninv_9 10k
+XUy_9 0 ny_9 V+ V- y9 TL082
+R7_9 ny_9 inv_9 100k
+R13_9 y9 ny_9 5000k
+C2_9 y9 ny_9 1n
+R8_9 x9 nd_9 10k
+R9_9 nd_9 0 68k
+D1_9 nd_9 ng_9 1N4148
+XU4_9 0 ng_9 V+ V- g_9 TL082
+R10_9 g_9 ng_9 150k
+XUz_9 0 nz_9 V+ V- z9 TL082
+R11_9 nz_9 g_9 100k
+R12_9 z9 nz_9 100k
+C3_9 z9 nz_9 1n
+XUc_9_8 cp_9_8 cm_9_8 V+ V- c_9_8 TL082
+Rca_9_8 cm_9_8 y9 1k
+Rcf_9_8 c_9_8 cm_9_8 1k
+Rcb_9_8 cp_9_8 y8 1k
+Rcg_9_8 cp_9_8 0 1k
+XUc_9_10 cp_9_10 cm_9_10 V+ V- c_9_10 TL082
+Rca_9_10 cm_9_10 y9 1k
+Rcf_9_10 c_9_10 cm_9_10 1k
+Rcb_9_10 cp_9_10 y10 1k
+Rcg_9_10 cp_9_10 0 1k
+XUs_9 0 ns_9 V+ V- s_9 TL082
+Rsf_9 s_9 ns_9 1k
+Rs_9_8 ns_9 c_9_8 1k
+Rs_9_10 ns_9 c_9_10 1k
+Rcoup_9 ny_9 s_9 {Rcval}
+
+* ---------------- oscilador 10  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_10 0 nx_10 V+ V- x10 TL082
+R1_10 nx_10 y10 200k
+R2_10 nx_10 z10 100k
+R3_10 x10 nx_10 2000k
+C1_10 x10 nx_10 1n
+XU8_10 0 ninv_10 V+ V- inv_10 TL082
+R5_10 ninv_10 x10 10k
+R4_10 ninv_10 y10 {R4val}
+R6_10 inv_10 ninv_10 10k
+XUy_10 0 ny_10 V+ V- y10 TL082
+R7_10 ny_10 inv_10 100k
+R13_10 y10 ny_10 5000k
+C2_10 y10 ny_10 1n
+R8_10 x10 nd_10 10k
+R9_10 nd_10 0 68k
+D1_10 nd_10 ng_10 1N4148
+XU4_10 0 ng_10 V+ V- g_10 TL082
+R10_10 g_10 ng_10 150k
+XUz_10 0 nz_10 V+ V- z10 TL082
+R11_10 nz_10 g_10 100k
+R12_10 z10 nz_10 100k
+C3_10 z10 nz_10 1n
+XUc_10_9 cp_10_9 cm_10_9 V+ V- c_10_9 TL082
+Rca_10_9 cm_10_9 y10 1k
+Rcf_10_9 c_10_9 cm_10_9 1k
+Rcb_10_9 cp_10_9 y9 1k
+Rcg_10_9 cp_10_9 0 1k
+XUc_10_11 cp_10_11 cm_10_11 V+ V- c_10_11 TL082
+Rca_10_11 cm_10_11 y10 1k
+Rcf_10_11 c_10_11 cm_10_11 1k
+Rcb_10_11 cp_10_11 y11 1k
+Rcg_10_11 cp_10_11 0 1k
+XUs_10 0 ns_10 V+ V- s_10 TL082
+Rsf_10 s_10 ns_10 1k
+Rs_10_9 ns_10 c_10_9 1k
+Rs_10_11 ns_10 c_10_11 1k
+Rcoup_10 ny_10 s_10 {Rcval}
+
+* ---------------- oscilador 11  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_11 0 nx_11 V+ V- x11 TL082
+R1_11 nx_11 y11 200k
+R2_11 nx_11 z11 100k
+R3_11 x11 nx_11 2000k
+C1_11 x11 nx_11 1n
+XU8_11 0 ninv_11 V+ V- inv_11 TL082
+R5_11 ninv_11 x11 10k
+R4_11 ninv_11 y11 {R4val}
+R6_11 inv_11 ninv_11 10k
+XUy_11 0 ny_11 V+ V- y11 TL082
+R7_11 ny_11 inv_11 100k
+R13_11 y11 ny_11 5000k
+C2_11 y11 ny_11 1n
+R8_11 x11 nd_11 10k
+R9_11 nd_11 0 68k
+D1_11 nd_11 ng_11 1N4148
+XU4_11 0 ng_11 V+ V- g_11 TL082
+R10_11 g_11 ng_11 150k
+XUz_11 0 nz_11 V+ V- z11 TL082
+R11_11 nz_11 g_11 100k
+R12_11 z11 nz_11 100k
+C3_11 z11 nz_11 1n
+XUc_11_10 cp_11_10 cm_11_10 V+ V- c_11_10 TL082
+Rca_11_10 cm_11_10 y11 1k
+Rcf_11_10 c_11_10 cm_11_10 1k
+Rcb_11_10 cp_11_10 y10 1k
+Rcg_11_10 cp_11_10 0 1k
+XUc_11_12 cp_11_12 cm_11_12 V+ V- c_11_12 TL082
+Rca_11_12 cm_11_12 y11 1k
+Rcf_11_12 c_11_12 cm_11_12 1k
+Rcb_11_12 cp_11_12 y12 1k
+Rcg_11_12 cp_11_12 0 1k
+XUs_11 0 ns_11 V+ V- s_11 TL082
+Rsf_11 s_11 ns_11 1k
+Rs_11_10 ns_11 c_11_10 1k
+Rs_11_12 ns_11 c_11_12 1k
+Rcoup_11 ny_11 s_11 {Rcval}
+
+* ---------------- oscilador 12  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_12 0 nx_12 V+ V- x12 TL082
+R1_12 nx_12 y12 200k
+R2_12 nx_12 z12 100k
+R3_12 x12 nx_12 2000k
+C1_12 x12 nx_12 1n
+XU8_12 0 ninv_12 V+ V- inv_12 TL082
+R5_12 ninv_12 x12 10k
+R4_12 ninv_12 y12 {R4val}
+R6_12 inv_12 ninv_12 10k
+XUy_12 0 ny_12 V+ V- y12 TL082
+R7_12 ny_12 inv_12 100k
+R13_12 y12 ny_12 5000k
+C2_12 y12 ny_12 1n
+R8_12 x12 nd_12 10k
+R9_12 nd_12 0 68k
+D1_12 nd_12 ng_12 1N4148
+XU4_12 0 ng_12 V+ V- g_12 TL082
+R10_12 g_12 ng_12 150k
+XUz_12 0 nz_12 V+ V- z12 TL082
+R11_12 nz_12 g_12 100k
+R12_12 z12 nz_12 100k
+C3_12 z12 nz_12 1n
+XUc_12_11 cp_12_11 cm_12_11 V+ V- c_12_11 TL082
+Rca_12_11 cm_12_11 y12 1k
+Rcf_12_11 c_12_11 cm_12_11 1k
+Rcb_12_11 cp_12_11 y11 1k
+Rcg_12_11 cp_12_11 0 1k
+XUc_12_13 cp_12_13 cm_12_13 V+ V- c_12_13 TL082
+Rca_12_13 cm_12_13 y12 1k
+Rcf_12_13 c_12_13 cm_12_13 1k
+Rcb_12_13 cp_12_13 y13 1k
+Rcg_12_13 cp_12_13 0 1k
+XUs_12 0 ns_12 V+ V- s_12 TL082
+Rsf_12 s_12 ns_12 1k
+Rs_12_11 ns_12 c_12_11 1k
+Rs_12_13 ns_12 c_12_13 1k
+Rcoup_12 ny_12 s_12 {Rcval}
+
+* ---------------- oscilador 13  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_13 0 nx_13 V+ V- x13 TL082
+R1_13 nx_13 y13 200k
+R2_13 nx_13 z13 100k
+R3_13 x13 nx_13 2000k
+C1_13 x13 nx_13 1n
+XU8_13 0 ninv_13 V+ V- inv_13 TL082
+R5_13 ninv_13 x13 10k
+R4_13 ninv_13 y13 {R4val}
+R6_13 inv_13 ninv_13 10k
+XUy_13 0 ny_13 V+ V- y13 TL082
+R7_13 ny_13 inv_13 100k
+R13_13 y13 ny_13 5000k
+C2_13 y13 ny_13 1n
+R8_13 x13 nd_13 10k
+R9_13 nd_13 0 68k
+D1_13 nd_13 ng_13 1N4148
+XU4_13 0 ng_13 V+ V- g_13 TL082
+R10_13 g_13 ng_13 150k
+XUz_13 0 nz_13 V+ V- z13 TL082
+R11_13 nz_13 g_13 100k
+R12_13 z13 nz_13 100k
+C3_13 z13 nz_13 1n
+XUc_13_12 cp_13_12 cm_13_12 V+ V- c_13_12 TL082
+Rca_13_12 cm_13_12 y13 1k
+Rcf_13_12 c_13_12 cm_13_12 1k
+Rcb_13_12 cp_13_12 y12 1k
+Rcg_13_12 cp_13_12 0 1k
+XUc_13_14 cp_13_14 cm_13_14 V+ V- c_13_14 TL082
+Rca_13_14 cm_13_14 y13 1k
+Rcf_13_14 c_13_14 cm_13_14 1k
+Rcb_13_14 cp_13_14 y14 1k
+Rcg_13_14 cp_13_14 0 1k
+XUs_13 0 ns_13 V+ V- s_13 TL082
+Rsf_13 s_13 ns_13 1k
+Rs_13_12 ns_13 c_13_12 1k
+Rs_13_14 ns_13 c_13_14 1k
+Rcoup_13 ny_13 s_13 {Rcval}
+
+* ---------------- oscilador 14  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_14 0 nx_14 V+ V- x14 TL082
+R1_14 nx_14 y14 200k
+R2_14 nx_14 z14 100k
+R3_14 x14 nx_14 2000k
+C1_14 x14 nx_14 1n
+XU8_14 0 ninv_14 V+ V- inv_14 TL082
+R5_14 ninv_14 x14 10k
+R4_14 ninv_14 y14 {R4val}
+R6_14 inv_14 ninv_14 10k
+XUy_14 0 ny_14 V+ V- y14 TL082
+R7_14 ny_14 inv_14 100k
+R13_14 y14 ny_14 5000k
+C2_14 y14 ny_14 1n
+R8_14 x14 nd_14 10k
+R9_14 nd_14 0 68k
+D1_14 nd_14 ng_14 1N4148
+XU4_14 0 ng_14 V+ V- g_14 TL082
+R10_14 g_14 ng_14 150k
+XUz_14 0 nz_14 V+ V- z14 TL082
+R11_14 nz_14 g_14 100k
+R12_14 z14 nz_14 100k
+C3_14 z14 nz_14 1n
+XUc_14_13 cp_14_13 cm_14_13 V+ V- c_14_13 TL082
+Rca_14_13 cm_14_13 y14 1k
+Rcf_14_13 c_14_13 cm_14_13 1k
+Rcb_14_13 cp_14_13 y13 1k
+Rcg_14_13 cp_14_13 0 1k
+XUc_14_15 cp_14_15 cm_14_15 V+ V- c_14_15 TL082
+Rca_14_15 cm_14_15 y14 1k
+Rcf_14_15 c_14_15 cm_14_15 1k
+Rcb_14_15 cp_14_15 y15 1k
+Rcg_14_15 cp_14_15 0 1k
+XUs_14 0 ns_14 V+ V- s_14 TL082
+Rsf_14 s_14 ns_14 1k
+Rs_14_13 ns_14 c_14_13 1k
+Rs_14_15 ns_14 c_14_15 1k
+Rcoup_14 ny_14 s_14 {Rcval}
+
+* ---------------- oscilador 15  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_15 0 nx_15 V+ V- x15 TL082
+R1_15 nx_15 y15 200k
+R2_15 nx_15 z15 100k
+R3_15 x15 nx_15 2000k
+C1_15 x15 nx_15 1n
+XU8_15 0 ninv_15 V+ V- inv_15 TL082
+R5_15 ninv_15 x15 10k
+R4_15 ninv_15 y15 {R4val}
+R6_15 inv_15 ninv_15 10k
+XUy_15 0 ny_15 V+ V- y15 TL082
+R7_15 ny_15 inv_15 100k
+R13_15 y15 ny_15 5000k
+C2_15 y15 ny_15 1n
+R8_15 x15 nd_15 10k
+R9_15 nd_15 0 68k
+D1_15 nd_15 ng_15 1N4148
+XU4_15 0 ng_15 V+ V- g_15 TL082
+R10_15 g_15 ng_15 150k
+XUz_15 0 nz_15 V+ V- z15 TL082
+R11_15 nz_15 g_15 100k
+R12_15 z15 nz_15 100k
+C3_15 z15 nz_15 1n
+XUc_15_14 cp_15_14 cm_15_14 V+ V- c_15_14 TL082
+Rca_15_14 cm_15_14 y15 1k
+Rcf_15_14 c_15_14 cm_15_14 1k
+Rcb_15_14 cp_15_14 y14 1k
+Rcg_15_14 cp_15_14 0 1k
+XUc_15_16 cp_15_16 cm_15_16 V+ V- c_15_16 TL082
+Rca_15_16 cm_15_16 y15 1k
+Rcf_15_16 c_15_16 cm_15_16 1k
+Rcb_15_16 cp_15_16 y16 1k
+Rcg_15_16 cp_15_16 0 1k
+XUs_15 0 ns_15 V+ V- s_15 TL082
+Rsf_15 s_15 ns_15 1k
+Rs_15_14 ns_15 c_15_14 1k
+Rs_15_16 ns_15 c_15_16 1k
+Rcoup_15 ny_15 s_15 {Rcval}
+
+* ---------------- oscilador 16  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_16 0 nx_16 V+ V- x16 TL082
+R1_16 nx_16 y16 200k
+R2_16 nx_16 z16 100k
+R3_16 x16 nx_16 2000k
+C1_16 x16 nx_16 1n
+XU8_16 0 ninv_16 V+ V- inv_16 TL082
+R5_16 ninv_16 x16 10k
+R4_16 ninv_16 y16 {R4val}
+R6_16 inv_16 ninv_16 10k
+XUy_16 0 ny_16 V+ V- y16 TL082
+R7_16 ny_16 inv_16 100k
+R13_16 y16 ny_16 5000k
+C2_16 y16 ny_16 1n
+R8_16 x16 nd_16 10k
+R9_16 nd_16 0 68k
+D1_16 nd_16 ng_16 1N4148
+XU4_16 0 ng_16 V+ V- g_16 TL082
+R10_16 g_16 ng_16 150k
+XUz_16 0 nz_16 V+ V- z16 TL082
+R11_16 nz_16 g_16 100k
+R12_16 z16 nz_16 100k
+C3_16 z16 nz_16 1n
+XUc_16_15 cp_16_15 cm_16_15 V+ V- c_16_15 TL082
+Rca_16_15 cm_16_15 y16 1k
+Rcf_16_15 c_16_15 cm_16_15 1k
+Rcb_16_15 cp_16_15 y15 1k
+Rcg_16_15 cp_16_15 0 1k
+XUc_16_17 cp_16_17 cm_16_17 V+ V- c_16_17 TL082
+Rca_16_17 cm_16_17 y16 1k
+Rcf_16_17 c_16_17 cm_16_17 1k
+Rcb_16_17 cp_16_17 y17 1k
+Rcg_16_17 cp_16_17 0 1k
+XUs_16 0 ns_16 V+ V- s_16 TL082
+Rsf_16 s_16 ns_16 1k
+Rs_16_15 ns_16 c_16_15 1k
+Rs_16_17 ns_16 c_16_17 1k
+Rcoup_16 ny_16 s_16 {Rcval}
+
+* ---------------- oscilador 17  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_17 0 nx_17 V+ V- x17 TL082
+R1_17 nx_17 y17 200k
+R2_17 nx_17 z17 100k
+R3_17 x17 nx_17 2000k
+C1_17 x17 nx_17 1n
+XU8_17 0 ninv_17 V+ V- inv_17 TL082
+R5_17 ninv_17 x17 10k
+R4_17 ninv_17 y17 {R4val}
+R6_17 inv_17 ninv_17 10k
+XUy_17 0 ny_17 V+ V- y17 TL082
+R7_17 ny_17 inv_17 100k
+R13_17 y17 ny_17 5000k
+C2_17 y17 ny_17 1n
+R8_17 x17 nd_17 10k
+R9_17 nd_17 0 68k
+D1_17 nd_17 ng_17 1N4148
+XU4_17 0 ng_17 V+ V- g_17 TL082
+R10_17 g_17 ng_17 150k
+XUz_17 0 nz_17 V+ V- z17 TL082
+R11_17 nz_17 g_17 100k
+R12_17 z17 nz_17 100k
+C3_17 z17 nz_17 1n
+XUc_17_16 cp_17_16 cm_17_16 V+ V- c_17_16 TL082
+Rca_17_16 cm_17_16 y17 1k
+Rcf_17_16 c_17_16 cm_17_16 1k
+Rcb_17_16 cp_17_16 y16 1k
+Rcg_17_16 cp_17_16 0 1k
+XUc_17_18 cp_17_18 cm_17_18 V+ V- c_17_18 TL082
+Rca_17_18 cm_17_18 y17 1k
+Rcf_17_18 c_17_18 cm_17_18 1k
+Rcb_17_18 cp_17_18 y18 1k
+Rcg_17_18 cp_17_18 0 1k
+XUs_17 0 ns_17 V+ V- s_17 TL082
+Rsf_17 s_17 ns_17 1k
+Rs_17_16 ns_17 c_17_16 1k
+Rs_17_18 ns_17 c_17_18 1k
+Rcoup_17 ny_17 s_17 {Rcval}
+
+* ---------------- oscilador 18  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_18 0 nx_18 V+ V- x18 TL082
+R1_18 nx_18 y18 200k
+R2_18 nx_18 z18 100k
+R3_18 x18 nx_18 2000k
+C1_18 x18 nx_18 1n
+XU8_18 0 ninv_18 V+ V- inv_18 TL082
+R5_18 ninv_18 x18 10k
+R4_18 ninv_18 y18 {R4val}
+R6_18 inv_18 ninv_18 10k
+XUy_18 0 ny_18 V+ V- y18 TL082
+R7_18 ny_18 inv_18 100k
+R13_18 y18 ny_18 5000k
+C2_18 y18 ny_18 1n
+R8_18 x18 nd_18 10k
+R9_18 nd_18 0 68k
+D1_18 nd_18 ng_18 1N4148
+XU4_18 0 ng_18 V+ V- g_18 TL082
+R10_18 g_18 ng_18 150k
+XUz_18 0 nz_18 V+ V- z18 TL082
+R11_18 nz_18 g_18 100k
+R12_18 z18 nz_18 100k
+C3_18 z18 nz_18 1n
+XUc_18_17 cp_18_17 cm_18_17 V+ V- c_18_17 TL082
+Rca_18_17 cm_18_17 y18 1k
+Rcf_18_17 c_18_17 cm_18_17 1k
+Rcb_18_17 cp_18_17 y17 1k
+Rcg_18_17 cp_18_17 0 1k
+XUc_18_19 cp_18_19 cm_18_19 V+ V- c_18_19 TL082
+Rca_18_19 cm_18_19 y18 1k
+Rcf_18_19 c_18_19 cm_18_19 1k
+Rcb_18_19 cp_18_19 y19 1k
+Rcg_18_19 cp_18_19 0 1k
+XUs_18 0 ns_18 V+ V- s_18 TL082
+Rsf_18 s_18 ns_18 1k
+Rs_18_17 ns_18 c_18_17 1k
+Rs_18_19 ns_18 c_18_19 1k
+Rcoup_18 ny_18 s_18 {Rcval}
+
+* ---------------- oscilador 19  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_19 0 nx_19 V+ V- x19 TL082
+R1_19 nx_19 y19 200k
+R2_19 nx_19 z19 100k
+R3_19 x19 nx_19 2000k
+C1_19 x19 nx_19 1n
+XU8_19 0 ninv_19 V+ V- inv_19 TL082
+R5_19 ninv_19 x19 10k
+R4_19 ninv_19 y19 {R4val}
+R6_19 inv_19 ninv_19 10k
+XUy_19 0 ny_19 V+ V- y19 TL082
+R7_19 ny_19 inv_19 100k
+R13_19 y19 ny_19 5000k
+C2_19 y19 ny_19 1n
+R8_19 x19 nd_19 10k
+R9_19 nd_19 0 68k
+D1_19 nd_19 ng_19 1N4148
+XU4_19 0 ng_19 V+ V- g_19 TL082
+R10_19 g_19 ng_19 150k
+XUz_19 0 nz_19 V+ V- z19 TL082
+R11_19 nz_19 g_19 100k
+R12_19 z19 nz_19 100k
+C3_19 z19 nz_19 1n
+XUc_19_18 cp_19_18 cm_19_18 V+ V- c_19_18 TL082
+Rca_19_18 cm_19_18 y19 1k
+Rcf_19_18 c_19_18 cm_19_18 1k
+Rcb_19_18 cp_19_18 y18 1k
+Rcg_19_18 cp_19_18 0 1k
+XUc_19_20 cp_19_20 cm_19_20 V+ V- c_19_20 TL082
+Rca_19_20 cm_19_20 y19 1k
+Rcf_19_20 c_19_20 cm_19_20 1k
+Rcb_19_20 cp_19_20 y20 1k
+Rcg_19_20 cp_19_20 0 1k
+XUs_19 0 ns_19 V+ V- s_19 TL082
+Rsf_19 s_19 ns_19 1k
+Rs_19_18 ns_19 c_19_18 1k
+Rs_19_20 ns_19 c_19_20 1k
+Rcoup_19 ny_19 s_19 {Rcval}
+
+* ---------------- oscilador 20  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_20 0 nx_20 V+ V- x20 TL082
+R1_20 nx_20 y20 200k
+R2_20 nx_20 z20 100k
+R3_20 x20 nx_20 2000k
+C1_20 x20 nx_20 1n
+XU8_20 0 ninv_20 V+ V- inv_20 TL082
+R5_20 ninv_20 x20 10k
+R4_20 ninv_20 y20 {R4val}
+R6_20 inv_20 ninv_20 10k
+XUy_20 0 ny_20 V+ V- y20 TL082
+R7_20 ny_20 inv_20 100k
+R13_20 y20 ny_20 5000k
+C2_20 y20 ny_20 1n
+R8_20 x20 nd_20 10k
+R9_20 nd_20 0 68k
+D1_20 nd_20 ng_20 1N4148
+XU4_20 0 ng_20 V+ V- g_20 TL082
+R10_20 g_20 ng_20 150k
+XUz_20 0 nz_20 V+ V- z20 TL082
+R11_20 nz_20 g_20 100k
+R12_20 z20 nz_20 100k
+C3_20 z20 nz_20 1n
+XUc_20_19 cp_20_19 cm_20_19 V+ V- c_20_19 TL082
+Rca_20_19 cm_20_19 y20 1k
+Rcf_20_19 c_20_19 cm_20_19 1k
+Rcb_20_19 cp_20_19 y19 1k
+Rcg_20_19 cp_20_19 0 1k
+XUc_20_21 cp_20_21 cm_20_21 V+ V- c_20_21 TL082
+Rca_20_21 cm_20_21 y20 1k
+Rcf_20_21 c_20_21 cm_20_21 1k
+Rcb_20_21 cp_20_21 y21 1k
+Rcg_20_21 cp_20_21 0 1k
+XUs_20 0 ns_20 V+ V- s_20 TL082
+Rsf_20 s_20 ns_20 1k
+Rs_20_19 ns_20 c_20_19 1k
+Rs_20_21 ns_20 c_20_21 1k
+Rcoup_20 ny_20 s_20 {Rcval}
+
+* ---------------- oscilador 21  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_21 0 nx_21 V+ V- x21 TL082
+R1_21 nx_21 y21 200k
+R2_21 nx_21 z21 100k
+R3_21 x21 nx_21 2000k
+C1_21 x21 nx_21 1n
+XU8_21 0 ninv_21 V+ V- inv_21 TL082
+R5_21 ninv_21 x21 10k
+R4_21 ninv_21 y21 {R4val}
+R6_21 inv_21 ninv_21 10k
+XUy_21 0 ny_21 V+ V- y21 TL082
+R7_21 ny_21 inv_21 100k
+R13_21 y21 ny_21 5000k
+C2_21 y21 ny_21 1n
+R8_21 x21 nd_21 10k
+R9_21 nd_21 0 68k
+D1_21 nd_21 ng_21 1N4148
+XU4_21 0 ng_21 V+ V- g_21 TL082
+R10_21 g_21 ng_21 150k
+XUz_21 0 nz_21 V+ V- z21 TL082
+R11_21 nz_21 g_21 100k
+R12_21 z21 nz_21 100k
+C3_21 z21 nz_21 1n
+XUc_21_20 cp_21_20 cm_21_20 V+ V- c_21_20 TL082
+Rca_21_20 cm_21_20 y21 1k
+Rcf_21_20 c_21_20 cm_21_20 1k
+Rcb_21_20 cp_21_20 y20 1k
+Rcg_21_20 cp_21_20 0 1k
+XUc_21_22 cp_21_22 cm_21_22 V+ V- c_21_22 TL082
+Rca_21_22 cm_21_22 y21 1k
+Rcf_21_22 c_21_22 cm_21_22 1k
+Rcb_21_22 cp_21_22 y22 1k
+Rcg_21_22 cp_21_22 0 1k
+XUs_21 0 ns_21 V+ V- s_21 TL082
+Rsf_21 s_21 ns_21 1k
+Rs_21_20 ns_21 c_21_20 1k
+Rs_21_22 ns_21 c_21_22 1k
+Rcoup_21 ny_21 s_21 {Rcval}
+
+* ---------------- oscilador 22  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_22 0 nx_22 V+ V- x22 TL082
+R1_22 nx_22 y22 200k
+R2_22 nx_22 z22 100k
+R3_22 x22 nx_22 2000k
+C1_22 x22 nx_22 1n
+XU8_22 0 ninv_22 V+ V- inv_22 TL082
+R5_22 ninv_22 x22 10k
+R4_22 ninv_22 y22 {R4val}
+R6_22 inv_22 ninv_22 10k
+XUy_22 0 ny_22 V+ V- y22 TL082
+R7_22 ny_22 inv_22 100k
+R13_22 y22 ny_22 5000k
+C2_22 y22 ny_22 1n
+R8_22 x22 nd_22 10k
+R9_22 nd_22 0 68k
+D1_22 nd_22 ng_22 1N4148
+XU4_22 0 ng_22 V+ V- g_22 TL082
+R10_22 g_22 ng_22 150k
+XUz_22 0 nz_22 V+ V- z22 TL082
+R11_22 nz_22 g_22 100k
+R12_22 z22 nz_22 100k
+C3_22 z22 nz_22 1n
+XUc_22_21 cp_22_21 cm_22_21 V+ V- c_22_21 TL082
+Rca_22_21 cm_22_21 y22 1k
+Rcf_22_21 c_22_21 cm_22_21 1k
+Rcb_22_21 cp_22_21 y21 1k
+Rcg_22_21 cp_22_21 0 1k
+XUc_22_23 cp_22_23 cm_22_23 V+ V- c_22_23 TL082
+Rca_22_23 cm_22_23 y22 1k
+Rcf_22_23 c_22_23 cm_22_23 1k
+Rcb_22_23 cp_22_23 y23 1k
+Rcg_22_23 cp_22_23 0 1k
+XUs_22 0 ns_22 V+ V- s_22 TL082
+Rsf_22 s_22 ns_22 1k
+Rs_22_21 ns_22 c_22_21 1k
+Rs_22_23 ns_22 c_22_23 1k
+Rcoup_22 ny_22 s_22 {Rcval}
+
+* ---------------- oscilador 23  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_23 0 nx_23 V+ V- x23 TL082
+R1_23 nx_23 y23 200k
+R2_23 nx_23 z23 100k
+R3_23 x23 nx_23 2000k
+C1_23 x23 nx_23 1n
+XU8_23 0 ninv_23 V+ V- inv_23 TL082
+R5_23 ninv_23 x23 10k
+R4_23 ninv_23 y23 {R4val}
+R6_23 inv_23 ninv_23 10k
+XUy_23 0 ny_23 V+ V- y23 TL082
+R7_23 ny_23 inv_23 100k
+R13_23 y23 ny_23 5000k
+C2_23 y23 ny_23 1n
+R8_23 x23 nd_23 10k
+R9_23 nd_23 0 68k
+D1_23 nd_23 ng_23 1N4148
+XU4_23 0 ng_23 V+ V- g_23 TL082
+R10_23 g_23 ng_23 150k
+XUz_23 0 nz_23 V+ V- z23 TL082
+R11_23 nz_23 g_23 100k
+R12_23 z23 nz_23 100k
+C3_23 z23 nz_23 1n
+XUc_23_22 cp_23_22 cm_23_22 V+ V- c_23_22 TL082
+Rca_23_22 cm_23_22 y23 1k
+Rcf_23_22 c_23_22 cm_23_22 1k
+Rcb_23_22 cp_23_22 y22 1k
+Rcg_23_22 cp_23_22 0 1k
+XUc_23_24 cp_23_24 cm_23_24 V+ V- c_23_24 TL082
+Rca_23_24 cm_23_24 y23 1k
+Rcf_23_24 c_23_24 cm_23_24 1k
+Rcb_23_24 cp_23_24 y24 1k
+Rcg_23_24 cp_23_24 0 1k
+XUs_23 0 ns_23 V+ V- s_23 TL082
+Rsf_23 s_23 ns_23 1k
+Rs_23_22 ns_23 c_23_22 1k
+Rs_23_24 ns_23 c_23_24 1k
+Rcoup_23 ny_23 s_23 {Rcval}
+
+* ---------------- oscilador 24  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_24 0 nx_24 V+ V- x24 TL082
+R1_24 nx_24 y24 200k
+R2_24 nx_24 z24 100k
+R3_24 x24 nx_24 2000k
+C1_24 x24 nx_24 1n
+XU8_24 0 ninv_24 V+ V- inv_24 TL082
+R5_24 ninv_24 x24 10k
+R4_24 ninv_24 y24 {R4val}
+R6_24 inv_24 ninv_24 10k
+XUy_24 0 ny_24 V+ V- y24 TL082
+R7_24 ny_24 inv_24 100k
+R13_24 y24 ny_24 5000k
+C2_24 y24 ny_24 1n
+R8_24 x24 nd_24 10k
+R9_24 nd_24 0 68k
+D1_24 nd_24 ng_24 1N4148
+XU4_24 0 ng_24 V+ V- g_24 TL082
+R10_24 g_24 ng_24 150k
+XUz_24 0 nz_24 V+ V- z24 TL082
+R11_24 nz_24 g_24 100k
+R12_24 z24 nz_24 100k
+C3_24 z24 nz_24 1n
+XUc_24_23 cp_24_23 cm_24_23 V+ V- c_24_23 TL082
+Rca_24_23 cm_24_23 y24 1k
+Rcf_24_23 c_24_23 cm_24_23 1k
+Rcb_24_23 cp_24_23 y23 1k
+Rcg_24_23 cp_24_23 0 1k
+XUc_24_25 cp_24_25 cm_24_25 V+ V- c_24_25 TL082
+Rca_24_25 cm_24_25 y24 1k
+Rcf_24_25 c_24_25 cm_24_25 1k
+Rcb_24_25 cp_24_25 y25 1k
+Rcg_24_25 cp_24_25 0 1k
+XUs_24 0 ns_24 V+ V- s_24 TL082
+Rsf_24 s_24 ns_24 1k
+Rs_24_23 ns_24 c_24_23 1k
+Rs_24_25 ns_24 c_24_25 1k
+Rcoup_24 ny_24 s_24 {Rcval}
+
+* ---------------- oscilador 25  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_25 0 nx_25 V+ V- x25 TL082
+R1_25 nx_25 y25 200k
+R2_25 nx_25 z25 100k
+R3_25 x25 nx_25 2000k
+C1_25 x25 nx_25 1n
+XU8_25 0 ninv_25 V+ V- inv_25 TL082
+R5_25 ninv_25 x25 10k
+R4_25 ninv_25 y25 {R4val}
+R6_25 inv_25 ninv_25 10k
+XUy_25 0 ny_25 V+ V- y25 TL082
+R7_25 ny_25 inv_25 100k
+R13_25 y25 ny_25 5000k
+C2_25 y25 ny_25 1n
+R8_25 x25 nd_25 10k
+R9_25 nd_25 0 68k
+D1_25 nd_25 ng_25 1N4148
+XU4_25 0 ng_25 V+ V- g_25 TL082
+R10_25 g_25 ng_25 150k
+XUz_25 0 nz_25 V+ V- z25 TL082
+R11_25 nz_25 g_25 100k
+R12_25 z25 nz_25 100k
+C3_25 z25 nz_25 1n
+XUc_25_24 cp_25_24 cm_25_24 V+ V- c_25_24 TL082
+Rca_25_24 cm_25_24 y25 1k
+Rcf_25_24 c_25_24 cm_25_24 1k
+Rcb_25_24 cp_25_24 y24 1k
+Rcg_25_24 cp_25_24 0 1k
+XUc_25_26 cp_25_26 cm_25_26 V+ V- c_25_26 TL082
+Rca_25_26 cm_25_26 y25 1k
+Rcf_25_26 c_25_26 cm_25_26 1k
+Rcb_25_26 cp_25_26 y26 1k
+Rcg_25_26 cp_25_26 0 1k
+XUs_25 0 ns_25 V+ V- s_25 TL082
+Rsf_25 s_25 ns_25 1k
+Rs_25_24 ns_25 c_25_24 1k
+Rs_25_26 ns_25 c_25_26 1k
+Rcoup_25 ny_25 s_25 {Rcval}
+
+* ---------------- oscilador 26  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_26 0 nx_26 V+ V- x26 TL082
+R1_26 nx_26 y26 200k
+R2_26 nx_26 z26 100k
+R3_26 x26 nx_26 2000k
+C1_26 x26 nx_26 1n
+XU8_26 0 ninv_26 V+ V- inv_26 TL082
+R5_26 ninv_26 x26 10k
+R4_26 ninv_26 y26 {R4val}
+R6_26 inv_26 ninv_26 10k
+XUy_26 0 ny_26 V+ V- y26 TL082
+R7_26 ny_26 inv_26 100k
+R13_26 y26 ny_26 5000k
+C2_26 y26 ny_26 1n
+R8_26 x26 nd_26 10k
+R9_26 nd_26 0 68k
+D1_26 nd_26 ng_26 1N4148
+XU4_26 0 ng_26 V+ V- g_26 TL082
+R10_26 g_26 ng_26 150k
+XUz_26 0 nz_26 V+ V- z26 TL082
+R11_26 nz_26 g_26 100k
+R12_26 z26 nz_26 100k
+C3_26 z26 nz_26 1n
+XUc_26_25 cp_26_25 cm_26_25 V+ V- c_26_25 TL082
+Rca_26_25 cm_26_25 y26 1k
+Rcf_26_25 c_26_25 cm_26_25 1k
+Rcb_26_25 cp_26_25 y25 1k
+Rcg_26_25 cp_26_25 0 1k
+XUc_26_27 cp_26_27 cm_26_27 V+ V- c_26_27 TL082
+Rca_26_27 cm_26_27 y26 1k
+Rcf_26_27 c_26_27 cm_26_27 1k
+Rcb_26_27 cp_26_27 y27 1k
+Rcg_26_27 cp_26_27 0 1k
+XUs_26 0 ns_26 V+ V- s_26 TL082
+Rsf_26 s_26 ns_26 1k
+Rs_26_25 ns_26 c_26_25 1k
+Rs_26_27 ns_26 c_26_27 1k
+Rcoup_26 ny_26 s_26 {Rcval}
+
+* ---------------- oscilador 27  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_27 0 nx_27 V+ V- x27 TL082
+R1_27 nx_27 y27 200k
+R2_27 nx_27 z27 100k
+R3_27 x27 nx_27 2000k
+C1_27 x27 nx_27 1n
+XU8_27 0 ninv_27 V+ V- inv_27 TL082
+R5_27 ninv_27 x27 10k
+R4_27 ninv_27 y27 {R4val}
+R6_27 inv_27 ninv_27 10k
+XUy_27 0 ny_27 V+ V- y27 TL082
+R7_27 ny_27 inv_27 100k
+R13_27 y27 ny_27 5000k
+C2_27 y27 ny_27 1n
+R8_27 x27 nd_27 10k
+R9_27 nd_27 0 68k
+D1_27 nd_27 ng_27 1N4148
+XU4_27 0 ng_27 V+ V- g_27 TL082
+R10_27 g_27 ng_27 150k
+XUz_27 0 nz_27 V+ V- z27 TL082
+R11_27 nz_27 g_27 100k
+R12_27 z27 nz_27 100k
+C3_27 z27 nz_27 1n
+XUc_27_26 cp_27_26 cm_27_26 V+ V- c_27_26 TL082
+Rca_27_26 cm_27_26 y27 1k
+Rcf_27_26 c_27_26 cm_27_26 1k
+Rcb_27_26 cp_27_26 y26 1k
+Rcg_27_26 cp_27_26 0 1k
+XUc_27_28 cp_27_28 cm_27_28 V+ V- c_27_28 TL082
+Rca_27_28 cm_27_28 y27 1k
+Rcf_27_28 c_27_28 cm_27_28 1k
+Rcb_27_28 cp_27_28 y28 1k
+Rcg_27_28 cp_27_28 0 1k
+XUs_27 0 ns_27 V+ V- s_27 TL082
+Rsf_27 s_27 ns_27 1k
+Rs_27_26 ns_27 c_27_26 1k
+Rs_27_28 ns_27 c_27_28 1k
+Rcoup_27 ny_27 s_27 {Rcval}
+
+* ---------------- oscilador 28  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_28 0 nx_28 V+ V- x28 TL082
+R1_28 nx_28 y28 200k
+R2_28 nx_28 z28 100k
+R3_28 x28 nx_28 2000k
+C1_28 x28 nx_28 1n
+XU8_28 0 ninv_28 V+ V- inv_28 TL082
+R5_28 ninv_28 x28 10k
+R4_28 ninv_28 y28 {R4val}
+R6_28 inv_28 ninv_28 10k
+XUy_28 0 ny_28 V+ V- y28 TL082
+R7_28 ny_28 inv_28 100k
+R13_28 y28 ny_28 5000k
+C2_28 y28 ny_28 1n
+R8_28 x28 nd_28 10k
+R9_28 nd_28 0 68k
+D1_28 nd_28 ng_28 1N4148
+XU4_28 0 ng_28 V+ V- g_28 TL082
+R10_28 g_28 ng_28 150k
+XUz_28 0 nz_28 V+ V- z28 TL082
+R11_28 nz_28 g_28 100k
+R12_28 z28 nz_28 100k
+C3_28 z28 nz_28 1n
+XUc_28_27 cp_28_27 cm_28_27 V+ V- c_28_27 TL082
+Rca_28_27 cm_28_27 y28 1k
+Rcf_28_27 c_28_27 cm_28_27 1k
+Rcb_28_27 cp_28_27 y27 1k
+Rcg_28_27 cp_28_27 0 1k
+XUc_28_29 cp_28_29 cm_28_29 V+ V- c_28_29 TL082
+Rca_28_29 cm_28_29 y28 1k
+Rcf_28_29 c_28_29 cm_28_29 1k
+Rcb_28_29 cp_28_29 y29 1k
+Rcg_28_29 cp_28_29 0 1k
+XUs_28 0 ns_28 V+ V- s_28 TL082
+Rsf_28 s_28 ns_28 1k
+Rs_28_27 ns_28 c_28_27 1k
+Rs_28_29 ns_28 c_28_29 1k
+Rcoup_28 ny_28 s_28 {Rcval}
+
+* ---------------- oscilador 29  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_29 0 nx_29 V+ V- x29 TL082
+R1_29 nx_29 y29 200k
+R2_29 nx_29 z29 100k
+R3_29 x29 nx_29 2000k
+C1_29 x29 nx_29 1n
+XU8_29 0 ninv_29 V+ V- inv_29 TL082
+R5_29 ninv_29 x29 10k
+R4_29 ninv_29 y29 {R4val}
+R6_29 inv_29 ninv_29 10k
+XUy_29 0 ny_29 V+ V- y29 TL082
+R7_29 ny_29 inv_29 100k
+R13_29 y29 ny_29 5000k
+C2_29 y29 ny_29 1n
+R8_29 x29 nd_29 10k
+R9_29 nd_29 0 68k
+D1_29 nd_29 ng_29 1N4148
+XU4_29 0 ng_29 V+ V- g_29 TL082
+R10_29 g_29 ng_29 150k
+XUz_29 0 nz_29 V+ V- z29 TL082
+R11_29 nz_29 g_29 100k
+R12_29 z29 nz_29 100k
+C3_29 z29 nz_29 1n
+XUc_29_28 cp_29_28 cm_29_28 V+ V- c_29_28 TL082
+Rca_29_28 cm_29_28 y29 1k
+Rcf_29_28 c_29_28 cm_29_28 1k
+Rcb_29_28 cp_29_28 y28 1k
+Rcg_29_28 cp_29_28 0 1k
+XUc_29_30 cp_29_30 cm_29_30 V+ V- c_29_30 TL082
+Rca_29_30 cm_29_30 y29 1k
+Rcf_29_30 c_29_30 cm_29_30 1k
+Rcb_29_30 cp_29_30 y30 1k
+Rcg_29_30 cp_29_30 0 1k
+XUs_29 0 ns_29 V+ V- s_29 TL082
+Rsf_29 s_29 ns_29 1k
+Rs_29_28 ns_29 c_29_28 1k
+Rs_29_30 ns_29 c_29_30 1k
+Rcoup_29 ny_29 s_29 {Rcval}
+
+* ---------------- oscilador 30  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_30 0 nx_30 V+ V- x30 TL082
+R1_30 nx_30 y30 200k
+R2_30 nx_30 z30 100k
+R3_30 x30 nx_30 2000k
+C1_30 x30 nx_30 1n
+XU8_30 0 ninv_30 V+ V- inv_30 TL082
+R5_30 ninv_30 x30 10k
+R4_30 ninv_30 y30 {R4val}
+R6_30 inv_30 ninv_30 10k
+XUy_30 0 ny_30 V+ V- y30 TL082
+R7_30 ny_30 inv_30 100k
+R13_30 y30 ny_30 5000k
+C2_30 y30 ny_30 1n
+R8_30 x30 nd_30 10k
+R9_30 nd_30 0 68k
+D1_30 nd_30 ng_30 1N4148
+XU4_30 0 ng_30 V+ V- g_30 TL082
+R10_30 g_30 ng_30 150k
+XUz_30 0 nz_30 V+ V- z30 TL082
+R11_30 nz_30 g_30 100k
+R12_30 z30 nz_30 100k
+C3_30 z30 nz_30 1n
+XUc_30_29 cp_30_29 cm_30_29 V+ V- c_30_29 TL082
+Rca_30_29 cm_30_29 y30 1k
+Rcf_30_29 c_30_29 cm_30_29 1k
+Rcb_30_29 cp_30_29 y29 1k
+Rcg_30_29 cp_30_29 0 1k
+XUc_30_31 cp_30_31 cm_30_31 V+ V- c_30_31 TL082
+Rca_30_31 cm_30_31 y30 1k
+Rcf_30_31 c_30_31 cm_30_31 1k
+Rcb_30_31 cp_30_31 y31 1k
+Rcg_30_31 cp_30_31 0 1k
+XUs_30 0 ns_30 V+ V- s_30 TL082
+Rsf_30 s_30 ns_30 1k
+Rs_30_29 ns_30 c_30_29 1k
+Rs_30_31 ns_30 c_30_31 1k
+Rcoup_30 ny_30 s_30 {Rcval}
+
+* ---------------- oscilador 31  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_31 0 nx_31 V+ V- x31 TL082
+R1_31 nx_31 y31 200k
+R2_31 nx_31 z31 100k
+R3_31 x31 nx_31 2000k
+C1_31 x31 nx_31 1n
+XU8_31 0 ninv_31 V+ V- inv_31 TL082
+R5_31 ninv_31 x31 10k
+R4_31 ninv_31 y31 {R4val}
+R6_31 inv_31 ninv_31 10k
+XUy_31 0 ny_31 V+ V- y31 TL082
+R7_31 ny_31 inv_31 100k
+R13_31 y31 ny_31 5000k
+C2_31 y31 ny_31 1n
+R8_31 x31 nd_31 10k
+R9_31 nd_31 0 68k
+D1_31 nd_31 ng_31 1N4148
+XU4_31 0 ng_31 V+ V- g_31 TL082
+R10_31 g_31 ng_31 150k
+XUz_31 0 nz_31 V+ V- z31 TL082
+R11_31 nz_31 g_31 100k
+R12_31 z31 nz_31 100k
+C3_31 z31 nz_31 1n
+XUc_31_30 cp_31_30 cm_31_30 V+ V- c_31_30 TL082
+Rca_31_30 cm_31_30 y31 1k
+Rcf_31_30 c_31_30 cm_31_30 1k
+Rcb_31_30 cp_31_30 y30 1k
+Rcg_31_30 cp_31_30 0 1k
+XUc_31_32 cp_31_32 cm_31_32 V+ V- c_31_32 TL082
+Rca_31_32 cm_31_32 y31 1k
+Rcf_31_32 c_31_32 cm_31_32 1k
+Rcb_31_32 cp_31_32 y32 1k
+Rcg_31_32 cp_31_32 0 1k
+XUs_31 0 ns_31 V+ V- s_31 TL082
+Rsf_31 s_31 ns_31 1k
+Rs_31_30 ns_31 c_31_30 1k
+Rs_31_32 ns_31 c_31_32 1k
+Rcoup_31 ny_31 s_31 {Rcval}
+
+* ---------------- oscilador 32  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_32 0 nx_32 V+ V- x32 TL082
+R1_32 nx_32 y32 200k
+R2_32 nx_32 z32 100k
+R3_32 x32 nx_32 2000k
+C1_32 x32 nx_32 1n
+XU8_32 0 ninv_32 V+ V- inv_32 TL082
+R5_32 ninv_32 x32 10k
+R4_32 ninv_32 y32 {R4val}
+R6_32 inv_32 ninv_32 10k
+XUy_32 0 ny_32 V+ V- y32 TL082
+R7_32 ny_32 inv_32 100k
+R13_32 y32 ny_32 5000k
+C2_32 y32 ny_32 1n
+R8_32 x32 nd_32 10k
+R9_32 nd_32 0 68k
+D1_32 nd_32 ng_32 1N4148
+XU4_32 0 ng_32 V+ V- g_32 TL082
+R10_32 g_32 ng_32 150k
+XUz_32 0 nz_32 V+ V- z32 TL082
+R11_32 nz_32 g_32 100k
+R12_32 z32 nz_32 100k
+C3_32 z32 nz_32 1n
+XUc_32_31 cp_32_31 cm_32_31 V+ V- c_32_31 TL082
+Rca_32_31 cm_32_31 y32 1k
+Rcf_32_31 c_32_31 cm_32_31 1k
+Rcb_32_31 cp_32_31 y31 1k
+Rcg_32_31 cp_32_31 0 1k
+XUc_32_33 cp_32_33 cm_32_33 V+ V- c_32_33 TL082
+Rca_32_33 cm_32_33 y32 1k
+Rcf_32_33 c_32_33 cm_32_33 1k
+Rcb_32_33 cp_32_33 y33 1k
+Rcg_32_33 cp_32_33 0 1k
+XUs_32 0 ns_32 V+ V- s_32 TL082
+Rsf_32 s_32 ns_32 1k
+Rs_32_31 ns_32 c_32_31 1k
+Rs_32_33 ns_32 c_32_33 1k
+Rcoup_32 ny_32 s_32 {Rcval}
+
+* ---------------- oscilador 33  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_33 0 nx_33 V+ V- x33 TL082
+R1_33 nx_33 y33 200k
+R2_33 nx_33 z33 100k
+R3_33 x33 nx_33 2000k
+C1_33 x33 nx_33 1n
+XU8_33 0 ninv_33 V+ V- inv_33 TL082
+R5_33 ninv_33 x33 10k
+R4_33 ninv_33 y33 {R4val}
+R6_33 inv_33 ninv_33 10k
+XUy_33 0 ny_33 V+ V- y33 TL082
+R7_33 ny_33 inv_33 100k
+R13_33 y33 ny_33 5000k
+C2_33 y33 ny_33 1n
+R8_33 x33 nd_33 10k
+R9_33 nd_33 0 68k
+D1_33 nd_33 ng_33 1N4148
+XU4_33 0 ng_33 V+ V- g_33 TL082
+R10_33 g_33 ng_33 150k
+XUz_33 0 nz_33 V+ V- z33 TL082
+R11_33 nz_33 g_33 100k
+R12_33 z33 nz_33 100k
+C3_33 z33 nz_33 1n
+XUc_33_32 cp_33_32 cm_33_32 V+ V- c_33_32 TL082
+Rca_33_32 cm_33_32 y33 1k
+Rcf_33_32 c_33_32 cm_33_32 1k
+Rcb_33_32 cp_33_32 y32 1k
+Rcg_33_32 cp_33_32 0 1k
+XUc_33_34 cp_33_34 cm_33_34 V+ V- c_33_34 TL082
+Rca_33_34 cm_33_34 y33 1k
+Rcf_33_34 c_33_34 cm_33_34 1k
+Rcb_33_34 cp_33_34 y34 1k
+Rcg_33_34 cp_33_34 0 1k
+XUs_33 0 ns_33 V+ V- s_33 TL082
+Rsf_33 s_33 ns_33 1k
+Rs_33_32 ns_33 c_33_32 1k
+Rs_33_34 ns_33 c_33_34 1k
+Rcoup_33 ny_33 s_33 {Rcval}
+
+* ---------------- oscilador 34  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_34 0 nx_34 V+ V- x34 TL082
+R1_34 nx_34 y34 200k
+R2_34 nx_34 z34 100k
+R3_34 x34 nx_34 2000k
+C1_34 x34 nx_34 1n
+XU8_34 0 ninv_34 V+ V- inv_34 TL082
+R5_34 ninv_34 x34 10k
+R4_34 ninv_34 y34 {R4val}
+R6_34 inv_34 ninv_34 10k
+XUy_34 0 ny_34 V+ V- y34 TL082
+R7_34 ny_34 inv_34 100k
+R13_34 y34 ny_34 5000k
+C2_34 y34 ny_34 1n
+R8_34 x34 nd_34 10k
+R9_34 nd_34 0 68k
+D1_34 nd_34 ng_34 1N4148
+XU4_34 0 ng_34 V+ V- g_34 TL082
+R10_34 g_34 ng_34 150k
+XUz_34 0 nz_34 V+ V- z34 TL082
+R11_34 nz_34 g_34 100k
+R12_34 z34 nz_34 100k
+C3_34 z34 nz_34 1n
+XUc_34_33 cp_34_33 cm_34_33 V+ V- c_34_33 TL082
+Rca_34_33 cm_34_33 y34 1k
+Rcf_34_33 c_34_33 cm_34_33 1k
+Rcb_34_33 cp_34_33 y33 1k
+Rcg_34_33 cp_34_33 0 1k
+XUc_34_35 cp_34_35 cm_34_35 V+ V- c_34_35 TL082
+Rca_34_35 cm_34_35 y34 1k
+Rcf_34_35 c_34_35 cm_34_35 1k
+Rcb_34_35 cp_34_35 y35 1k
+Rcg_34_35 cp_34_35 0 1k
+XUs_34 0 ns_34 V+ V- s_34 TL082
+Rsf_34 s_34 ns_34 1k
+Rs_34_33 ns_34 c_34_33 1k
+Rs_34_35 ns_34 c_34_35 1k
+Rcoup_34 ny_34 s_34 {Rcval}
+
+* ---------------- oscilador 35  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_35 0 nx_35 V+ V- x35 TL082
+R1_35 nx_35 y35 200k
+R2_35 nx_35 z35 100k
+R3_35 x35 nx_35 2000k
+C1_35 x35 nx_35 1n
+XU8_35 0 ninv_35 V+ V- inv_35 TL082
+R5_35 ninv_35 x35 10k
+R4_35 ninv_35 y35 {R4val}
+R6_35 inv_35 ninv_35 10k
+XUy_35 0 ny_35 V+ V- y35 TL082
+R7_35 ny_35 inv_35 100k
+R13_35 y35 ny_35 5000k
+C2_35 y35 ny_35 1n
+R8_35 x35 nd_35 10k
+R9_35 nd_35 0 68k
+D1_35 nd_35 ng_35 1N4148
+XU4_35 0 ng_35 V+ V- g_35 TL082
+R10_35 g_35 ng_35 150k
+XUz_35 0 nz_35 V+ V- z35 TL082
+R11_35 nz_35 g_35 100k
+R12_35 z35 nz_35 100k
+C3_35 z35 nz_35 1n
+XUc_35_34 cp_35_34 cm_35_34 V+ V- c_35_34 TL082
+Rca_35_34 cm_35_34 y35 1k
+Rcf_35_34 c_35_34 cm_35_34 1k
+Rcb_35_34 cp_35_34 y34 1k
+Rcg_35_34 cp_35_34 0 1k
+XUc_35_36 cp_35_36 cm_35_36 V+ V- c_35_36 TL082
+Rca_35_36 cm_35_36 y35 1k
+Rcf_35_36 c_35_36 cm_35_36 1k
+Rcb_35_36 cp_35_36 y36 1k
+Rcg_35_36 cp_35_36 0 1k
+XUs_35 0 ns_35 V+ V- s_35 TL082
+Rsf_35 s_35 ns_35 1k
+Rs_35_34 ns_35 c_35_34 1k
+Rs_35_36 ns_35 c_35_36 1k
+Rcoup_35 ny_35 s_35 {Rcval}
+
+* ---------------- oscilador 36  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_36 0 nx_36 V+ V- x36 TL082
+R1_36 nx_36 y36 200k
+R2_36 nx_36 z36 100k
+R3_36 x36 nx_36 2000k
+C1_36 x36 nx_36 1n
+XU8_36 0 ninv_36 V+ V- inv_36 TL082
+R5_36 ninv_36 x36 10k
+R4_36 ninv_36 y36 {R4val}
+R6_36 inv_36 ninv_36 10k
+XUy_36 0 ny_36 V+ V- y36 TL082
+R7_36 ny_36 inv_36 100k
+R13_36 y36 ny_36 5000k
+C2_36 y36 ny_36 1n
+R8_36 x36 nd_36 10k
+R9_36 nd_36 0 68k
+D1_36 nd_36 ng_36 1N4148
+XU4_36 0 ng_36 V+ V- g_36 TL082
+R10_36 g_36 ng_36 150k
+XUz_36 0 nz_36 V+ V- z36 TL082
+R11_36 nz_36 g_36 100k
+R12_36 z36 nz_36 100k
+C3_36 z36 nz_36 1n
+XUc_36_35 cp_36_35 cm_36_35 V+ V- c_36_35 TL082
+Rca_36_35 cm_36_35 y36 1k
+Rcf_36_35 c_36_35 cm_36_35 1k
+Rcb_36_35 cp_36_35 y35 1k
+Rcg_36_35 cp_36_35 0 1k
+XUc_36_37 cp_36_37 cm_36_37 V+ V- c_36_37 TL082
+Rca_36_37 cm_36_37 y36 1k
+Rcf_36_37 c_36_37 cm_36_37 1k
+Rcb_36_37 cp_36_37 y37 1k
+Rcg_36_37 cp_36_37 0 1k
+XUs_36 0 ns_36 V+ V- s_36 TL082
+Rsf_36 s_36 ns_36 1k
+Rs_36_35 ns_36 c_36_35 1k
+Rs_36_37 ns_36 c_36_37 1k
+Rcoup_36 ny_36 s_36 {Rcval}
+
+* ---------------- oscilador 37  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_37 0 nx_37 V+ V- x37 TL082
+R1_37 nx_37 y37 200k
+R2_37 nx_37 z37 100k
+R3_37 x37 nx_37 2000k
+C1_37 x37 nx_37 1n
+XU8_37 0 ninv_37 V+ V- inv_37 TL082
+R5_37 ninv_37 x37 10k
+R4_37 ninv_37 y37 {R4val}
+R6_37 inv_37 ninv_37 10k
+XUy_37 0 ny_37 V+ V- y37 TL082
+R7_37 ny_37 inv_37 100k
+R13_37 y37 ny_37 5000k
+C2_37 y37 ny_37 1n
+R8_37 x37 nd_37 10k
+R9_37 nd_37 0 68k
+D1_37 nd_37 ng_37 1N4148
+XU4_37 0 ng_37 V+ V- g_37 TL082
+R10_37 g_37 ng_37 150k
+XUz_37 0 nz_37 V+ V- z37 TL082
+R11_37 nz_37 g_37 100k
+R12_37 z37 nz_37 100k
+C3_37 z37 nz_37 1n
+XUc_37_36 cp_37_36 cm_37_36 V+ V- c_37_36 TL082
+Rca_37_36 cm_37_36 y37 1k
+Rcf_37_36 c_37_36 cm_37_36 1k
+Rcb_37_36 cp_37_36 y36 1k
+Rcg_37_36 cp_37_36 0 1k
+XUc_37_38 cp_37_38 cm_37_38 V+ V- c_37_38 TL082
+Rca_37_38 cm_37_38 y37 1k
+Rcf_37_38 c_37_38 cm_37_38 1k
+Rcb_37_38 cp_37_38 y38 1k
+Rcg_37_38 cp_37_38 0 1k
+XUs_37 0 ns_37 V+ V- s_37 TL082
+Rsf_37 s_37 ns_37 1k
+Rs_37_36 ns_37 c_37_36 1k
+Rs_37_38 ns_37 c_37_38 1k
+Rcoup_37 ny_37 s_37 {Rcval}
+
+* ---------------- oscilador 38  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_38 0 nx_38 V+ V- x38 TL082
+R1_38 nx_38 y38 200k
+R2_38 nx_38 z38 100k
+R3_38 x38 nx_38 2000k
+C1_38 x38 nx_38 1n
+XU8_38 0 ninv_38 V+ V- inv_38 TL082
+R5_38 ninv_38 x38 10k
+R4_38 ninv_38 y38 {R4val}
+R6_38 inv_38 ninv_38 10k
+XUy_38 0 ny_38 V+ V- y38 TL082
+R7_38 ny_38 inv_38 100k
+R13_38 y38 ny_38 5000k
+C2_38 y38 ny_38 1n
+R8_38 x38 nd_38 10k
+R9_38 nd_38 0 68k
+D1_38 nd_38 ng_38 1N4148
+XU4_38 0 ng_38 V+ V- g_38 TL082
+R10_38 g_38 ng_38 150k
+XUz_38 0 nz_38 V+ V- z38 TL082
+R11_38 nz_38 g_38 100k
+R12_38 z38 nz_38 100k
+C3_38 z38 nz_38 1n
+XUc_38_37 cp_38_37 cm_38_37 V+ V- c_38_37 TL082
+Rca_38_37 cm_38_37 y38 1k
+Rcf_38_37 c_38_37 cm_38_37 1k
+Rcb_38_37 cp_38_37 y37 1k
+Rcg_38_37 cp_38_37 0 1k
+XUc_38_39 cp_38_39 cm_38_39 V+ V- c_38_39 TL082
+Rca_38_39 cm_38_39 y38 1k
+Rcf_38_39 c_38_39 cm_38_39 1k
+Rcb_38_39 cp_38_39 y39 1k
+Rcg_38_39 cp_38_39 0 1k
+XUs_38 0 ns_38 V+ V- s_38 TL082
+Rsf_38 s_38 ns_38 1k
+Rs_38_37 ns_38 c_38_37 1k
+Rs_38_39 ns_38 c_38_39 1k
+Rcoup_38 ny_38 s_38 {Rcval}
+
+* ---------------- oscilador 39  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_39 0 nx_39 V+ V- x39 TL082
+R1_39 nx_39 y39 200k
+R2_39 nx_39 z39 100k
+R3_39 x39 nx_39 2000k
+C1_39 x39 nx_39 1n
+XU8_39 0 ninv_39 V+ V- inv_39 TL082
+R5_39 ninv_39 x39 10k
+R4_39 ninv_39 y39 {R4val}
+R6_39 inv_39 ninv_39 10k
+XUy_39 0 ny_39 V+ V- y39 TL082
+R7_39 ny_39 inv_39 100k
+R13_39 y39 ny_39 5000k
+C2_39 y39 ny_39 1n
+R8_39 x39 nd_39 10k
+R9_39 nd_39 0 68k
+D1_39 nd_39 ng_39 1N4148
+XU4_39 0 ng_39 V+ V- g_39 TL082
+R10_39 g_39 ng_39 150k
+XUz_39 0 nz_39 V+ V- z39 TL082
+R11_39 nz_39 g_39 100k
+R12_39 z39 nz_39 100k
+C3_39 z39 nz_39 1n
+XUc_39_38 cp_39_38 cm_39_38 V+ V- c_39_38 TL082
+Rca_39_38 cm_39_38 y39 1k
+Rcf_39_38 c_39_38 cm_39_38 1k
+Rcb_39_38 cp_39_38 y38 1k
+Rcg_39_38 cp_39_38 0 1k
+XUc_39_40 cp_39_40 cm_39_40 V+ V- c_39_40 TL082
+Rca_39_40 cm_39_40 y39 1k
+Rcf_39_40 c_39_40 cm_39_40 1k
+Rcb_39_40 cp_39_40 y40 1k
+Rcg_39_40 cp_39_40 0 1k
+XUs_39 0 ns_39 V+ V- s_39 TL082
+Rsf_39 s_39 ns_39 1k
+Rs_39_38 ns_39 c_39_38 1k
+Rs_39_40 ns_39 c_39_40 1k
+Rcoup_39 ny_39 s_39 {Rcval}
+
+* ---------------- oscilador 40  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_40 0 nx_40 V+ V- x40 TL082
+R1_40 nx_40 y40 200k
+R2_40 nx_40 z40 100k
+R3_40 x40 nx_40 2000k
+C1_40 x40 nx_40 1n
+XU8_40 0 ninv_40 V+ V- inv_40 TL082
+R5_40 ninv_40 x40 10k
+R4_40 ninv_40 y40 {R4val}
+R6_40 inv_40 ninv_40 10k
+XUy_40 0 ny_40 V+ V- y40 TL082
+R7_40 ny_40 inv_40 100k
+R13_40 y40 ny_40 5000k
+C2_40 y40 ny_40 1n
+R8_40 x40 nd_40 10k
+R9_40 nd_40 0 68k
+D1_40 nd_40 ng_40 1N4148
+XU4_40 0 ng_40 V+ V- g_40 TL082
+R10_40 g_40 ng_40 150k
+XUz_40 0 nz_40 V+ V- z40 TL082
+R11_40 nz_40 g_40 100k
+R12_40 z40 nz_40 100k
+C3_40 z40 nz_40 1n
+XUc_40_39 cp_40_39 cm_40_39 V+ V- c_40_39 TL082
+Rca_40_39 cm_40_39 y40 1k
+Rcf_40_39 c_40_39 cm_40_39 1k
+Rcb_40_39 cp_40_39 y39 1k
+Rcg_40_39 cp_40_39 0 1k
+XUc_40_41 cp_40_41 cm_40_41 V+ V- c_40_41 TL082
+Rca_40_41 cm_40_41 y40 1k
+Rcf_40_41 c_40_41 cm_40_41 1k
+Rcb_40_41 cp_40_41 y41 1k
+Rcg_40_41 cp_40_41 0 1k
+XUs_40 0 ns_40 V+ V- s_40 TL082
+Rsf_40 s_40 ns_40 1k
+Rs_40_39 ns_40 c_40_39 1k
+Rs_40_41 ns_40 c_40_41 1k
+Rcoup_40 ny_40 s_40 {Rcval}
+
+* ---------------- oscilador 41  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_41 0 nx_41 V+ V- x41 TL082
+R1_41 nx_41 y41 200k
+R2_41 nx_41 z41 100k
+R3_41 x41 nx_41 2000k
+C1_41 x41 nx_41 1n
+XU8_41 0 ninv_41 V+ V- inv_41 TL082
+R5_41 ninv_41 x41 10k
+R4_41 ninv_41 y41 {R4val}
+R6_41 inv_41 ninv_41 10k
+XUy_41 0 ny_41 V+ V- y41 TL082
+R7_41 ny_41 inv_41 100k
+R13_41 y41 ny_41 5000k
+C2_41 y41 ny_41 1n
+R8_41 x41 nd_41 10k
+R9_41 nd_41 0 68k
+D1_41 nd_41 ng_41 1N4148
+XU4_41 0 ng_41 V+ V- g_41 TL082
+R10_41 g_41 ng_41 150k
+XUz_41 0 nz_41 V+ V- z41 TL082
+R11_41 nz_41 g_41 100k
+R12_41 z41 nz_41 100k
+C3_41 z41 nz_41 1n
+XUc_41_40 cp_41_40 cm_41_40 V+ V- c_41_40 TL082
+Rca_41_40 cm_41_40 y41 1k
+Rcf_41_40 c_41_40 cm_41_40 1k
+Rcb_41_40 cp_41_40 y40 1k
+Rcg_41_40 cp_41_40 0 1k
+XUc_41_42 cp_41_42 cm_41_42 V+ V- c_41_42 TL082
+Rca_41_42 cm_41_42 y41 1k
+Rcf_41_42 c_41_42 cm_41_42 1k
+Rcb_41_42 cp_41_42 y42 1k
+Rcg_41_42 cp_41_42 0 1k
+XUs_41 0 ns_41 V+ V- s_41 TL082
+Rsf_41 s_41 ns_41 1k
+Rs_41_40 ns_41 c_41_40 1k
+Rs_41_42 ns_41 c_41_42 1k
+Rcoup_41 ny_41 s_41 {Rcval}
+
+* ---------------- oscilador 42  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_42 0 nx_42 V+ V- x42 TL082
+R1_42 nx_42 y42 200k
+R2_42 nx_42 z42 100k
+R3_42 x42 nx_42 2000k
+C1_42 x42 nx_42 1n
+XU8_42 0 ninv_42 V+ V- inv_42 TL082
+R5_42 ninv_42 x42 10k
+R4_42 ninv_42 y42 {R4val}
+R6_42 inv_42 ninv_42 10k
+XUy_42 0 ny_42 V+ V- y42 TL082
+R7_42 ny_42 inv_42 100k
+R13_42 y42 ny_42 5000k
+C2_42 y42 ny_42 1n
+R8_42 x42 nd_42 10k
+R9_42 nd_42 0 68k
+D1_42 nd_42 ng_42 1N4148
+XU4_42 0 ng_42 V+ V- g_42 TL082
+R10_42 g_42 ng_42 150k
+XUz_42 0 nz_42 V+ V- z42 TL082
+R11_42 nz_42 g_42 100k
+R12_42 z42 nz_42 100k
+C3_42 z42 nz_42 1n
+XUc_42_41 cp_42_41 cm_42_41 V+ V- c_42_41 TL082
+Rca_42_41 cm_42_41 y42 1k
+Rcf_42_41 c_42_41 cm_42_41 1k
+Rcb_42_41 cp_42_41 y41 1k
+Rcg_42_41 cp_42_41 0 1k
+XUc_42_43 cp_42_43 cm_42_43 V+ V- c_42_43 TL082
+Rca_42_43 cm_42_43 y42 1k
+Rcf_42_43 c_42_43 cm_42_43 1k
+Rcb_42_43 cp_42_43 y43 1k
+Rcg_42_43 cp_42_43 0 1k
+XUs_42 0 ns_42 V+ V- s_42 TL082
+Rsf_42 s_42 ns_42 1k
+Rs_42_41 ns_42 c_42_41 1k
+Rs_42_43 ns_42 c_42_43 1k
+Rcoup_42 ny_42 s_42 {Rcval}
+
+* ---------------- oscilador 43  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_43 0 nx_43 V+ V- x43 TL082
+R1_43 nx_43 y43 200k
+R2_43 nx_43 z43 100k
+R3_43 x43 nx_43 2000k
+C1_43 x43 nx_43 1n
+XU8_43 0 ninv_43 V+ V- inv_43 TL082
+R5_43 ninv_43 x43 10k
+R4_43 ninv_43 y43 {R4val}
+R6_43 inv_43 ninv_43 10k
+XUy_43 0 ny_43 V+ V- y43 TL082
+R7_43 ny_43 inv_43 100k
+R13_43 y43 ny_43 5000k
+C2_43 y43 ny_43 1n
+R8_43 x43 nd_43 10k
+R9_43 nd_43 0 68k
+D1_43 nd_43 ng_43 1N4148
+XU4_43 0 ng_43 V+ V- g_43 TL082
+R10_43 g_43 ng_43 150k
+XUz_43 0 nz_43 V+ V- z43 TL082
+R11_43 nz_43 g_43 100k
+R12_43 z43 nz_43 100k
+C3_43 z43 nz_43 1n
+XUc_43_42 cp_43_42 cm_43_42 V+ V- c_43_42 TL082
+Rca_43_42 cm_43_42 y43 1k
+Rcf_43_42 c_43_42 cm_43_42 1k
+Rcb_43_42 cp_43_42 y42 1k
+Rcg_43_42 cp_43_42 0 1k
+XUc_43_44 cp_43_44 cm_43_44 V+ V- c_43_44 TL082
+Rca_43_44 cm_43_44 y43 1k
+Rcf_43_44 c_43_44 cm_43_44 1k
+Rcb_43_44 cp_43_44 y44 1k
+Rcg_43_44 cp_43_44 0 1k
+XUs_43 0 ns_43 V+ V- s_43 TL082
+Rsf_43 s_43 ns_43 1k
+Rs_43_42 ns_43 c_43_42 1k
+Rs_43_44 ns_43 c_43_44 1k
+Rcoup_43 ny_43 s_43 {Rcval}
+
+* ---------------- oscilador 44  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_44 0 nx_44 V+ V- x44 TL082
+R1_44 nx_44 y44 200k
+R2_44 nx_44 z44 100k
+R3_44 x44 nx_44 2000k
+C1_44 x44 nx_44 1n
+XU8_44 0 ninv_44 V+ V- inv_44 TL082
+R5_44 ninv_44 x44 10k
+R4_44 ninv_44 y44 {R4val}
+R6_44 inv_44 ninv_44 10k
+XUy_44 0 ny_44 V+ V- y44 TL082
+R7_44 ny_44 inv_44 100k
+R13_44 y44 ny_44 5000k
+C2_44 y44 ny_44 1n
+R8_44 x44 nd_44 10k
+R9_44 nd_44 0 68k
+D1_44 nd_44 ng_44 1N4148
+XU4_44 0 ng_44 V+ V- g_44 TL082
+R10_44 g_44 ng_44 150k
+XUz_44 0 nz_44 V+ V- z44 TL082
+R11_44 nz_44 g_44 100k
+R12_44 z44 nz_44 100k
+C3_44 z44 nz_44 1n
+XUc_44_43 cp_44_43 cm_44_43 V+ V- c_44_43 TL082
+Rca_44_43 cm_44_43 y44 1k
+Rcf_44_43 c_44_43 cm_44_43 1k
+Rcb_44_43 cp_44_43 y43 1k
+Rcg_44_43 cp_44_43 0 1k
+XUc_44_45 cp_44_45 cm_44_45 V+ V- c_44_45 TL082
+Rca_44_45 cm_44_45 y44 1k
+Rcf_44_45 c_44_45 cm_44_45 1k
+Rcb_44_45 cp_44_45 y45 1k
+Rcg_44_45 cp_44_45 0 1k
+XUs_44 0 ns_44 V+ V- s_44 TL082
+Rsf_44 s_44 ns_44 1k
+Rs_44_43 ns_44 c_44_43 1k
+Rs_44_45 ns_44 c_44_45 1k
+Rcoup_44 ny_44 s_44 {Rcval}
+
+* ---------------- oscilador 45  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_45 0 nx_45 V+ V- x45 TL082
+R1_45 nx_45 y45 200k
+R2_45 nx_45 z45 100k
+R3_45 x45 nx_45 2000k
+C1_45 x45 nx_45 1n
+XU8_45 0 ninv_45 V+ V- inv_45 TL082
+R5_45 ninv_45 x45 10k
+R4_45 ninv_45 y45 {R4val}
+R6_45 inv_45 ninv_45 10k
+XUy_45 0 ny_45 V+ V- y45 TL082
+R7_45 ny_45 inv_45 100k
+R13_45 y45 ny_45 5000k
+C2_45 y45 ny_45 1n
+R8_45 x45 nd_45 10k
+R9_45 nd_45 0 68k
+D1_45 nd_45 ng_45 1N4148
+XU4_45 0 ng_45 V+ V- g_45 TL082
+R10_45 g_45 ng_45 150k
+XUz_45 0 nz_45 V+ V- z45 TL082
+R11_45 nz_45 g_45 100k
+R12_45 z45 nz_45 100k
+C3_45 z45 nz_45 1n
+XUc_45_44 cp_45_44 cm_45_44 V+ V- c_45_44 TL082
+Rca_45_44 cm_45_44 y45 1k
+Rcf_45_44 c_45_44 cm_45_44 1k
+Rcb_45_44 cp_45_44 y44 1k
+Rcg_45_44 cp_45_44 0 1k
+XUc_45_46 cp_45_46 cm_45_46 V+ V- c_45_46 TL082
+Rca_45_46 cm_45_46 y45 1k
+Rcf_45_46 c_45_46 cm_45_46 1k
+Rcb_45_46 cp_45_46 y46 1k
+Rcg_45_46 cp_45_46 0 1k
+XUs_45 0 ns_45 V+ V- s_45 TL082
+Rsf_45 s_45 ns_45 1k
+Rs_45_44 ns_45 c_45_44 1k
+Rs_45_46 ns_45 c_45_46 1k
+Rcoup_45 ny_45 s_45 {Rcval}
+
+* ---------------- oscilador 46  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_46 0 nx_46 V+ V- x46 TL082
+R1_46 nx_46 y46 200k
+R2_46 nx_46 z46 100k
+R3_46 x46 nx_46 2000k
+C1_46 x46 nx_46 1n
+XU8_46 0 ninv_46 V+ V- inv_46 TL082
+R5_46 ninv_46 x46 10k
+R4_46 ninv_46 y46 {R4val}
+R6_46 inv_46 ninv_46 10k
+XUy_46 0 ny_46 V+ V- y46 TL082
+R7_46 ny_46 inv_46 100k
+R13_46 y46 ny_46 5000k
+C2_46 y46 ny_46 1n
+R8_46 x46 nd_46 10k
+R9_46 nd_46 0 68k
+D1_46 nd_46 ng_46 1N4148
+XU4_46 0 ng_46 V+ V- g_46 TL082
+R10_46 g_46 ng_46 150k
+XUz_46 0 nz_46 V+ V- z46 TL082
+R11_46 nz_46 g_46 100k
+R12_46 z46 nz_46 100k
+C3_46 z46 nz_46 1n
+XUc_46_45 cp_46_45 cm_46_45 V+ V- c_46_45 TL082
+Rca_46_45 cm_46_45 y46 1k
+Rcf_46_45 c_46_45 cm_46_45 1k
+Rcb_46_45 cp_46_45 y45 1k
+Rcg_46_45 cp_46_45 0 1k
+XUc_46_47 cp_46_47 cm_46_47 V+ V- c_46_47 TL082
+Rca_46_47 cm_46_47 y46 1k
+Rcf_46_47 c_46_47 cm_46_47 1k
+Rcb_46_47 cp_46_47 y47 1k
+Rcg_46_47 cp_46_47 0 1k
+XUs_46 0 ns_46 V+ V- s_46 TL082
+Rsf_46 s_46 ns_46 1k
+Rs_46_45 ns_46 c_46_45 1k
+Rs_46_47 ns_46 c_46_47 1k
+Rcoup_46 ny_46 s_46 {Rcval}
+
+* ---------------- oscilador 47  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_47 0 nx_47 V+ V- x47 TL082
+R1_47 nx_47 y47 200k
+R2_47 nx_47 z47 100k
+R3_47 x47 nx_47 2000k
+C1_47 x47 nx_47 1n
+XU8_47 0 ninv_47 V+ V- inv_47 TL082
+R5_47 ninv_47 x47 10k
+R4_47 ninv_47 y47 {R4val}
+R6_47 inv_47 ninv_47 10k
+XUy_47 0 ny_47 V+ V- y47 TL082
+R7_47 ny_47 inv_47 100k
+R13_47 y47 ny_47 5000k
+C2_47 y47 ny_47 1n
+R8_47 x47 nd_47 10k
+R9_47 nd_47 0 68k
+D1_47 nd_47 ng_47 1N4148
+XU4_47 0 ng_47 V+ V- g_47 TL082
+R10_47 g_47 ng_47 150k
+XUz_47 0 nz_47 V+ V- z47 TL082
+R11_47 nz_47 g_47 100k
+R12_47 z47 nz_47 100k
+C3_47 z47 nz_47 1n
+XUc_47_46 cp_47_46 cm_47_46 V+ V- c_47_46 TL082
+Rca_47_46 cm_47_46 y47 1k
+Rcf_47_46 c_47_46 cm_47_46 1k
+Rcb_47_46 cp_47_46 y46 1k
+Rcg_47_46 cp_47_46 0 1k
+XUc_47_48 cp_47_48 cm_47_48 V+ V- c_47_48 TL082
+Rca_47_48 cm_47_48 y47 1k
+Rcf_47_48 c_47_48 cm_47_48 1k
+Rcb_47_48 cp_47_48 y48 1k
+Rcg_47_48 cp_47_48 0 1k
+XUs_47 0 ns_47 V+ V- s_47 TL082
+Rsf_47 s_47 ns_47 1k
+Rs_47_46 ns_47 c_47_46 1k
+Rs_47_48 ns_47 c_47_48 1k
+Rcoup_47 ny_47 s_47 {Rcval}
+
+* ---------------- oscilador 48  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_48 0 nx_48 V+ V- x48 TL082
+R1_48 nx_48 y48 200k
+R2_48 nx_48 z48 100k
+R3_48 x48 nx_48 2000k
+C1_48 x48 nx_48 1n
+XU8_48 0 ninv_48 V+ V- inv_48 TL082
+R5_48 ninv_48 x48 10k
+R4_48 ninv_48 y48 {R4val}
+R6_48 inv_48 ninv_48 10k
+XUy_48 0 ny_48 V+ V- y48 TL082
+R7_48 ny_48 inv_48 100k
+R13_48 y48 ny_48 5000k
+C2_48 y48 ny_48 1n
+R8_48 x48 nd_48 10k
+R9_48 nd_48 0 68k
+D1_48 nd_48 ng_48 1N4148
+XU4_48 0 ng_48 V+ V- g_48 TL082
+R10_48 g_48 ng_48 150k
+XUz_48 0 nz_48 V+ V- z48 TL082
+R11_48 nz_48 g_48 100k
+R12_48 z48 nz_48 100k
+C3_48 z48 nz_48 1n
+XUc_48_47 cp_48_47 cm_48_47 V+ V- c_48_47 TL082
+Rca_48_47 cm_48_47 y48 1k
+Rcf_48_47 c_48_47 cm_48_47 1k
+Rcb_48_47 cp_48_47 y47 1k
+Rcg_48_47 cp_48_47 0 1k
+XUc_48_49 cp_48_49 cm_48_49 V+ V- c_48_49 TL082
+Rca_48_49 cm_48_49 y48 1k
+Rcf_48_49 c_48_49 cm_48_49 1k
+Rcb_48_49 cp_48_49 y49 1k
+Rcg_48_49 cp_48_49 0 1k
+XUs_48 0 ns_48 V+ V- s_48 TL082
+Rsf_48 s_48 ns_48 1k
+Rs_48_47 ns_48 c_48_47 1k
+Rs_48_49 ns_48 c_48_49 1k
+Rcoup_48 ny_48 s_48 {Rcval}
+
+* ---------------- oscilador 49  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_49 0 nx_49 V+ V- x49 TL082
+R1_49 nx_49 y49 200k
+R2_49 nx_49 z49 100k
+R3_49 x49 nx_49 2000k
+C1_49 x49 nx_49 1n
+XU8_49 0 ninv_49 V+ V- inv_49 TL082
+R5_49 ninv_49 x49 10k
+R4_49 ninv_49 y49 {R4val}
+R6_49 inv_49 ninv_49 10k
+XUy_49 0 ny_49 V+ V- y49 TL082
+R7_49 ny_49 inv_49 100k
+R13_49 y49 ny_49 5000k
+C2_49 y49 ny_49 1n
+R8_49 x49 nd_49 10k
+R9_49 nd_49 0 68k
+D1_49 nd_49 ng_49 1N4148
+XU4_49 0 ng_49 V+ V- g_49 TL082
+R10_49 g_49 ng_49 150k
+XUz_49 0 nz_49 V+ V- z49 TL082
+R11_49 nz_49 g_49 100k
+R12_49 z49 nz_49 100k
+C3_49 z49 nz_49 1n
+XUc_49_48 cp_49_48 cm_49_48 V+ V- c_49_48 TL082
+Rca_49_48 cm_49_48 y49 1k
+Rcf_49_48 c_49_48 cm_49_48 1k
+Rcb_49_48 cp_49_48 y48 1k
+Rcg_49_48 cp_49_48 0 1k
+XUc_49_1 cp_49_1 cm_49_1 V+ V- c_49_1 TL082
+Rca_49_1 cm_49_1 y49 1k
+Rcf_49_1 c_49_1 cm_49_1 1k
+Rcb_49_1 cp_49_1 y1 1k
+Rcg_49_1 cp_49_1 0 1k
+XUs_49 0 ns_49 V+ V- s_49 TL082
+Rsf_49 s_49 ns_49 1k
+Rs_49_48 ns_49 c_49_48 1k
+Rs_49_1 ns_49 c_49_1 1k
+Rcoup_49 ny_49 s_49 {Rcval}
+
+.include ../../../../models.lib
+.ic V(x1)=0.0634 V(y1)=0.1347 V(z1)=0.1000 V(nx_1)=0 V(ny_1)=0 V(nz_1)=0
+.ic V(x2)=0.1264 V(y2)=0.0755 V(z2)=0.1000 V(nx_2)=0 V(ny_2)=0 V(nz_2)=0
+.ic V(x3)=0.0995 V(y3)=0.0949 V(z3)=0.1000 V(nx_3)=0 V(ny_3)=0 V(nz_3)=0
+.ic V(x4)=0.1152 V(y4)=0.1289 V(z4)=0.1000 V(nx_4)=0 V(ny_4)=0 V(nz_4)=0
+.ic V(x5)=0.0594 V(y5)=0.0528 V(z5)=0.1000 V(nx_5)=0 V(ny_5)=0 V(nz_5)=0
+.ic V(x6)=0.1336 V(y6)=0.0933 V(z6)=0.1000 V(nx_6)=0 V(ny_6)=0 V(nz_6)=0
+.ic V(x7)=0.1262 V(y7)=0.0502 V(z7)=0.1000 V(nx_7)=0 V(ny_7)=0 V(nz_7)=0
+.ic V(x8)=0.0945 V(y8)=0.1222 V(z8)=0.1000 V(nx_8)=0 V(ny_8)=0 V(nz_8)=0
+.ic V(x9)=0.0729 V(y9)=0.1445 V(z9)=0.1000 V(nx_9)=0 V(ny_9)=0 V(nz_9)=0
+.ic V(x10)=0.1401 V(y10)=0.0531 V(z10)=0.1000 V(nx_10)=0 V(ny_10)=0 V(nz_10)=0
+.ic V(x11)=0.0525 V(y11)=0.1041 V(z11)=0.1000 V(nx_11)=0 V(ny_11)=0 V(nz_11)=0
+.ic V(x12)=0.1439 V(y12)=0.0881 V(z12)=0.1000 V(nx_12)=0 V(ny_12)=0 V(nz_12)=0
+.ic V(x13)=0.0717 V(y13)=0.0922 V(z13)=0.1000 V(nx_13)=0 V(ny_13)=0 V(nz_13)=0
+.ic V(x14)=0.0529 V(y14)=0.0722 V(z14)=0.1000 V(nx_14)=0 V(ny_14)=0 V(nz_14)=0
+.ic V(x15)=0.0938 V(y15)=0.0996 V(z15)=0.1000 V(nx_15)=0 V(ny_15)=0 V(nz_15)=0
+.ic V(x16)=0.0733 V(y16)=0.0731 V(z16)=0.1000 V(nx_16)=0 V(ny_16)=0 V(nz_16)=0
+.ic V(x17)=0.0719 V(y17)=0.0960 V(z17)=0.1000 V(nx_17)=0 V(ny_17)=0 V(nz_17)=0
+.ic V(x18)=0.0790 V(y18)=0.0521 V(z18)=0.1000 V(nx_18)=0 V(ny_18)=0 V(nz_18)=0
+.ic V(x19)=0.1338 V(y19)=0.1056 V(z19)=0.1000 V(nx_19)=0 V(ny_19)=0 V(nz_19)=0
+.ic V(x20)=0.1142 V(y20)=0.0686 V(z20)=0.1000 V(nx_20)=0 V(ny_20)=0 V(nz_20)=0
+.ic V(x21)=0.1493 V(y21)=0.1360 V(z21)=0.1000 V(nx_21)=0 V(ny_21)=0 V(nz_21)=0
+.ic V(x22)=0.0621 V(y22)=0.0833 V(z22)=0.1000 V(nx_22)=0 V(ny_22)=0 V(nz_22)=0
+.ic V(x23)=0.1221 V(y23)=0.1211 V(z23)=0.1000 V(nx_23)=0 V(ny_23)=0 V(nz_23)=0
+.ic V(x24)=0.1436 V(y24)=0.0922 V(z24)=0.1000 V(nx_24)=0 V(ny_24)=0 V(nz_24)=0
+.ic V(x25)=0.1330 V(y25)=0.1170 V(z25)=0.1000 V(nx_25)=0 V(ny_25)=0 V(nz_25)=0
+.ic V(x26)=0.0803 V(y26)=0.1088 V(z26)=0.1000 V(nx_26)=0 V(ny_26)=0 V(nz_26)=0
+.ic V(x27)=0.1382 V(y27)=0.1346 V(z27)=0.1000 V(nx_27)=0 V(ny_27)=0 V(nz_27)=0
+.ic V(x28)=0.1005 V(y28)=0.1089 V(z28)=0.1000 V(nx_28)=0 V(ny_28)=0 V(nz_28)=0
+.ic V(x29)=0.0535 V(y29)=0.0743 V(z29)=0.1000 V(nx_29)=0 V(ny_29)=0 V(nz_29)=0
+.ic V(x30)=0.1297 V(y30)=0.0914 V(z30)=0.1000 V(nx_30)=0 V(ny_30)=0 V(nz_30)=0
+.ic V(x31)=0.0673 V(y31)=0.1049 V(z31)=0.1000 V(nx_31)=0 V(ny_31)=0 V(nz_31)=0
+.ic V(x32)=0.1203 V(y32)=0.1174 V(z32)=0.1000 V(nx_32)=0 V(ny_32)=0 V(nz_32)=0
+.ic V(x33)=0.0875 V(y33)=0.0939 V(z33)=0.1000 V(nx_33)=0 V(ny_33)=0 V(nz_33)=0
+.ic V(x34)=0.1008 V(y34)=0.1278 V(z34)=0.1000 V(nx_34)=0 V(ny_34)=0 V(nz_34)=0
+.ic V(x35)=0.1021 V(y35)=0.0893 V(z35)=0.1000 V(nx_35)=0 V(ny_35)=0 V(nz_35)=0
+.ic V(x36)=0.0990 V(y36)=0.0530 V(z36)=0.1000 V(nx_36)=0 V(ny_36)=0 V(nz_36)=0
+.ic V(x37)=0.0543 V(y37)=0.1203 V(z37)=0.1000 V(nx_37)=0 V(ny_37)=0 V(nz_37)=0
+.ic V(x38)=0.1483 V(y38)=0.1093 V(z38)=0.1000 V(nx_38)=0 V(ny_38)=0 V(nz_38)=0
+.ic V(x39)=0.0894 V(y39)=0.0670 V(z39)=0.1000 V(nx_39)=0 V(ny_39)=0 V(nz_39)=0
+.ic V(x40)=0.1002 V(y40)=0.1482 V(z40)=0.1000 V(nx_40)=0 V(ny_40)=0 V(nz_40)=0
+.ic V(x41)=0.1271 V(y41)=0.1040 V(z41)=0.1000 V(nx_41)=0 V(ny_41)=0 V(nz_41)=0
+.ic V(x42)=0.1360 V(y42)=0.0732 V(z42)=0.1000 V(nx_42)=0 V(ny_42)=0 V(nz_42)=0
+.ic V(x43)=0.1014 V(y43)=0.1452 V(z43)=0.1000 V(nx_43)=0 V(ny_43)=0 V(nz_43)=0
+.ic V(x44)=0.1078 V(y44)=0.0959 V(z44)=0.1000 V(nx_44)=0 V(ny_44)=0 V(nz_44)=0
+.ic V(x45)=0.0769 V(y45)=0.1048 V(z45)=0.1000 V(nx_45)=0 V(ny_45)=0 V(nz_45)=0
+.ic V(x46)=0.1457 V(y46)=0.0506 V(z46)=0.1000 V(nx_46)=0 V(ny_46)=0 V(nz_46)=0
+.ic V(x47)=0.1284 V(y47)=0.1320 V(z47)=0.1000 V(nx_47)=0 V(ny_47)=0 V(nz_47)=0
+.ic V(x48)=0.1386 V(y48)=0.1241 V(z48)=0.1000 V(nx_48)=0 V(ny_48)=0 V(nz_48)=0
+.ic V(x49)=0.1309 V(y49)=0.1019 V(z49)=0.1000 V(nx_49)=0 V(ny_49)=0 V(nz_49)=0
+.tran 10u 4 0.72 10u
+.save v(x1) v(y1) v(z1) v(x2) v(y2) v(z2) v(x3) v(y3) v(z3) v(x4) v(y4) v(z4) v(x5) v(y5) v(z5) v(x6) v(y6) v(z6) v(x7) v(y7) v(z7) v(x8) v(y8) v(z8) v(x9) v(y9) v(z9) v(x10) v(y10) v(z10) v(x11) v(y11) v(z11) v(x12) v(y12) v(z12) v(x13) v(y13) v(z13) v(x14) v(y14) v(z14) v(x15) v(y15) v(z15) v(x16) v(y16) v(z16) v(x17) v(y17) v(z17) v(x18) v(y18) v(z18) v(x19) v(y19) v(z19) v(x20) v(y20) v(z20) v(x21) v(y21) v(z21) v(x22) v(y22) v(z22) v(x23) v(y23) v(z23) v(x24) v(y24) v(z24) v(x25) v(y25) v(z25) v(x26) v(y26) v(z26) v(x27) v(y27) v(z27) v(x28) v(y28) v(z28) v(x29) v(y29) v(z29) v(x30) v(y30) v(z30) v(x31) v(y31) v(z31) v(x32) v(y32) v(z32) v(x33) v(y33) v(z33) v(x34) v(y34) v(z34) v(x35) v(y35) v(z35) v(x36) v(y36) v(z36) v(x37) v(y37) v(z37) v(x38) v(y38) v(z38) v(x39) v(y39) v(z39) v(x40) v(y40) v(z40) v(x41) v(y41) v(z41) v(x42) v(y42) v(z42) v(x43) v(y43) v(z43) v(x44) v(y44) v(z44) v(x45) v(y45) v(z45) v(x46) v(y46) v(z46) v(x47) v(y47) v(z47) v(x48) v(y48) v(z48) v(x49) v(y49) v(z49)
+.control
+set nomoremode
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+* ===================== PARÁMETROS DE LA CORRIDA (editables) =====================
+* Lista de valores de R4val a simular. Un solo valor = una corrida;
+* varios valores = barrido. Ejemplo: set lista = ( 46k 43k 40k 37k 35k )
+set lista = ( 43k )
+* tini: inicio de la ventana de medición (descarta el transitorio)
+let tini = 0.8
+* tfin: fin de la ventana (un poco antes de tstop)
+let tfin = 3.996
+* ncic: ciclos usados para medir fases
+let ncic = 50
+let mypi = 3.14159265
+
+echo
+echo "=== Resumen: N=49  barrido de R4val ===" > anillo_N49_resumen.txt
+let corrida = 0
+set tabla = ( )
+foreach valor $lista
+  alterparam R4val = $valor
+  reset
+  if corrida > 0
+    destroy all
+  end
+  run
+  let corrida = corrida + 1
+
+  * ---- 1) frecuencia media de cada oscilador: 100 cruces de x_i por cero (subida)
+  * estimación de cuántos ciclos caben en la ventana (con margen del 10%)
+  meas tran tq0 when v(x1)=0 rise=1 td=$&tini
+  meas tran tq1 when v(x1)=0 rise=11 td=$&tini
+  let ncyc = floor(0.9*(tfin-tini)/((tq1-tq0)/10))
+  let paso = floor((ncyc-2)/ncic)
+  if paso < 1
+    let paso = 1
+  end
+  meas tran ta1 when v(x1)=0 rise=1 td=$&tini
+  meas tran tb1 when v(x1)=0 rise=$&ncyc td=$&tini
+  let per1 = (tb1-ta1)/(ncyc-1)
+  let f1 = 1/per1
+  meas tran ta2 when v(x2)=0 rise=1 td=$&tini
+  meas tran tb2 when v(x2)=0 rise=$&ncyc td=$&tini
+  let per2 = (tb2-ta2)/(ncyc-1)
+  let f2 = 1/per2
+  meas tran ta3 when v(x3)=0 rise=1 td=$&tini
+  meas tran tb3 when v(x3)=0 rise=$&ncyc td=$&tini
+  let per3 = (tb3-ta3)/(ncyc-1)
+  let f3 = 1/per3
+  meas tran ta4 when v(x4)=0 rise=1 td=$&tini
+  meas tran tb4 when v(x4)=0 rise=$&ncyc td=$&tini
+  let per4 = (tb4-ta4)/(ncyc-1)
+  let f4 = 1/per4
+  meas tran ta5 when v(x5)=0 rise=1 td=$&tini
+  meas tran tb5 when v(x5)=0 rise=$&ncyc td=$&tini
+  let per5 = (tb5-ta5)/(ncyc-1)
+  let f5 = 1/per5
+  meas tran ta6 when v(x6)=0 rise=1 td=$&tini
+  meas tran tb6 when v(x6)=0 rise=$&ncyc td=$&tini
+  let per6 = (tb6-ta6)/(ncyc-1)
+  let f6 = 1/per6
+  meas tran ta7 when v(x7)=0 rise=1 td=$&tini
+  meas tran tb7 when v(x7)=0 rise=$&ncyc td=$&tini
+  let per7 = (tb7-ta7)/(ncyc-1)
+  let f7 = 1/per7
+  meas tran ta8 when v(x8)=0 rise=1 td=$&tini
+  meas tran tb8 when v(x8)=0 rise=$&ncyc td=$&tini
+  let per8 = (tb8-ta8)/(ncyc-1)
+  let f8 = 1/per8
+  meas tran ta9 when v(x9)=0 rise=1 td=$&tini
+  meas tran tb9 when v(x9)=0 rise=$&ncyc td=$&tini
+  let per9 = (tb9-ta9)/(ncyc-1)
+  let f9 = 1/per9
+  meas tran ta10 when v(x10)=0 rise=1 td=$&tini
+  meas tran tb10 when v(x10)=0 rise=$&ncyc td=$&tini
+  let per10 = (tb10-ta10)/(ncyc-1)
+  let f10 = 1/per10
+  meas tran ta11 when v(x11)=0 rise=1 td=$&tini
+  meas tran tb11 when v(x11)=0 rise=$&ncyc td=$&tini
+  let per11 = (tb11-ta11)/(ncyc-1)
+  let f11 = 1/per11
+  meas tran ta12 when v(x12)=0 rise=1 td=$&tini
+  meas tran tb12 when v(x12)=0 rise=$&ncyc td=$&tini
+  let per12 = (tb12-ta12)/(ncyc-1)
+  let f12 = 1/per12
+  meas tran ta13 when v(x13)=0 rise=1 td=$&tini
+  meas tran tb13 when v(x13)=0 rise=$&ncyc td=$&tini
+  let per13 = (tb13-ta13)/(ncyc-1)
+  let f13 = 1/per13
+  meas tran ta14 when v(x14)=0 rise=1 td=$&tini
+  meas tran tb14 when v(x14)=0 rise=$&ncyc td=$&tini
+  let per14 = (tb14-ta14)/(ncyc-1)
+  let f14 = 1/per14
+  meas tran ta15 when v(x15)=0 rise=1 td=$&tini
+  meas tran tb15 when v(x15)=0 rise=$&ncyc td=$&tini
+  let per15 = (tb15-ta15)/(ncyc-1)
+  let f15 = 1/per15
+  meas tran ta16 when v(x16)=0 rise=1 td=$&tini
+  meas tran tb16 when v(x16)=0 rise=$&ncyc td=$&tini
+  let per16 = (tb16-ta16)/(ncyc-1)
+  let f16 = 1/per16
+  meas tran ta17 when v(x17)=0 rise=1 td=$&tini
+  meas tran tb17 when v(x17)=0 rise=$&ncyc td=$&tini
+  let per17 = (tb17-ta17)/(ncyc-1)
+  let f17 = 1/per17
+  meas tran ta18 when v(x18)=0 rise=1 td=$&tini
+  meas tran tb18 when v(x18)=0 rise=$&ncyc td=$&tini
+  let per18 = (tb18-ta18)/(ncyc-1)
+  let f18 = 1/per18
+  meas tran ta19 when v(x19)=0 rise=1 td=$&tini
+  meas tran tb19 when v(x19)=0 rise=$&ncyc td=$&tini
+  let per19 = (tb19-ta19)/(ncyc-1)
+  let f19 = 1/per19
+  meas tran ta20 when v(x20)=0 rise=1 td=$&tini
+  meas tran tb20 when v(x20)=0 rise=$&ncyc td=$&tini
+  let per20 = (tb20-ta20)/(ncyc-1)
+  let f20 = 1/per20
+  meas tran ta21 when v(x21)=0 rise=1 td=$&tini
+  meas tran tb21 when v(x21)=0 rise=$&ncyc td=$&tini
+  let per21 = (tb21-ta21)/(ncyc-1)
+  let f21 = 1/per21
+  meas tran ta22 when v(x22)=0 rise=1 td=$&tini
+  meas tran tb22 when v(x22)=0 rise=$&ncyc td=$&tini
+  let per22 = (tb22-ta22)/(ncyc-1)
+  let f22 = 1/per22
+  meas tran ta23 when v(x23)=0 rise=1 td=$&tini
+  meas tran tb23 when v(x23)=0 rise=$&ncyc td=$&tini
+  let per23 = (tb23-ta23)/(ncyc-1)
+  let f23 = 1/per23
+  meas tran ta24 when v(x24)=0 rise=1 td=$&tini
+  meas tran tb24 when v(x24)=0 rise=$&ncyc td=$&tini
+  let per24 = (tb24-ta24)/(ncyc-1)
+  let f24 = 1/per24
+  meas tran ta25 when v(x25)=0 rise=1 td=$&tini
+  meas tran tb25 when v(x25)=0 rise=$&ncyc td=$&tini
+  let per25 = (tb25-ta25)/(ncyc-1)
+  let f25 = 1/per25
+  meas tran ta26 when v(x26)=0 rise=1 td=$&tini
+  meas tran tb26 when v(x26)=0 rise=$&ncyc td=$&tini
+  let per26 = (tb26-ta26)/(ncyc-1)
+  let f26 = 1/per26
+  meas tran ta27 when v(x27)=0 rise=1 td=$&tini
+  meas tran tb27 when v(x27)=0 rise=$&ncyc td=$&tini
+  let per27 = (tb27-ta27)/(ncyc-1)
+  let f27 = 1/per27
+  meas tran ta28 when v(x28)=0 rise=1 td=$&tini
+  meas tran tb28 when v(x28)=0 rise=$&ncyc td=$&tini
+  let per28 = (tb28-ta28)/(ncyc-1)
+  let f28 = 1/per28
+  meas tran ta29 when v(x29)=0 rise=1 td=$&tini
+  meas tran tb29 when v(x29)=0 rise=$&ncyc td=$&tini
+  let per29 = (tb29-ta29)/(ncyc-1)
+  let f29 = 1/per29
+  meas tran ta30 when v(x30)=0 rise=1 td=$&tini
+  meas tran tb30 when v(x30)=0 rise=$&ncyc td=$&tini
+  let per30 = (tb30-ta30)/(ncyc-1)
+  let f30 = 1/per30
+  meas tran ta31 when v(x31)=0 rise=1 td=$&tini
+  meas tran tb31 when v(x31)=0 rise=$&ncyc td=$&tini
+  let per31 = (tb31-ta31)/(ncyc-1)
+  let f31 = 1/per31
+  meas tran ta32 when v(x32)=0 rise=1 td=$&tini
+  meas tran tb32 when v(x32)=0 rise=$&ncyc td=$&tini
+  let per32 = (tb32-ta32)/(ncyc-1)
+  let f32 = 1/per32
+  meas tran ta33 when v(x33)=0 rise=1 td=$&tini
+  meas tran tb33 when v(x33)=0 rise=$&ncyc td=$&tini
+  let per33 = (tb33-ta33)/(ncyc-1)
+  let f33 = 1/per33
+  meas tran ta34 when v(x34)=0 rise=1 td=$&tini
+  meas tran tb34 when v(x34)=0 rise=$&ncyc td=$&tini
+  let per34 = (tb34-ta34)/(ncyc-1)
+  let f34 = 1/per34
+  meas tran ta35 when v(x35)=0 rise=1 td=$&tini
+  meas tran tb35 when v(x35)=0 rise=$&ncyc td=$&tini
+  let per35 = (tb35-ta35)/(ncyc-1)
+  let f35 = 1/per35
+  meas tran ta36 when v(x36)=0 rise=1 td=$&tini
+  meas tran tb36 when v(x36)=0 rise=$&ncyc td=$&tini
+  let per36 = (tb36-ta36)/(ncyc-1)
+  let f36 = 1/per36
+  meas tran ta37 when v(x37)=0 rise=1 td=$&tini
+  meas tran tb37 when v(x37)=0 rise=$&ncyc td=$&tini
+  let per37 = (tb37-ta37)/(ncyc-1)
+  let f37 = 1/per37
+  meas tran ta38 when v(x38)=0 rise=1 td=$&tini
+  meas tran tb38 when v(x38)=0 rise=$&ncyc td=$&tini
+  let per38 = (tb38-ta38)/(ncyc-1)
+  let f38 = 1/per38
+  meas tran ta39 when v(x39)=0 rise=1 td=$&tini
+  meas tran tb39 when v(x39)=0 rise=$&ncyc td=$&tini
+  let per39 = (tb39-ta39)/(ncyc-1)
+  let f39 = 1/per39
+  meas tran ta40 when v(x40)=0 rise=1 td=$&tini
+  meas tran tb40 when v(x40)=0 rise=$&ncyc td=$&tini
+  let per40 = (tb40-ta40)/(ncyc-1)
+  let f40 = 1/per40
+  meas tran ta41 when v(x41)=0 rise=1 td=$&tini
+  meas tran tb41 when v(x41)=0 rise=$&ncyc td=$&tini
+  let per41 = (tb41-ta41)/(ncyc-1)
+  let f41 = 1/per41
+  meas tran ta42 when v(x42)=0 rise=1 td=$&tini
+  meas tran tb42 when v(x42)=0 rise=$&ncyc td=$&tini
+  let per42 = (tb42-ta42)/(ncyc-1)
+  let f42 = 1/per42
+  meas tran ta43 when v(x43)=0 rise=1 td=$&tini
+  meas tran tb43 when v(x43)=0 rise=$&ncyc td=$&tini
+  let per43 = (tb43-ta43)/(ncyc-1)
+  let f43 = 1/per43
+  meas tran ta44 when v(x44)=0 rise=1 td=$&tini
+  meas tran tb44 when v(x44)=0 rise=$&ncyc td=$&tini
+  let per44 = (tb44-ta44)/(ncyc-1)
+  let f44 = 1/per44
+  meas tran ta45 when v(x45)=0 rise=1 td=$&tini
+  meas tran tb45 when v(x45)=0 rise=$&ncyc td=$&tini
+  let per45 = (tb45-ta45)/(ncyc-1)
+  let f45 = 1/per45
+  meas tran ta46 when v(x46)=0 rise=1 td=$&tini
+  meas tran tb46 when v(x46)=0 rise=$&ncyc td=$&tini
+  let per46 = (tb46-ta46)/(ncyc-1)
+  let f46 = 1/per46
+  meas tran ta47 when v(x47)=0 rise=1 td=$&tini
+  meas tran tb47 when v(x47)=0 rise=$&ncyc td=$&tini
+  let per47 = (tb47-ta47)/(ncyc-1)
+  let f47 = 1/per47
+  meas tran ta48 when v(x48)=0 rise=1 td=$&tini
+  meas tran tb48 when v(x48)=0 rise=$&ncyc td=$&tini
+  let per48 = (tb48-ta48)/(ncyc-1)
+  let f48 = 1/per48
+  meas tran ta49 when v(x49)=0 rise=1 td=$&tini
+  meas tran tb49 when v(x49)=0 rise=$&ncyc td=$&tini
+  let per49 = (tb49-ta49)/(ncyc-1)
+  let f49 = 1/per49
+
+  * ---- 2) amplitud RMS del atractor (sin la media), A
+  meas tran av_x1 avg v(x1) from=$&tini to=$&tfin
+  meas tran rm_x1 rms v(x1) from=$&tini to=$&tfin
+  meas tran av_y1 avg v(y1) from=$&tini to=$&tfin
+  meas tran rm_y1 rms v(y1) from=$&tini to=$&tfin
+  meas tran av_z1 avg v(z1) from=$&tini to=$&tfin
+  meas tran rm_z1 rms v(z1) from=$&tini to=$&tfin
+  meas tran av_x2 avg v(x2) from=$&tini to=$&tfin
+  meas tran rm_x2 rms v(x2) from=$&tini to=$&tfin
+  meas tran av_y2 avg v(y2) from=$&tini to=$&tfin
+  meas tran rm_y2 rms v(y2) from=$&tini to=$&tfin
+  meas tran av_z2 avg v(z2) from=$&tini to=$&tfin
+  meas tran rm_z2 rms v(z2) from=$&tini to=$&tfin
+  meas tran av_x3 avg v(x3) from=$&tini to=$&tfin
+  meas tran rm_x3 rms v(x3) from=$&tini to=$&tfin
+  meas tran av_y3 avg v(y3) from=$&tini to=$&tfin
+  meas tran rm_y3 rms v(y3) from=$&tini to=$&tfin
+  meas tran av_z3 avg v(z3) from=$&tini to=$&tfin
+  meas tran rm_z3 rms v(z3) from=$&tini to=$&tfin
+  meas tran av_x4 avg v(x4) from=$&tini to=$&tfin
+  meas tran rm_x4 rms v(x4) from=$&tini to=$&tfin
+  meas tran av_y4 avg v(y4) from=$&tini to=$&tfin
+  meas tran rm_y4 rms v(y4) from=$&tini to=$&tfin
+  meas tran av_z4 avg v(z4) from=$&tini to=$&tfin
+  meas tran rm_z4 rms v(z4) from=$&tini to=$&tfin
+  meas tran av_x5 avg v(x5) from=$&tini to=$&tfin
+  meas tran rm_x5 rms v(x5) from=$&tini to=$&tfin
+  meas tran av_y5 avg v(y5) from=$&tini to=$&tfin
+  meas tran rm_y5 rms v(y5) from=$&tini to=$&tfin
+  meas tran av_z5 avg v(z5) from=$&tini to=$&tfin
+  meas tran rm_z5 rms v(z5) from=$&tini to=$&tfin
+  meas tran av_x6 avg v(x6) from=$&tini to=$&tfin
+  meas tran rm_x6 rms v(x6) from=$&tini to=$&tfin
+  meas tran av_y6 avg v(y6) from=$&tini to=$&tfin
+  meas tran rm_y6 rms v(y6) from=$&tini to=$&tfin
+  meas tran av_z6 avg v(z6) from=$&tini to=$&tfin
+  meas tran rm_z6 rms v(z6) from=$&tini to=$&tfin
+  meas tran av_x7 avg v(x7) from=$&tini to=$&tfin
+  meas tran rm_x7 rms v(x7) from=$&tini to=$&tfin
+  meas tran av_y7 avg v(y7) from=$&tini to=$&tfin
+  meas tran rm_y7 rms v(y7) from=$&tini to=$&tfin
+  meas tran av_z7 avg v(z7) from=$&tini to=$&tfin
+  meas tran rm_z7 rms v(z7) from=$&tini to=$&tfin
+  meas tran av_x8 avg v(x8) from=$&tini to=$&tfin
+  meas tran rm_x8 rms v(x8) from=$&tini to=$&tfin
+  meas tran av_y8 avg v(y8) from=$&tini to=$&tfin
+  meas tran rm_y8 rms v(y8) from=$&tini to=$&tfin
+  meas tran av_z8 avg v(z8) from=$&tini to=$&tfin
+  meas tran rm_z8 rms v(z8) from=$&tini to=$&tfin
+  meas tran av_x9 avg v(x9) from=$&tini to=$&tfin
+  meas tran rm_x9 rms v(x9) from=$&tini to=$&tfin
+  meas tran av_y9 avg v(y9) from=$&tini to=$&tfin
+  meas tran rm_y9 rms v(y9) from=$&tini to=$&tfin
+  meas tran av_z9 avg v(z9) from=$&tini to=$&tfin
+  meas tran rm_z9 rms v(z9) from=$&tini to=$&tfin
+  meas tran av_x10 avg v(x10) from=$&tini to=$&tfin
+  meas tran rm_x10 rms v(x10) from=$&tini to=$&tfin
+  meas tran av_y10 avg v(y10) from=$&tini to=$&tfin
+  meas tran rm_y10 rms v(y10) from=$&tini to=$&tfin
+  meas tran av_z10 avg v(z10) from=$&tini to=$&tfin
+  meas tran rm_z10 rms v(z10) from=$&tini to=$&tfin
+  meas tran av_x11 avg v(x11) from=$&tini to=$&tfin
+  meas tran rm_x11 rms v(x11) from=$&tini to=$&tfin
+  meas tran av_y11 avg v(y11) from=$&tini to=$&tfin
+  meas tran rm_y11 rms v(y11) from=$&tini to=$&tfin
+  meas tran av_z11 avg v(z11) from=$&tini to=$&tfin
+  meas tran rm_z11 rms v(z11) from=$&tini to=$&tfin
+  meas tran av_x12 avg v(x12) from=$&tini to=$&tfin
+  meas tran rm_x12 rms v(x12) from=$&tini to=$&tfin
+  meas tran av_y12 avg v(y12) from=$&tini to=$&tfin
+  meas tran rm_y12 rms v(y12) from=$&tini to=$&tfin
+  meas tran av_z12 avg v(z12) from=$&tini to=$&tfin
+  meas tran rm_z12 rms v(z12) from=$&tini to=$&tfin
+  meas tran av_x13 avg v(x13) from=$&tini to=$&tfin
+  meas tran rm_x13 rms v(x13) from=$&tini to=$&tfin
+  meas tran av_y13 avg v(y13) from=$&tini to=$&tfin
+  meas tran rm_y13 rms v(y13) from=$&tini to=$&tfin
+  meas tran av_z13 avg v(z13) from=$&tini to=$&tfin
+  meas tran rm_z13 rms v(z13) from=$&tini to=$&tfin
+  meas tran av_x14 avg v(x14) from=$&tini to=$&tfin
+  meas tran rm_x14 rms v(x14) from=$&tini to=$&tfin
+  meas tran av_y14 avg v(y14) from=$&tini to=$&tfin
+  meas tran rm_y14 rms v(y14) from=$&tini to=$&tfin
+  meas tran av_z14 avg v(z14) from=$&tini to=$&tfin
+  meas tran rm_z14 rms v(z14) from=$&tini to=$&tfin
+  meas tran av_x15 avg v(x15) from=$&tini to=$&tfin
+  meas tran rm_x15 rms v(x15) from=$&tini to=$&tfin
+  meas tran av_y15 avg v(y15) from=$&tini to=$&tfin
+  meas tran rm_y15 rms v(y15) from=$&tini to=$&tfin
+  meas tran av_z15 avg v(z15) from=$&tini to=$&tfin
+  meas tran rm_z15 rms v(z15) from=$&tini to=$&tfin
+  meas tran av_x16 avg v(x16) from=$&tini to=$&tfin
+  meas tran rm_x16 rms v(x16) from=$&tini to=$&tfin
+  meas tran av_y16 avg v(y16) from=$&tini to=$&tfin
+  meas tran rm_y16 rms v(y16) from=$&tini to=$&tfin
+  meas tran av_z16 avg v(z16) from=$&tini to=$&tfin
+  meas tran rm_z16 rms v(z16) from=$&tini to=$&tfin
+  meas tran av_x17 avg v(x17) from=$&tini to=$&tfin
+  meas tran rm_x17 rms v(x17) from=$&tini to=$&tfin
+  meas tran av_y17 avg v(y17) from=$&tini to=$&tfin
+  meas tran rm_y17 rms v(y17) from=$&tini to=$&tfin
+  meas tran av_z17 avg v(z17) from=$&tini to=$&tfin
+  meas tran rm_z17 rms v(z17) from=$&tini to=$&tfin
+  meas tran av_x18 avg v(x18) from=$&tini to=$&tfin
+  meas tran rm_x18 rms v(x18) from=$&tini to=$&tfin
+  meas tran av_y18 avg v(y18) from=$&tini to=$&tfin
+  meas tran rm_y18 rms v(y18) from=$&tini to=$&tfin
+  meas tran av_z18 avg v(z18) from=$&tini to=$&tfin
+  meas tran rm_z18 rms v(z18) from=$&tini to=$&tfin
+  meas tran av_x19 avg v(x19) from=$&tini to=$&tfin
+  meas tran rm_x19 rms v(x19) from=$&tini to=$&tfin
+  meas tran av_y19 avg v(y19) from=$&tini to=$&tfin
+  meas tran rm_y19 rms v(y19) from=$&tini to=$&tfin
+  meas tran av_z19 avg v(z19) from=$&tini to=$&tfin
+  meas tran rm_z19 rms v(z19) from=$&tini to=$&tfin
+  meas tran av_x20 avg v(x20) from=$&tini to=$&tfin
+  meas tran rm_x20 rms v(x20) from=$&tini to=$&tfin
+  meas tran av_y20 avg v(y20) from=$&tini to=$&tfin
+  meas tran rm_y20 rms v(y20) from=$&tini to=$&tfin
+  meas tran av_z20 avg v(z20) from=$&tini to=$&tfin
+  meas tran rm_z20 rms v(z20) from=$&tini to=$&tfin
+  meas tran av_x21 avg v(x21) from=$&tini to=$&tfin
+  meas tran rm_x21 rms v(x21) from=$&tini to=$&tfin
+  meas tran av_y21 avg v(y21) from=$&tini to=$&tfin
+  meas tran rm_y21 rms v(y21) from=$&tini to=$&tfin
+  meas tran av_z21 avg v(z21) from=$&tini to=$&tfin
+  meas tran rm_z21 rms v(z21) from=$&tini to=$&tfin
+  meas tran av_x22 avg v(x22) from=$&tini to=$&tfin
+  meas tran rm_x22 rms v(x22) from=$&tini to=$&tfin
+  meas tran av_y22 avg v(y22) from=$&tini to=$&tfin
+  meas tran rm_y22 rms v(y22) from=$&tini to=$&tfin
+  meas tran av_z22 avg v(z22) from=$&tini to=$&tfin
+  meas tran rm_z22 rms v(z22) from=$&tini to=$&tfin
+  meas tran av_x23 avg v(x23) from=$&tini to=$&tfin
+  meas tran rm_x23 rms v(x23) from=$&tini to=$&tfin
+  meas tran av_y23 avg v(y23) from=$&tini to=$&tfin
+  meas tran rm_y23 rms v(y23) from=$&tini to=$&tfin
+  meas tran av_z23 avg v(z23) from=$&tini to=$&tfin
+  meas tran rm_z23 rms v(z23) from=$&tini to=$&tfin
+  meas tran av_x24 avg v(x24) from=$&tini to=$&tfin
+  meas tran rm_x24 rms v(x24) from=$&tini to=$&tfin
+  meas tran av_y24 avg v(y24) from=$&tini to=$&tfin
+  meas tran rm_y24 rms v(y24) from=$&tini to=$&tfin
+  meas tran av_z24 avg v(z24) from=$&tini to=$&tfin
+  meas tran rm_z24 rms v(z24) from=$&tini to=$&tfin
+  meas tran av_x25 avg v(x25) from=$&tini to=$&tfin
+  meas tran rm_x25 rms v(x25) from=$&tini to=$&tfin
+  meas tran av_y25 avg v(y25) from=$&tini to=$&tfin
+  meas tran rm_y25 rms v(y25) from=$&tini to=$&tfin
+  meas tran av_z25 avg v(z25) from=$&tini to=$&tfin
+  meas tran rm_z25 rms v(z25) from=$&tini to=$&tfin
+  meas tran av_x26 avg v(x26) from=$&tini to=$&tfin
+  meas tran rm_x26 rms v(x26) from=$&tini to=$&tfin
+  meas tran av_y26 avg v(y26) from=$&tini to=$&tfin
+  meas tran rm_y26 rms v(y26) from=$&tini to=$&tfin
+  meas tran av_z26 avg v(z26) from=$&tini to=$&tfin
+  meas tran rm_z26 rms v(z26) from=$&tini to=$&tfin
+  meas tran av_x27 avg v(x27) from=$&tini to=$&tfin
+  meas tran rm_x27 rms v(x27) from=$&tini to=$&tfin
+  meas tran av_y27 avg v(y27) from=$&tini to=$&tfin
+  meas tran rm_y27 rms v(y27) from=$&tini to=$&tfin
+  meas tran av_z27 avg v(z27) from=$&tini to=$&tfin
+  meas tran rm_z27 rms v(z27) from=$&tini to=$&tfin
+  meas tran av_x28 avg v(x28) from=$&tini to=$&tfin
+  meas tran rm_x28 rms v(x28) from=$&tini to=$&tfin
+  meas tran av_y28 avg v(y28) from=$&tini to=$&tfin
+  meas tran rm_y28 rms v(y28) from=$&tini to=$&tfin
+  meas tran av_z28 avg v(z28) from=$&tini to=$&tfin
+  meas tran rm_z28 rms v(z28) from=$&tini to=$&tfin
+  meas tran av_x29 avg v(x29) from=$&tini to=$&tfin
+  meas tran rm_x29 rms v(x29) from=$&tini to=$&tfin
+  meas tran av_y29 avg v(y29) from=$&tini to=$&tfin
+  meas tran rm_y29 rms v(y29) from=$&tini to=$&tfin
+  meas tran av_z29 avg v(z29) from=$&tini to=$&tfin
+  meas tran rm_z29 rms v(z29) from=$&tini to=$&tfin
+  meas tran av_x30 avg v(x30) from=$&tini to=$&tfin
+  meas tran rm_x30 rms v(x30) from=$&tini to=$&tfin
+  meas tran av_y30 avg v(y30) from=$&tini to=$&tfin
+  meas tran rm_y30 rms v(y30) from=$&tini to=$&tfin
+  meas tran av_z30 avg v(z30) from=$&tini to=$&tfin
+  meas tran rm_z30 rms v(z30) from=$&tini to=$&tfin
+  meas tran av_x31 avg v(x31) from=$&tini to=$&tfin
+  meas tran rm_x31 rms v(x31) from=$&tini to=$&tfin
+  meas tran av_y31 avg v(y31) from=$&tini to=$&tfin
+  meas tran rm_y31 rms v(y31) from=$&tini to=$&tfin
+  meas tran av_z31 avg v(z31) from=$&tini to=$&tfin
+  meas tran rm_z31 rms v(z31) from=$&tini to=$&tfin
+  meas tran av_x32 avg v(x32) from=$&tini to=$&tfin
+  meas tran rm_x32 rms v(x32) from=$&tini to=$&tfin
+  meas tran av_y32 avg v(y32) from=$&tini to=$&tfin
+  meas tran rm_y32 rms v(y32) from=$&tini to=$&tfin
+  meas tran av_z32 avg v(z32) from=$&tini to=$&tfin
+  meas tran rm_z32 rms v(z32) from=$&tini to=$&tfin
+  meas tran av_x33 avg v(x33) from=$&tini to=$&tfin
+  meas tran rm_x33 rms v(x33) from=$&tini to=$&tfin
+  meas tran av_y33 avg v(y33) from=$&tini to=$&tfin
+  meas tran rm_y33 rms v(y33) from=$&tini to=$&tfin
+  meas tran av_z33 avg v(z33) from=$&tini to=$&tfin
+  meas tran rm_z33 rms v(z33) from=$&tini to=$&tfin
+  meas tran av_x34 avg v(x34) from=$&tini to=$&tfin
+  meas tran rm_x34 rms v(x34) from=$&tini to=$&tfin
+  meas tran av_y34 avg v(y34) from=$&tini to=$&tfin
+  meas tran rm_y34 rms v(y34) from=$&tini to=$&tfin
+  meas tran av_z34 avg v(z34) from=$&tini to=$&tfin
+  meas tran rm_z34 rms v(z34) from=$&tini to=$&tfin
+  meas tran av_x35 avg v(x35) from=$&tini to=$&tfin
+  meas tran rm_x35 rms v(x35) from=$&tini to=$&tfin
+  meas tran av_y35 avg v(y35) from=$&tini to=$&tfin
+  meas tran rm_y35 rms v(y35) from=$&tini to=$&tfin
+  meas tran av_z35 avg v(z35) from=$&tini to=$&tfin
+  meas tran rm_z35 rms v(z35) from=$&tini to=$&tfin
+  meas tran av_x36 avg v(x36) from=$&tini to=$&tfin
+  meas tran rm_x36 rms v(x36) from=$&tini to=$&tfin
+  meas tran av_y36 avg v(y36) from=$&tini to=$&tfin
+  meas tran rm_y36 rms v(y36) from=$&tini to=$&tfin
+  meas tran av_z36 avg v(z36) from=$&tini to=$&tfin
+  meas tran rm_z36 rms v(z36) from=$&tini to=$&tfin
+  meas tran av_x37 avg v(x37) from=$&tini to=$&tfin
+  meas tran rm_x37 rms v(x37) from=$&tini to=$&tfin
+  meas tran av_y37 avg v(y37) from=$&tini to=$&tfin
+  meas tran rm_y37 rms v(y37) from=$&tini to=$&tfin
+  meas tran av_z37 avg v(z37) from=$&tini to=$&tfin
+  meas tran rm_z37 rms v(z37) from=$&tini to=$&tfin
+  meas tran av_x38 avg v(x38) from=$&tini to=$&tfin
+  meas tran rm_x38 rms v(x38) from=$&tini to=$&tfin
+  meas tran av_y38 avg v(y38) from=$&tini to=$&tfin
+  meas tran rm_y38 rms v(y38) from=$&tini to=$&tfin
+  meas tran av_z38 avg v(z38) from=$&tini to=$&tfin
+  meas tran rm_z38 rms v(z38) from=$&tini to=$&tfin
+  meas tran av_x39 avg v(x39) from=$&tini to=$&tfin
+  meas tran rm_x39 rms v(x39) from=$&tini to=$&tfin
+  meas tran av_y39 avg v(y39) from=$&tini to=$&tfin
+  meas tran rm_y39 rms v(y39) from=$&tini to=$&tfin
+  meas tran av_z39 avg v(z39) from=$&tini to=$&tfin
+  meas tran rm_z39 rms v(z39) from=$&tini to=$&tfin
+  meas tran av_x40 avg v(x40) from=$&tini to=$&tfin
+  meas tran rm_x40 rms v(x40) from=$&tini to=$&tfin
+  meas tran av_y40 avg v(y40) from=$&tini to=$&tfin
+  meas tran rm_y40 rms v(y40) from=$&tini to=$&tfin
+  meas tran av_z40 avg v(z40) from=$&tini to=$&tfin
+  meas tran rm_z40 rms v(z40) from=$&tini to=$&tfin
+  meas tran av_x41 avg v(x41) from=$&tini to=$&tfin
+  meas tran rm_x41 rms v(x41) from=$&tini to=$&tfin
+  meas tran av_y41 avg v(y41) from=$&tini to=$&tfin
+  meas tran rm_y41 rms v(y41) from=$&tini to=$&tfin
+  meas tran av_z41 avg v(z41) from=$&tini to=$&tfin
+  meas tran rm_z41 rms v(z41) from=$&tini to=$&tfin
+  meas tran av_x42 avg v(x42) from=$&tini to=$&tfin
+  meas tran rm_x42 rms v(x42) from=$&tini to=$&tfin
+  meas tran av_y42 avg v(y42) from=$&tini to=$&tfin
+  meas tran rm_y42 rms v(y42) from=$&tini to=$&tfin
+  meas tran av_z42 avg v(z42) from=$&tini to=$&tfin
+  meas tran rm_z42 rms v(z42) from=$&tini to=$&tfin
+  meas tran av_x43 avg v(x43) from=$&tini to=$&tfin
+  meas tran rm_x43 rms v(x43) from=$&tini to=$&tfin
+  meas tran av_y43 avg v(y43) from=$&tini to=$&tfin
+  meas tran rm_y43 rms v(y43) from=$&tini to=$&tfin
+  meas tran av_z43 avg v(z43) from=$&tini to=$&tfin
+  meas tran rm_z43 rms v(z43) from=$&tini to=$&tfin
+  meas tran av_x44 avg v(x44) from=$&tini to=$&tfin
+  meas tran rm_x44 rms v(x44) from=$&tini to=$&tfin
+  meas tran av_y44 avg v(y44) from=$&tini to=$&tfin
+  meas tran rm_y44 rms v(y44) from=$&tini to=$&tfin
+  meas tran av_z44 avg v(z44) from=$&tini to=$&tfin
+  meas tran rm_z44 rms v(z44) from=$&tini to=$&tfin
+  meas tran av_x45 avg v(x45) from=$&tini to=$&tfin
+  meas tran rm_x45 rms v(x45) from=$&tini to=$&tfin
+  meas tran av_y45 avg v(y45) from=$&tini to=$&tfin
+  meas tran rm_y45 rms v(y45) from=$&tini to=$&tfin
+  meas tran av_z45 avg v(z45) from=$&tini to=$&tfin
+  meas tran rm_z45 rms v(z45) from=$&tini to=$&tfin
+  meas tran av_x46 avg v(x46) from=$&tini to=$&tfin
+  meas tran rm_x46 rms v(x46) from=$&tini to=$&tfin
+  meas tran av_y46 avg v(y46) from=$&tini to=$&tfin
+  meas tran rm_y46 rms v(y46) from=$&tini to=$&tfin
+  meas tran av_z46 avg v(z46) from=$&tini to=$&tfin
+  meas tran rm_z46 rms v(z46) from=$&tini to=$&tfin
+  meas tran av_x47 avg v(x47) from=$&tini to=$&tfin
+  meas tran rm_x47 rms v(x47) from=$&tini to=$&tfin
+  meas tran av_y47 avg v(y47) from=$&tini to=$&tfin
+  meas tran rm_y47 rms v(y47) from=$&tini to=$&tfin
+  meas tran av_z47 avg v(z47) from=$&tini to=$&tfin
+  meas tran rm_z47 rms v(z47) from=$&tini to=$&tfin
+  meas tran av_x48 avg v(x48) from=$&tini to=$&tfin
+  meas tran rm_x48 rms v(x48) from=$&tini to=$&tfin
+  meas tran av_y48 avg v(y48) from=$&tini to=$&tfin
+  meas tran rm_y48 rms v(y48) from=$&tini to=$&tfin
+  meas tran av_z48 avg v(z48) from=$&tini to=$&tfin
+  meas tran rm_z48 rms v(z48) from=$&tini to=$&tfin
+  meas tran av_x49 avg v(x49) from=$&tini to=$&tfin
+  meas tran rm_x49 rms v(x49) from=$&tini to=$&tfin
+  meas tran av_y49 avg v(y49) from=$&tini to=$&tfin
+  meas tran rm_y49 rms v(y49) from=$&tini to=$&tfin
+  meas tran av_z49 avg v(z49) from=$&tini to=$&tfin
+  meas tran rm_z49 rms v(z49) from=$&tini to=$&tfin
+  let A = sqrt((rm_x1^2-av_x1^2 + rm_y1^2-av_y1^2 + rm_z1^2-av_z1^2 + rm_x2^2-av_x2^2 + rm_y2^2-av_y2^2 + rm_z2^2-av_z2^2 + rm_x3^2-av_x3^2 + rm_y3^2-av_y3^2 + rm_z3^2-av_z3^2 + rm_x4^2-av_x4^2 + rm_y4^2-av_y4^2 + rm_z4^2-av_z4^2 + rm_x5^2-av_x5^2 + rm_y5^2-av_y5^2 + rm_z5^2-av_z5^2 + rm_x6^2-av_x6^2 + rm_y6^2-av_y6^2 + rm_z6^2-av_z6^2 + rm_x7^2-av_x7^2 + rm_y7^2-av_y7^2 + rm_z7^2-av_z7^2 + rm_x8^2-av_x8^2 + rm_y8^2-av_y8^2 + rm_z8^2-av_z8^2 + rm_x9^2-av_x9^2 + rm_y9^2-av_y9^2 + rm_z9^2-av_z9^2 + rm_x10^2-av_x10^2 + rm_y10^2-av_y10^2 + rm_z10^2-av_z10^2 + rm_x11^2-av_x11^2 + rm_y11^2-av_y11^2 + rm_z11^2-av_z11^2 + rm_x12^2-av_x12^2 + rm_y12^2-av_y12^2 + rm_z12^2-av_z12^2 + rm_x13^2-av_x13^2 + rm_y13^2-av_y13^2 + rm_z13^2-av_z13^2 + rm_x14^2-av_x14^2 + rm_y14^2-av_y14^2 + rm_z14^2-av_z14^2 + rm_x15^2-av_x15^2 + rm_y15^2-av_y15^2 + rm_z15^2-av_z15^2 + rm_x16^2-av_x16^2 + rm_y16^2-av_y16^2 + rm_z16^2-av_z16^2 + rm_x17^2-av_x17^2 + rm_y17^2-av_y17^2 + rm_z17^2-av_z17^2 + rm_x18^2-av_x18^2 + rm_y18^2-av_y18^2 + rm_z18^2-av_z18^2 + rm_x19^2-av_x19^2 + rm_y19^2-av_y19^2 + rm_z19^2-av_z19^2 + rm_x20^2-av_x20^2 + rm_y20^2-av_y20^2 + rm_z20^2-av_z20^2 + rm_x21^2-av_x21^2 + rm_y21^2-av_y21^2 + rm_z21^2-av_z21^2 + rm_x22^2-av_x22^2 + rm_y22^2-av_y22^2 + rm_z22^2-av_z22^2 + rm_x23^2-av_x23^2 + rm_y23^2-av_y23^2 + rm_z23^2-av_z23^2 + rm_x24^2-av_x24^2 + rm_y24^2-av_y24^2 + rm_z24^2-av_z24^2 + rm_x25^2-av_x25^2 + rm_y25^2-av_y25^2 + rm_z25^2-av_z25^2 + rm_x26^2-av_x26^2 + rm_y26^2-av_y26^2 + rm_z26^2-av_z26^2 + rm_x27^2-av_x27^2 + rm_y27^2-av_y27^2 + rm_z27^2-av_z27^2 + rm_x28^2-av_x28^2 + rm_y28^2-av_y28^2 + rm_z28^2-av_z28^2 + rm_x29^2-av_x29^2 + rm_y29^2-av_y29^2 + rm_z29^2-av_z29^2 + rm_x30^2-av_x30^2 + rm_y30^2-av_y30^2 + rm_z30^2-av_z30^2 + rm_x31^2-av_x31^2 + rm_y31^2-av_y31^2 + rm_z31^2-av_z31^2 + rm_x32^2-av_x32^2 + rm_y32^2-av_y32^2 + rm_z32^2-av_z32^2 + rm_x33^2-av_x33^2 + rm_y33^2-av_y33^2 + rm_z33^2-av_z33^2 + rm_x34^2-av_x34^2 + rm_y34^2-av_y34^2 + rm_z34^2-av_z34^2 + rm_x35^2-av_x35^2 + rm_y35^2-av_y35^2 + rm_z35^2-av_z35^2 + rm_x36^2-av_x36^2 + rm_y36^2-av_y36^2 + rm_z36^2-av_z36^2 + rm_x37^2-av_x37^2 + rm_y37^2-av_y37^2 + rm_z37^2-av_z37^2 + rm_x38^2-av_x38^2 + rm_y38^2-av_y38^2 + rm_z38^2-av_z38^2 + rm_x39^2-av_x39^2 + rm_y39^2-av_y39^2 + rm_z39^2-av_z39^2 + rm_x40^2-av_x40^2 + rm_y40^2-av_y40^2 + rm_z40^2-av_z40^2 + rm_x41^2-av_x41^2 + rm_y41^2-av_y41^2 + rm_z41^2-av_z41^2 + rm_x42^2-av_x42^2 + rm_y42^2-av_y42^2 + rm_z42^2-av_z42^2 + rm_x43^2-av_x43^2 + rm_y43^2-av_y43^2 + rm_z43^2-av_z43^2 + rm_x44^2-av_x44^2 + rm_y44^2-av_y44^2 + rm_z44^2-av_z44^2 + rm_x45^2-av_x45^2 + rm_y45^2-av_y45^2 + rm_z45^2-av_z45^2 + rm_x46^2-av_x46^2 + rm_y46^2-av_y46^2 + rm_z46^2-av_z46^2 + rm_x47^2-av_x47^2 + rm_y47^2-av_y47^2 + rm_z47^2-av_z47^2 + rm_x48^2-av_x48^2 + rm_y48^2-av_y48^2 + rm_z48^2-av_z48^2 + rm_x49^2-av_x49^2 + rm_y49^2-av_y49^2 + rm_z49^2-av_z49^2)/49)
+
+  * ---- 3) error de sincronización entre vecinos: e_ij(t) = |X_i - X_j|, X=(x,y,z)
+  let e_1_2 = sqrt((v(x1)-v(x2))^2+(v(y1)-v(y2))^2+(v(z1)-v(z2))^2)
+  meas tran Em_1_2 avg e_1_2 from=$&tini to=$&tfin
+  let e_1_49 = sqrt((v(x1)-v(x49))^2+(v(y1)-v(y49))^2+(v(z1)-v(z49))^2)
+  meas tran Em_1_49 avg e_1_49 from=$&tini to=$&tfin
+  let e_2_3 = sqrt((v(x2)-v(x3))^2+(v(y2)-v(y3))^2+(v(z2)-v(z3))^2)
+  meas tran Em_2_3 avg e_2_3 from=$&tini to=$&tfin
+  let e_3_4 = sqrt((v(x3)-v(x4))^2+(v(y3)-v(y4))^2+(v(z3)-v(z4))^2)
+  meas tran Em_3_4 avg e_3_4 from=$&tini to=$&tfin
+  let e_4_5 = sqrt((v(x4)-v(x5))^2+(v(y4)-v(y5))^2+(v(z4)-v(z5))^2)
+  meas tran Em_4_5 avg e_4_5 from=$&tini to=$&tfin
+  let e_5_6 = sqrt((v(x5)-v(x6))^2+(v(y5)-v(y6))^2+(v(z5)-v(z6))^2)
+  meas tran Em_5_6 avg e_5_6 from=$&tini to=$&tfin
+  let e_6_7 = sqrt((v(x6)-v(x7))^2+(v(y6)-v(y7))^2+(v(z6)-v(z7))^2)
+  meas tran Em_6_7 avg e_6_7 from=$&tini to=$&tfin
+  let e_7_8 = sqrt((v(x7)-v(x8))^2+(v(y7)-v(y8))^2+(v(z7)-v(z8))^2)
+  meas tran Em_7_8 avg e_7_8 from=$&tini to=$&tfin
+  let e_8_9 = sqrt((v(x8)-v(x9))^2+(v(y8)-v(y9))^2+(v(z8)-v(z9))^2)
+  meas tran Em_8_9 avg e_8_9 from=$&tini to=$&tfin
+  let e_9_10 = sqrt((v(x9)-v(x10))^2+(v(y9)-v(y10))^2+(v(z9)-v(z10))^2)
+  meas tran Em_9_10 avg e_9_10 from=$&tini to=$&tfin
+  let e_10_11 = sqrt((v(x10)-v(x11))^2+(v(y10)-v(y11))^2+(v(z10)-v(z11))^2)
+  meas tran Em_10_11 avg e_10_11 from=$&tini to=$&tfin
+  let e_11_12 = sqrt((v(x11)-v(x12))^2+(v(y11)-v(y12))^2+(v(z11)-v(z12))^2)
+  meas tran Em_11_12 avg e_11_12 from=$&tini to=$&tfin
+  let e_12_13 = sqrt((v(x12)-v(x13))^2+(v(y12)-v(y13))^2+(v(z12)-v(z13))^2)
+  meas tran Em_12_13 avg e_12_13 from=$&tini to=$&tfin
+  let e_13_14 = sqrt((v(x13)-v(x14))^2+(v(y13)-v(y14))^2+(v(z13)-v(z14))^2)
+  meas tran Em_13_14 avg e_13_14 from=$&tini to=$&tfin
+  let e_14_15 = sqrt((v(x14)-v(x15))^2+(v(y14)-v(y15))^2+(v(z14)-v(z15))^2)
+  meas tran Em_14_15 avg e_14_15 from=$&tini to=$&tfin
+  let e_15_16 = sqrt((v(x15)-v(x16))^2+(v(y15)-v(y16))^2+(v(z15)-v(z16))^2)
+  meas tran Em_15_16 avg e_15_16 from=$&tini to=$&tfin
+  let e_16_17 = sqrt((v(x16)-v(x17))^2+(v(y16)-v(y17))^2+(v(z16)-v(z17))^2)
+  meas tran Em_16_17 avg e_16_17 from=$&tini to=$&tfin
+  let e_17_18 = sqrt((v(x17)-v(x18))^2+(v(y17)-v(y18))^2+(v(z17)-v(z18))^2)
+  meas tran Em_17_18 avg e_17_18 from=$&tini to=$&tfin
+  let e_18_19 = sqrt((v(x18)-v(x19))^2+(v(y18)-v(y19))^2+(v(z18)-v(z19))^2)
+  meas tran Em_18_19 avg e_18_19 from=$&tini to=$&tfin
+  let e_19_20 = sqrt((v(x19)-v(x20))^2+(v(y19)-v(y20))^2+(v(z19)-v(z20))^2)
+  meas tran Em_19_20 avg e_19_20 from=$&tini to=$&tfin
+  let e_20_21 = sqrt((v(x20)-v(x21))^2+(v(y20)-v(y21))^2+(v(z20)-v(z21))^2)
+  meas tran Em_20_21 avg e_20_21 from=$&tini to=$&tfin
+  let e_21_22 = sqrt((v(x21)-v(x22))^2+(v(y21)-v(y22))^2+(v(z21)-v(z22))^2)
+  meas tran Em_21_22 avg e_21_22 from=$&tini to=$&tfin
+  let e_22_23 = sqrt((v(x22)-v(x23))^2+(v(y22)-v(y23))^2+(v(z22)-v(z23))^2)
+  meas tran Em_22_23 avg e_22_23 from=$&tini to=$&tfin
+  let e_23_24 = sqrt((v(x23)-v(x24))^2+(v(y23)-v(y24))^2+(v(z23)-v(z24))^2)
+  meas tran Em_23_24 avg e_23_24 from=$&tini to=$&tfin
+  let e_24_25 = sqrt((v(x24)-v(x25))^2+(v(y24)-v(y25))^2+(v(z24)-v(z25))^2)
+  meas tran Em_24_25 avg e_24_25 from=$&tini to=$&tfin
+  let e_25_26 = sqrt((v(x25)-v(x26))^2+(v(y25)-v(y26))^2+(v(z25)-v(z26))^2)
+  meas tran Em_25_26 avg e_25_26 from=$&tini to=$&tfin
+  let e_26_27 = sqrt((v(x26)-v(x27))^2+(v(y26)-v(y27))^2+(v(z26)-v(z27))^2)
+  meas tran Em_26_27 avg e_26_27 from=$&tini to=$&tfin
+  let e_27_28 = sqrt((v(x27)-v(x28))^2+(v(y27)-v(y28))^2+(v(z27)-v(z28))^2)
+  meas tran Em_27_28 avg e_27_28 from=$&tini to=$&tfin
+  let e_28_29 = sqrt((v(x28)-v(x29))^2+(v(y28)-v(y29))^2+(v(z28)-v(z29))^2)
+  meas tran Em_28_29 avg e_28_29 from=$&tini to=$&tfin
+  let e_29_30 = sqrt((v(x29)-v(x30))^2+(v(y29)-v(y30))^2+(v(z29)-v(z30))^2)
+  meas tran Em_29_30 avg e_29_30 from=$&tini to=$&tfin
+  let e_30_31 = sqrt((v(x30)-v(x31))^2+(v(y30)-v(y31))^2+(v(z30)-v(z31))^2)
+  meas tran Em_30_31 avg e_30_31 from=$&tini to=$&tfin
+  let e_31_32 = sqrt((v(x31)-v(x32))^2+(v(y31)-v(y32))^2+(v(z31)-v(z32))^2)
+  meas tran Em_31_32 avg e_31_32 from=$&tini to=$&tfin
+  let e_32_33 = sqrt((v(x32)-v(x33))^2+(v(y32)-v(y33))^2+(v(z32)-v(z33))^2)
+  meas tran Em_32_33 avg e_32_33 from=$&tini to=$&tfin
+  let e_33_34 = sqrt((v(x33)-v(x34))^2+(v(y33)-v(y34))^2+(v(z33)-v(z34))^2)
+  meas tran Em_33_34 avg e_33_34 from=$&tini to=$&tfin
+  let e_34_35 = sqrt((v(x34)-v(x35))^2+(v(y34)-v(y35))^2+(v(z34)-v(z35))^2)
+  meas tran Em_34_35 avg e_34_35 from=$&tini to=$&tfin
+  let e_35_36 = sqrt((v(x35)-v(x36))^2+(v(y35)-v(y36))^2+(v(z35)-v(z36))^2)
+  meas tran Em_35_36 avg e_35_36 from=$&tini to=$&tfin
+  let e_36_37 = sqrt((v(x36)-v(x37))^2+(v(y36)-v(y37))^2+(v(z36)-v(z37))^2)
+  meas tran Em_36_37 avg e_36_37 from=$&tini to=$&tfin
+  let e_37_38 = sqrt((v(x37)-v(x38))^2+(v(y37)-v(y38))^2+(v(z37)-v(z38))^2)
+  meas tran Em_37_38 avg e_37_38 from=$&tini to=$&tfin
+  let e_38_39 = sqrt((v(x38)-v(x39))^2+(v(y38)-v(y39))^2+(v(z38)-v(z39))^2)
+  meas tran Em_38_39 avg e_38_39 from=$&tini to=$&tfin
+  let e_39_40 = sqrt((v(x39)-v(x40))^2+(v(y39)-v(y40))^2+(v(z39)-v(z40))^2)
+  meas tran Em_39_40 avg e_39_40 from=$&tini to=$&tfin
+  let e_40_41 = sqrt((v(x40)-v(x41))^2+(v(y40)-v(y41))^2+(v(z40)-v(z41))^2)
+  meas tran Em_40_41 avg e_40_41 from=$&tini to=$&tfin
+  let e_41_42 = sqrt((v(x41)-v(x42))^2+(v(y41)-v(y42))^2+(v(z41)-v(z42))^2)
+  meas tran Em_41_42 avg e_41_42 from=$&tini to=$&tfin
+  let e_42_43 = sqrt((v(x42)-v(x43))^2+(v(y42)-v(y43))^2+(v(z42)-v(z43))^2)
+  meas tran Em_42_43 avg e_42_43 from=$&tini to=$&tfin
+  let e_43_44 = sqrt((v(x43)-v(x44))^2+(v(y43)-v(y44))^2+(v(z43)-v(z44))^2)
+  meas tran Em_43_44 avg e_43_44 from=$&tini to=$&tfin
+  let e_44_45 = sqrt((v(x44)-v(x45))^2+(v(y44)-v(y45))^2+(v(z44)-v(z45))^2)
+  meas tran Em_44_45 avg e_44_45 from=$&tini to=$&tfin
+  let e_45_46 = sqrt((v(x45)-v(x46))^2+(v(y45)-v(y46))^2+(v(z45)-v(z46))^2)
+  meas tran Em_45_46 avg e_45_46 from=$&tini to=$&tfin
+  let e_46_47 = sqrt((v(x46)-v(x47))^2+(v(y46)-v(y47))^2+(v(z46)-v(z47))^2)
+  meas tran Em_46_47 avg e_46_47 from=$&tini to=$&tfin
+  let e_47_48 = sqrt((v(x47)-v(x48))^2+(v(y47)-v(y48))^2+(v(z47)-v(z48))^2)
+  meas tran Em_47_48 avg e_47_48 from=$&tini to=$&tfin
+  let e_48_49 = sqrt((v(x48)-v(x49))^2+(v(y48)-v(y49))^2+(v(z48)-v(z49))^2)
+  meas tran Em_48_49 avg e_48_49 from=$&tini to=$&tfin
+  let Et = (e_1_2 + e_1_49 + e_2_3 + e_3_4 + e_4_5 + e_5_6 + e_6_7 + e_7_8 + e_8_9 + e_9_10 + e_10_11 + e_11_12 + e_12_13 + e_13_14 + e_14_15 + e_15_16 + e_16_17 + e_17_18 + e_18_19 + e_19_20 + e_20_21 + e_21_22 + e_22_23 + e_23_24 + e_24_25 + e_25_26 + e_26_27 + e_27_28 + e_28_29 + e_29_30 + e_30_31 + e_31_32 + e_32_33 + e_33_34 + e_34_35 + e_35_36 + e_36_37 + e_37_38 + e_38_39 + e_39_40 + e_40_41 + e_41_42 + e_42_43 + e_43_44 + e_44_45 + e_45_46 + e_46_47 + e_47_48 + e_48_49)/49
+  let EA = (Em_1_2 + Em_1_49 + Em_2_3 + Em_3_4 + Em_4_5 + Em_5_6 + Em_6_7 + Em_7_8 + Em_8_9 + Em_9_10 + Em_10_11 + Em_11_12 + Em_12_13 + Em_13_14 + Em_14_15 + Em_15_16 + Em_16_17 + Em_17_18 + Em_18_19 + Em_19_20 + Em_20_21 + Em_21_22 + Em_22_23 + Em_23_24 + Em_24_25 + Em_25_26 + Em_26_27 + Em_27_28 + Em_28_29 + Em_29_30 + Em_30_31 + Em_31_32 + Em_32_33 + Em_33_34 + Em_34_35 + Em_35_36 + Em_36_37 + Em_37_38 + Em_38_39 + Em_39_40 + Em_40_41 + Em_41_42 + Em_42_43 + Em_43_44 + Em_44_45 + Em_45_46 + Em_46_47 + Em_47_48 + Em_48_49)/49/A
+
+  * ---- 4) fases. En cada cruce por cero de x1 (fase de referencia = 0) se busca el
+  *      siguiente cruce de x_j: phi_j = -2*pi*(t_j - t_ref)/T_j. Los ncic cruces
+  *      de referencia se reparten en toda la ventana.
+  *      Con eso: PLV y desfase medio por par de vecinos, y orden de Kuramoto R.
+  let rsum = 0
+  let c_1_2 = 0
+  let s_1_2 = 0
+  let c_1_49 = 0
+  let s_1_49 = 0
+  let c_2_3 = 0
+  let s_2_3 = 0
+  let c_3_4 = 0
+  let s_3_4 = 0
+  let c_4_5 = 0
+  let s_4_5 = 0
+  let c_5_6 = 0
+  let s_5_6 = 0
+  let c_6_7 = 0
+  let s_6_7 = 0
+  let c_7_8 = 0
+  let s_7_8 = 0
+  let c_8_9 = 0
+  let s_8_9 = 0
+  let c_9_10 = 0
+  let s_9_10 = 0
+  let c_10_11 = 0
+  let s_10_11 = 0
+  let c_11_12 = 0
+  let s_11_12 = 0
+  let c_12_13 = 0
+  let s_12_13 = 0
+  let c_13_14 = 0
+  let s_13_14 = 0
+  let c_14_15 = 0
+  let s_14_15 = 0
+  let c_15_16 = 0
+  let s_15_16 = 0
+  let c_16_17 = 0
+  let s_16_17 = 0
+  let c_17_18 = 0
+  let s_17_18 = 0
+  let c_18_19 = 0
+  let s_18_19 = 0
+  let c_19_20 = 0
+  let s_19_20 = 0
+  let c_20_21 = 0
+  let s_20_21 = 0
+  let c_21_22 = 0
+  let s_21_22 = 0
+  let c_22_23 = 0
+  let s_22_23 = 0
+  let c_23_24 = 0
+  let s_23_24 = 0
+  let c_24_25 = 0
+  let s_24_25 = 0
+  let c_25_26 = 0
+  let s_25_26 = 0
+  let c_26_27 = 0
+  let s_26_27 = 0
+  let c_27_28 = 0
+  let s_27_28 = 0
+  let c_28_29 = 0
+  let s_28_29 = 0
+  let c_29_30 = 0
+  let s_29_30 = 0
+  let c_30_31 = 0
+  let s_30_31 = 0
+  let c_31_32 = 0
+  let s_31_32 = 0
+  let c_32_33 = 0
+  let s_32_33 = 0
+  let c_33_34 = 0
+  let s_33_34 = 0
+  let c_34_35 = 0
+  let s_34_35 = 0
+  let c_35_36 = 0
+  let s_35_36 = 0
+  let c_36_37 = 0
+  let s_36_37 = 0
+  let c_37_38 = 0
+  let s_37_38 = 0
+  let c_38_39 = 0
+  let s_38_39 = 0
+  let c_39_40 = 0
+  let s_39_40 = 0
+  let c_40_41 = 0
+  let s_40_41 = 0
+  let c_41_42 = 0
+  let s_41_42 = 0
+  let c_42_43 = 0
+  let s_42_43 = 0
+  let c_43_44 = 0
+  let s_43_44 = 0
+  let c_44_45 = 0
+  let s_44_45 = 0
+  let c_45_46 = 0
+  let s_45_46 = 0
+  let c_46_47 = 0
+  let s_46_47 = 0
+  let c_47_48 = 0
+  let s_47_48 = 0
+  let c_48_49 = 0
+  let s_48_49 = 0
+  let k = 1
+  while k <= ncic
+    let rk = 1 + (k-1)*paso
+    meas tran tref when v(x1)=0 rise=$&rk td=$&tini
+    let ph1 = 0
+    meas tran tc2 when v(x2)=0 rise=1 td=$&tref
+    let ph2 = -2*mypi*(tc2-tref)/per2
+    meas tran tc3 when v(x3)=0 rise=1 td=$&tref
+    let ph3 = -2*mypi*(tc3-tref)/per3
+    meas tran tc4 when v(x4)=0 rise=1 td=$&tref
+    let ph4 = -2*mypi*(tc4-tref)/per4
+    meas tran tc5 when v(x5)=0 rise=1 td=$&tref
+    let ph5 = -2*mypi*(tc5-tref)/per5
+    meas tran tc6 when v(x6)=0 rise=1 td=$&tref
+    let ph6 = -2*mypi*(tc6-tref)/per6
+    meas tran tc7 when v(x7)=0 rise=1 td=$&tref
+    let ph7 = -2*mypi*(tc7-tref)/per7
+    meas tran tc8 when v(x8)=0 rise=1 td=$&tref
+    let ph8 = -2*mypi*(tc8-tref)/per8
+    meas tran tc9 when v(x9)=0 rise=1 td=$&tref
+    let ph9 = -2*mypi*(tc9-tref)/per9
+    meas tran tc10 when v(x10)=0 rise=1 td=$&tref
+    let ph10 = -2*mypi*(tc10-tref)/per10
+    meas tran tc11 when v(x11)=0 rise=1 td=$&tref
+    let ph11 = -2*mypi*(tc11-tref)/per11
+    meas tran tc12 when v(x12)=0 rise=1 td=$&tref
+    let ph12 = -2*mypi*(tc12-tref)/per12
+    meas tran tc13 when v(x13)=0 rise=1 td=$&tref
+    let ph13 = -2*mypi*(tc13-tref)/per13
+    meas tran tc14 when v(x14)=0 rise=1 td=$&tref
+    let ph14 = -2*mypi*(tc14-tref)/per14
+    meas tran tc15 when v(x15)=0 rise=1 td=$&tref
+    let ph15 = -2*mypi*(tc15-tref)/per15
+    meas tran tc16 when v(x16)=0 rise=1 td=$&tref
+    let ph16 = -2*mypi*(tc16-tref)/per16
+    meas tran tc17 when v(x17)=0 rise=1 td=$&tref
+    let ph17 = -2*mypi*(tc17-tref)/per17
+    meas tran tc18 when v(x18)=0 rise=1 td=$&tref
+    let ph18 = -2*mypi*(tc18-tref)/per18
+    meas tran tc19 when v(x19)=0 rise=1 td=$&tref
+    let ph19 = -2*mypi*(tc19-tref)/per19
+    meas tran tc20 when v(x20)=0 rise=1 td=$&tref
+    let ph20 = -2*mypi*(tc20-tref)/per20
+    meas tran tc21 when v(x21)=0 rise=1 td=$&tref
+    let ph21 = -2*mypi*(tc21-tref)/per21
+    meas tran tc22 when v(x22)=0 rise=1 td=$&tref
+    let ph22 = -2*mypi*(tc22-tref)/per22
+    meas tran tc23 when v(x23)=0 rise=1 td=$&tref
+    let ph23 = -2*mypi*(tc23-tref)/per23
+    meas tran tc24 when v(x24)=0 rise=1 td=$&tref
+    let ph24 = -2*mypi*(tc24-tref)/per24
+    meas tran tc25 when v(x25)=0 rise=1 td=$&tref
+    let ph25 = -2*mypi*(tc25-tref)/per25
+    meas tran tc26 when v(x26)=0 rise=1 td=$&tref
+    let ph26 = -2*mypi*(tc26-tref)/per26
+    meas tran tc27 when v(x27)=0 rise=1 td=$&tref
+    let ph27 = -2*mypi*(tc27-tref)/per27
+    meas tran tc28 when v(x28)=0 rise=1 td=$&tref
+    let ph28 = -2*mypi*(tc28-tref)/per28
+    meas tran tc29 when v(x29)=0 rise=1 td=$&tref
+    let ph29 = -2*mypi*(tc29-tref)/per29
+    meas tran tc30 when v(x30)=0 rise=1 td=$&tref
+    let ph30 = -2*mypi*(tc30-tref)/per30
+    meas tran tc31 when v(x31)=0 rise=1 td=$&tref
+    let ph31 = -2*mypi*(tc31-tref)/per31
+    meas tran tc32 when v(x32)=0 rise=1 td=$&tref
+    let ph32 = -2*mypi*(tc32-tref)/per32
+    meas tran tc33 when v(x33)=0 rise=1 td=$&tref
+    let ph33 = -2*mypi*(tc33-tref)/per33
+    meas tran tc34 when v(x34)=0 rise=1 td=$&tref
+    let ph34 = -2*mypi*(tc34-tref)/per34
+    meas tran tc35 when v(x35)=0 rise=1 td=$&tref
+    let ph35 = -2*mypi*(tc35-tref)/per35
+    meas tran tc36 when v(x36)=0 rise=1 td=$&tref
+    let ph36 = -2*mypi*(tc36-tref)/per36
+    meas tran tc37 when v(x37)=0 rise=1 td=$&tref
+    let ph37 = -2*mypi*(tc37-tref)/per37
+    meas tran tc38 when v(x38)=0 rise=1 td=$&tref
+    let ph38 = -2*mypi*(tc38-tref)/per38
+    meas tran tc39 when v(x39)=0 rise=1 td=$&tref
+    let ph39 = -2*mypi*(tc39-tref)/per39
+    meas tran tc40 when v(x40)=0 rise=1 td=$&tref
+    let ph40 = -2*mypi*(tc40-tref)/per40
+    meas tran tc41 when v(x41)=0 rise=1 td=$&tref
+    let ph41 = -2*mypi*(tc41-tref)/per41
+    meas tran tc42 when v(x42)=0 rise=1 td=$&tref
+    let ph42 = -2*mypi*(tc42-tref)/per42
+    meas tran tc43 when v(x43)=0 rise=1 td=$&tref
+    let ph43 = -2*mypi*(tc43-tref)/per43
+    meas tran tc44 when v(x44)=0 rise=1 td=$&tref
+    let ph44 = -2*mypi*(tc44-tref)/per44
+    meas tran tc45 when v(x45)=0 rise=1 td=$&tref
+    let ph45 = -2*mypi*(tc45-tref)/per45
+    meas tran tc46 when v(x46)=0 rise=1 td=$&tref
+    let ph46 = -2*mypi*(tc46-tref)/per46
+    meas tran tc47 when v(x47)=0 rise=1 td=$&tref
+    let ph47 = -2*mypi*(tc47-tref)/per47
+    meas tran tc48 when v(x48)=0 rise=1 td=$&tref
+    let ph48 = -2*mypi*(tc48-tref)/per48
+    meas tran tc49 when v(x49)=0 rise=1 td=$&tref
+    let ph49 = -2*mypi*(tc49-tref)/per49
+    let rc = cos(ph1) + cos(ph2) + cos(ph3) + cos(ph4) + cos(ph5) + cos(ph6) + cos(ph7) + cos(ph8) + cos(ph9) + cos(ph10) + cos(ph11) + cos(ph12) + cos(ph13) + cos(ph14) + cos(ph15) + cos(ph16) + cos(ph17) + cos(ph18) + cos(ph19) + cos(ph20) + cos(ph21) + cos(ph22) + cos(ph23) + cos(ph24) + cos(ph25) + cos(ph26) + cos(ph27) + cos(ph28) + cos(ph29) + cos(ph30) + cos(ph31) + cos(ph32) + cos(ph33) + cos(ph34) + cos(ph35) + cos(ph36) + cos(ph37) + cos(ph38) + cos(ph39) + cos(ph40) + cos(ph41) + cos(ph42) + cos(ph43) + cos(ph44) + cos(ph45) + cos(ph46) + cos(ph47) + cos(ph48) + cos(ph49)
+    let rs = sin(ph1) + sin(ph2) + sin(ph3) + sin(ph4) + sin(ph5) + sin(ph6) + sin(ph7) + sin(ph8) + sin(ph9) + sin(ph10) + sin(ph11) + sin(ph12) + sin(ph13) + sin(ph14) + sin(ph15) + sin(ph16) + sin(ph17) + sin(ph18) + sin(ph19) + sin(ph20) + sin(ph21) + sin(ph22) + sin(ph23) + sin(ph24) + sin(ph25) + sin(ph26) + sin(ph27) + sin(ph28) + sin(ph29) + sin(ph30) + sin(ph31) + sin(ph32) + sin(ph33) + sin(ph34) + sin(ph35) + sin(ph36) + sin(ph37) + sin(ph38) + sin(ph39) + sin(ph40) + sin(ph41) + sin(ph42) + sin(ph43) + sin(ph44) + sin(ph45) + sin(ph46) + sin(ph47) + sin(ph48) + sin(ph49)
+    let rsum = rsum + sqrt(rc^2+rs^2)/49
+    let c_1_2 = c_1_2 + cos(ph2-ph1)
+    let s_1_2 = s_1_2 + sin(ph2-ph1)
+    let c_1_49 = c_1_49 + cos(ph49-ph1)
+    let s_1_49 = s_1_49 + sin(ph49-ph1)
+    let c_2_3 = c_2_3 + cos(ph3-ph2)
+    let s_2_3 = s_2_3 + sin(ph3-ph2)
+    let c_3_4 = c_3_4 + cos(ph4-ph3)
+    let s_3_4 = s_3_4 + sin(ph4-ph3)
+    let c_4_5 = c_4_5 + cos(ph5-ph4)
+    let s_4_5 = s_4_5 + sin(ph5-ph4)
+    let c_5_6 = c_5_6 + cos(ph6-ph5)
+    let s_5_6 = s_5_6 + sin(ph6-ph5)
+    let c_6_7 = c_6_7 + cos(ph7-ph6)
+    let s_6_7 = s_6_7 + sin(ph7-ph6)
+    let c_7_8 = c_7_8 + cos(ph8-ph7)
+    let s_7_8 = s_7_8 + sin(ph8-ph7)
+    let c_8_9 = c_8_9 + cos(ph9-ph8)
+    let s_8_9 = s_8_9 + sin(ph9-ph8)
+    let c_9_10 = c_9_10 + cos(ph10-ph9)
+    let s_9_10 = s_9_10 + sin(ph10-ph9)
+    let c_10_11 = c_10_11 + cos(ph11-ph10)
+    let s_10_11 = s_10_11 + sin(ph11-ph10)
+    let c_11_12 = c_11_12 + cos(ph12-ph11)
+    let s_11_12 = s_11_12 + sin(ph12-ph11)
+    let c_12_13 = c_12_13 + cos(ph13-ph12)
+    let s_12_13 = s_12_13 + sin(ph13-ph12)
+    let c_13_14 = c_13_14 + cos(ph14-ph13)
+    let s_13_14 = s_13_14 + sin(ph14-ph13)
+    let c_14_15 = c_14_15 + cos(ph15-ph14)
+    let s_14_15 = s_14_15 + sin(ph15-ph14)
+    let c_15_16 = c_15_16 + cos(ph16-ph15)
+    let s_15_16 = s_15_16 + sin(ph16-ph15)
+    let c_16_17 = c_16_17 + cos(ph17-ph16)
+    let s_16_17 = s_16_17 + sin(ph17-ph16)
+    let c_17_18 = c_17_18 + cos(ph18-ph17)
+    let s_17_18 = s_17_18 + sin(ph18-ph17)
+    let c_18_19 = c_18_19 + cos(ph19-ph18)
+    let s_18_19 = s_18_19 + sin(ph19-ph18)
+    let c_19_20 = c_19_20 + cos(ph20-ph19)
+    let s_19_20 = s_19_20 + sin(ph20-ph19)
+    let c_20_21 = c_20_21 + cos(ph21-ph20)
+    let s_20_21 = s_20_21 + sin(ph21-ph20)
+    let c_21_22 = c_21_22 + cos(ph22-ph21)
+    let s_21_22 = s_21_22 + sin(ph22-ph21)
+    let c_22_23 = c_22_23 + cos(ph23-ph22)
+    let s_22_23 = s_22_23 + sin(ph23-ph22)
+    let c_23_24 = c_23_24 + cos(ph24-ph23)
+    let s_23_24 = s_23_24 + sin(ph24-ph23)
+    let c_24_25 = c_24_25 + cos(ph25-ph24)
+    let s_24_25 = s_24_25 + sin(ph25-ph24)
+    let c_25_26 = c_25_26 + cos(ph26-ph25)
+    let s_25_26 = s_25_26 + sin(ph26-ph25)
+    let c_26_27 = c_26_27 + cos(ph27-ph26)
+    let s_26_27 = s_26_27 + sin(ph27-ph26)
+    let c_27_28 = c_27_28 + cos(ph28-ph27)
+    let s_27_28 = s_27_28 + sin(ph28-ph27)
+    let c_28_29 = c_28_29 + cos(ph29-ph28)
+    let s_28_29 = s_28_29 + sin(ph29-ph28)
+    let c_29_30 = c_29_30 + cos(ph30-ph29)
+    let s_29_30 = s_29_30 + sin(ph30-ph29)
+    let c_30_31 = c_30_31 + cos(ph31-ph30)
+    let s_30_31 = s_30_31 + sin(ph31-ph30)
+    let c_31_32 = c_31_32 + cos(ph32-ph31)
+    let s_31_32 = s_31_32 + sin(ph32-ph31)
+    let c_32_33 = c_32_33 + cos(ph33-ph32)
+    let s_32_33 = s_32_33 + sin(ph33-ph32)
+    let c_33_34 = c_33_34 + cos(ph34-ph33)
+    let s_33_34 = s_33_34 + sin(ph34-ph33)
+    let c_34_35 = c_34_35 + cos(ph35-ph34)
+    let s_34_35 = s_34_35 + sin(ph35-ph34)
+    let c_35_36 = c_35_36 + cos(ph36-ph35)
+    let s_35_36 = s_35_36 + sin(ph36-ph35)
+    let c_36_37 = c_36_37 + cos(ph37-ph36)
+    let s_36_37 = s_36_37 + sin(ph37-ph36)
+    let c_37_38 = c_37_38 + cos(ph38-ph37)
+    let s_37_38 = s_37_38 + sin(ph38-ph37)
+    let c_38_39 = c_38_39 + cos(ph39-ph38)
+    let s_38_39 = s_38_39 + sin(ph39-ph38)
+    let c_39_40 = c_39_40 + cos(ph40-ph39)
+    let s_39_40 = s_39_40 + sin(ph40-ph39)
+    let c_40_41 = c_40_41 + cos(ph41-ph40)
+    let s_40_41 = s_40_41 + sin(ph41-ph40)
+    let c_41_42 = c_41_42 + cos(ph42-ph41)
+    let s_41_42 = s_41_42 + sin(ph42-ph41)
+    let c_42_43 = c_42_43 + cos(ph43-ph42)
+    let s_42_43 = s_42_43 + sin(ph43-ph42)
+    let c_43_44 = c_43_44 + cos(ph44-ph43)
+    let s_43_44 = s_43_44 + sin(ph44-ph43)
+    let c_44_45 = c_44_45 + cos(ph45-ph44)
+    let s_44_45 = s_44_45 + sin(ph45-ph44)
+    let c_45_46 = c_45_46 + cos(ph46-ph45)
+    let s_45_46 = s_45_46 + sin(ph46-ph45)
+    let c_46_47 = c_46_47 + cos(ph47-ph46)
+    let s_46_47 = s_46_47 + sin(ph47-ph46)
+    let c_47_48 = c_47_48 + cos(ph48-ph47)
+    let s_47_48 = s_47_48 + sin(ph48-ph47)
+    let c_48_49 = c_48_49 + cos(ph49-ph48)
+    let s_48_49 = s_48_49 + sin(ph49-ph48)
+    let k = k + 1
+  end
+  let R = rsum/ncic
+  let plv_1_2 = sqrt(c_1_2^2+s_1_2^2)/ncic
+  let dphi_1_2 = atan(s_1_2/(c_1_2+1e-30))
+  if c_1_2 < 0
+    if s_1_2 >= 0
+      let dphi_1_2 = dphi_1_2 + mypi
+    else
+      let dphi_1_2 = dphi_1_2 - mypi
+    end
+  end
+  let plv_1_49 = sqrt(c_1_49^2+s_1_49^2)/ncic
+  let dphi_1_49 = atan(s_1_49/(c_1_49+1e-30))
+  if c_1_49 < 0
+    if s_1_49 >= 0
+      let dphi_1_49 = dphi_1_49 + mypi
+    else
+      let dphi_1_49 = dphi_1_49 - mypi
+    end
+  end
+  let plv_2_3 = sqrt(c_2_3^2+s_2_3^2)/ncic
+  let dphi_2_3 = atan(s_2_3/(c_2_3+1e-30))
+  if c_2_3 < 0
+    if s_2_3 >= 0
+      let dphi_2_3 = dphi_2_3 + mypi
+    else
+      let dphi_2_3 = dphi_2_3 - mypi
+    end
+  end
+  let plv_3_4 = sqrt(c_3_4^2+s_3_4^2)/ncic
+  let dphi_3_4 = atan(s_3_4/(c_3_4+1e-30))
+  if c_3_4 < 0
+    if s_3_4 >= 0
+      let dphi_3_4 = dphi_3_4 + mypi
+    else
+      let dphi_3_4 = dphi_3_4 - mypi
+    end
+  end
+  let plv_4_5 = sqrt(c_4_5^2+s_4_5^2)/ncic
+  let dphi_4_5 = atan(s_4_5/(c_4_5+1e-30))
+  if c_4_5 < 0
+    if s_4_5 >= 0
+      let dphi_4_5 = dphi_4_5 + mypi
+    else
+      let dphi_4_5 = dphi_4_5 - mypi
+    end
+  end
+  let plv_5_6 = sqrt(c_5_6^2+s_5_6^2)/ncic
+  let dphi_5_6 = atan(s_5_6/(c_5_6+1e-30))
+  if c_5_6 < 0
+    if s_5_6 >= 0
+      let dphi_5_6 = dphi_5_6 + mypi
+    else
+      let dphi_5_6 = dphi_5_6 - mypi
+    end
+  end
+  let plv_6_7 = sqrt(c_6_7^2+s_6_7^2)/ncic
+  let dphi_6_7 = atan(s_6_7/(c_6_7+1e-30))
+  if c_6_7 < 0
+    if s_6_7 >= 0
+      let dphi_6_7 = dphi_6_7 + mypi
+    else
+      let dphi_6_7 = dphi_6_7 - mypi
+    end
+  end
+  let plv_7_8 = sqrt(c_7_8^2+s_7_8^2)/ncic
+  let dphi_7_8 = atan(s_7_8/(c_7_8+1e-30))
+  if c_7_8 < 0
+    if s_7_8 >= 0
+      let dphi_7_8 = dphi_7_8 + mypi
+    else
+      let dphi_7_8 = dphi_7_8 - mypi
+    end
+  end
+  let plv_8_9 = sqrt(c_8_9^2+s_8_9^2)/ncic
+  let dphi_8_9 = atan(s_8_9/(c_8_9+1e-30))
+  if c_8_9 < 0
+    if s_8_9 >= 0
+      let dphi_8_9 = dphi_8_9 + mypi
+    else
+      let dphi_8_9 = dphi_8_9 - mypi
+    end
+  end
+  let plv_9_10 = sqrt(c_9_10^2+s_9_10^2)/ncic
+  let dphi_9_10 = atan(s_9_10/(c_9_10+1e-30))
+  if c_9_10 < 0
+    if s_9_10 >= 0
+      let dphi_9_10 = dphi_9_10 + mypi
+    else
+      let dphi_9_10 = dphi_9_10 - mypi
+    end
+  end
+  let plv_10_11 = sqrt(c_10_11^2+s_10_11^2)/ncic
+  let dphi_10_11 = atan(s_10_11/(c_10_11+1e-30))
+  if c_10_11 < 0
+    if s_10_11 >= 0
+      let dphi_10_11 = dphi_10_11 + mypi
+    else
+      let dphi_10_11 = dphi_10_11 - mypi
+    end
+  end
+  let plv_11_12 = sqrt(c_11_12^2+s_11_12^2)/ncic
+  let dphi_11_12 = atan(s_11_12/(c_11_12+1e-30))
+  if c_11_12 < 0
+    if s_11_12 >= 0
+      let dphi_11_12 = dphi_11_12 + mypi
+    else
+      let dphi_11_12 = dphi_11_12 - mypi
+    end
+  end
+  let plv_12_13 = sqrt(c_12_13^2+s_12_13^2)/ncic
+  let dphi_12_13 = atan(s_12_13/(c_12_13+1e-30))
+  if c_12_13 < 0
+    if s_12_13 >= 0
+      let dphi_12_13 = dphi_12_13 + mypi
+    else
+      let dphi_12_13 = dphi_12_13 - mypi
+    end
+  end
+  let plv_13_14 = sqrt(c_13_14^2+s_13_14^2)/ncic
+  let dphi_13_14 = atan(s_13_14/(c_13_14+1e-30))
+  if c_13_14 < 0
+    if s_13_14 >= 0
+      let dphi_13_14 = dphi_13_14 + mypi
+    else
+      let dphi_13_14 = dphi_13_14 - mypi
+    end
+  end
+  let plv_14_15 = sqrt(c_14_15^2+s_14_15^2)/ncic
+  let dphi_14_15 = atan(s_14_15/(c_14_15+1e-30))
+  if c_14_15 < 0
+    if s_14_15 >= 0
+      let dphi_14_15 = dphi_14_15 + mypi
+    else
+      let dphi_14_15 = dphi_14_15 - mypi
+    end
+  end
+  let plv_15_16 = sqrt(c_15_16^2+s_15_16^2)/ncic
+  let dphi_15_16 = atan(s_15_16/(c_15_16+1e-30))
+  if c_15_16 < 0
+    if s_15_16 >= 0
+      let dphi_15_16 = dphi_15_16 + mypi
+    else
+      let dphi_15_16 = dphi_15_16 - mypi
+    end
+  end
+  let plv_16_17 = sqrt(c_16_17^2+s_16_17^2)/ncic
+  let dphi_16_17 = atan(s_16_17/(c_16_17+1e-30))
+  if c_16_17 < 0
+    if s_16_17 >= 0
+      let dphi_16_17 = dphi_16_17 + mypi
+    else
+      let dphi_16_17 = dphi_16_17 - mypi
+    end
+  end
+  let plv_17_18 = sqrt(c_17_18^2+s_17_18^2)/ncic
+  let dphi_17_18 = atan(s_17_18/(c_17_18+1e-30))
+  if c_17_18 < 0
+    if s_17_18 >= 0
+      let dphi_17_18 = dphi_17_18 + mypi
+    else
+      let dphi_17_18 = dphi_17_18 - mypi
+    end
+  end
+  let plv_18_19 = sqrt(c_18_19^2+s_18_19^2)/ncic
+  let dphi_18_19 = atan(s_18_19/(c_18_19+1e-30))
+  if c_18_19 < 0
+    if s_18_19 >= 0
+      let dphi_18_19 = dphi_18_19 + mypi
+    else
+      let dphi_18_19 = dphi_18_19 - mypi
+    end
+  end
+  let plv_19_20 = sqrt(c_19_20^2+s_19_20^2)/ncic
+  let dphi_19_20 = atan(s_19_20/(c_19_20+1e-30))
+  if c_19_20 < 0
+    if s_19_20 >= 0
+      let dphi_19_20 = dphi_19_20 + mypi
+    else
+      let dphi_19_20 = dphi_19_20 - mypi
+    end
+  end
+  let plv_20_21 = sqrt(c_20_21^2+s_20_21^2)/ncic
+  let dphi_20_21 = atan(s_20_21/(c_20_21+1e-30))
+  if c_20_21 < 0
+    if s_20_21 >= 0
+      let dphi_20_21 = dphi_20_21 + mypi
+    else
+      let dphi_20_21 = dphi_20_21 - mypi
+    end
+  end
+  let plv_21_22 = sqrt(c_21_22^2+s_21_22^2)/ncic
+  let dphi_21_22 = atan(s_21_22/(c_21_22+1e-30))
+  if c_21_22 < 0
+    if s_21_22 >= 0
+      let dphi_21_22 = dphi_21_22 + mypi
+    else
+      let dphi_21_22 = dphi_21_22 - mypi
+    end
+  end
+  let plv_22_23 = sqrt(c_22_23^2+s_22_23^2)/ncic
+  let dphi_22_23 = atan(s_22_23/(c_22_23+1e-30))
+  if c_22_23 < 0
+    if s_22_23 >= 0
+      let dphi_22_23 = dphi_22_23 + mypi
+    else
+      let dphi_22_23 = dphi_22_23 - mypi
+    end
+  end
+  let plv_23_24 = sqrt(c_23_24^2+s_23_24^2)/ncic
+  let dphi_23_24 = atan(s_23_24/(c_23_24+1e-30))
+  if c_23_24 < 0
+    if s_23_24 >= 0
+      let dphi_23_24 = dphi_23_24 + mypi
+    else
+      let dphi_23_24 = dphi_23_24 - mypi
+    end
+  end
+  let plv_24_25 = sqrt(c_24_25^2+s_24_25^2)/ncic
+  let dphi_24_25 = atan(s_24_25/(c_24_25+1e-30))
+  if c_24_25 < 0
+    if s_24_25 >= 0
+      let dphi_24_25 = dphi_24_25 + mypi
+    else
+      let dphi_24_25 = dphi_24_25 - mypi
+    end
+  end
+  let plv_25_26 = sqrt(c_25_26^2+s_25_26^2)/ncic
+  let dphi_25_26 = atan(s_25_26/(c_25_26+1e-30))
+  if c_25_26 < 0
+    if s_25_26 >= 0
+      let dphi_25_26 = dphi_25_26 + mypi
+    else
+      let dphi_25_26 = dphi_25_26 - mypi
+    end
+  end
+  let plv_26_27 = sqrt(c_26_27^2+s_26_27^2)/ncic
+  let dphi_26_27 = atan(s_26_27/(c_26_27+1e-30))
+  if c_26_27 < 0
+    if s_26_27 >= 0
+      let dphi_26_27 = dphi_26_27 + mypi
+    else
+      let dphi_26_27 = dphi_26_27 - mypi
+    end
+  end
+  let plv_27_28 = sqrt(c_27_28^2+s_27_28^2)/ncic
+  let dphi_27_28 = atan(s_27_28/(c_27_28+1e-30))
+  if c_27_28 < 0
+    if s_27_28 >= 0
+      let dphi_27_28 = dphi_27_28 + mypi
+    else
+      let dphi_27_28 = dphi_27_28 - mypi
+    end
+  end
+  let plv_28_29 = sqrt(c_28_29^2+s_28_29^2)/ncic
+  let dphi_28_29 = atan(s_28_29/(c_28_29+1e-30))
+  if c_28_29 < 0
+    if s_28_29 >= 0
+      let dphi_28_29 = dphi_28_29 + mypi
+    else
+      let dphi_28_29 = dphi_28_29 - mypi
+    end
+  end
+  let plv_29_30 = sqrt(c_29_30^2+s_29_30^2)/ncic
+  let dphi_29_30 = atan(s_29_30/(c_29_30+1e-30))
+  if c_29_30 < 0
+    if s_29_30 >= 0
+      let dphi_29_30 = dphi_29_30 + mypi
+    else
+      let dphi_29_30 = dphi_29_30 - mypi
+    end
+  end
+  let plv_30_31 = sqrt(c_30_31^2+s_30_31^2)/ncic
+  let dphi_30_31 = atan(s_30_31/(c_30_31+1e-30))
+  if c_30_31 < 0
+    if s_30_31 >= 0
+      let dphi_30_31 = dphi_30_31 + mypi
+    else
+      let dphi_30_31 = dphi_30_31 - mypi
+    end
+  end
+  let plv_31_32 = sqrt(c_31_32^2+s_31_32^2)/ncic
+  let dphi_31_32 = atan(s_31_32/(c_31_32+1e-30))
+  if c_31_32 < 0
+    if s_31_32 >= 0
+      let dphi_31_32 = dphi_31_32 + mypi
+    else
+      let dphi_31_32 = dphi_31_32 - mypi
+    end
+  end
+  let plv_32_33 = sqrt(c_32_33^2+s_32_33^2)/ncic
+  let dphi_32_33 = atan(s_32_33/(c_32_33+1e-30))
+  if c_32_33 < 0
+    if s_32_33 >= 0
+      let dphi_32_33 = dphi_32_33 + mypi
+    else
+      let dphi_32_33 = dphi_32_33 - mypi
+    end
+  end
+  let plv_33_34 = sqrt(c_33_34^2+s_33_34^2)/ncic
+  let dphi_33_34 = atan(s_33_34/(c_33_34+1e-30))
+  if c_33_34 < 0
+    if s_33_34 >= 0
+      let dphi_33_34 = dphi_33_34 + mypi
+    else
+      let dphi_33_34 = dphi_33_34 - mypi
+    end
+  end
+  let plv_34_35 = sqrt(c_34_35^2+s_34_35^2)/ncic
+  let dphi_34_35 = atan(s_34_35/(c_34_35+1e-30))
+  if c_34_35 < 0
+    if s_34_35 >= 0
+      let dphi_34_35 = dphi_34_35 + mypi
+    else
+      let dphi_34_35 = dphi_34_35 - mypi
+    end
+  end
+  let plv_35_36 = sqrt(c_35_36^2+s_35_36^2)/ncic
+  let dphi_35_36 = atan(s_35_36/(c_35_36+1e-30))
+  if c_35_36 < 0
+    if s_35_36 >= 0
+      let dphi_35_36 = dphi_35_36 + mypi
+    else
+      let dphi_35_36 = dphi_35_36 - mypi
+    end
+  end
+  let plv_36_37 = sqrt(c_36_37^2+s_36_37^2)/ncic
+  let dphi_36_37 = atan(s_36_37/(c_36_37+1e-30))
+  if c_36_37 < 0
+    if s_36_37 >= 0
+      let dphi_36_37 = dphi_36_37 + mypi
+    else
+      let dphi_36_37 = dphi_36_37 - mypi
+    end
+  end
+  let plv_37_38 = sqrt(c_37_38^2+s_37_38^2)/ncic
+  let dphi_37_38 = atan(s_37_38/(c_37_38+1e-30))
+  if c_37_38 < 0
+    if s_37_38 >= 0
+      let dphi_37_38 = dphi_37_38 + mypi
+    else
+      let dphi_37_38 = dphi_37_38 - mypi
+    end
+  end
+  let plv_38_39 = sqrt(c_38_39^2+s_38_39^2)/ncic
+  let dphi_38_39 = atan(s_38_39/(c_38_39+1e-30))
+  if c_38_39 < 0
+    if s_38_39 >= 0
+      let dphi_38_39 = dphi_38_39 + mypi
+    else
+      let dphi_38_39 = dphi_38_39 - mypi
+    end
+  end
+  let plv_39_40 = sqrt(c_39_40^2+s_39_40^2)/ncic
+  let dphi_39_40 = atan(s_39_40/(c_39_40+1e-30))
+  if c_39_40 < 0
+    if s_39_40 >= 0
+      let dphi_39_40 = dphi_39_40 + mypi
+    else
+      let dphi_39_40 = dphi_39_40 - mypi
+    end
+  end
+  let plv_40_41 = sqrt(c_40_41^2+s_40_41^2)/ncic
+  let dphi_40_41 = atan(s_40_41/(c_40_41+1e-30))
+  if c_40_41 < 0
+    if s_40_41 >= 0
+      let dphi_40_41 = dphi_40_41 + mypi
+    else
+      let dphi_40_41 = dphi_40_41 - mypi
+    end
+  end
+  let plv_41_42 = sqrt(c_41_42^2+s_41_42^2)/ncic
+  let dphi_41_42 = atan(s_41_42/(c_41_42+1e-30))
+  if c_41_42 < 0
+    if s_41_42 >= 0
+      let dphi_41_42 = dphi_41_42 + mypi
+    else
+      let dphi_41_42 = dphi_41_42 - mypi
+    end
+  end
+  let plv_42_43 = sqrt(c_42_43^2+s_42_43^2)/ncic
+  let dphi_42_43 = atan(s_42_43/(c_42_43+1e-30))
+  if c_42_43 < 0
+    if s_42_43 >= 0
+      let dphi_42_43 = dphi_42_43 + mypi
+    else
+      let dphi_42_43 = dphi_42_43 - mypi
+    end
+  end
+  let plv_43_44 = sqrt(c_43_44^2+s_43_44^2)/ncic
+  let dphi_43_44 = atan(s_43_44/(c_43_44+1e-30))
+  if c_43_44 < 0
+    if s_43_44 >= 0
+      let dphi_43_44 = dphi_43_44 + mypi
+    else
+      let dphi_43_44 = dphi_43_44 - mypi
+    end
+  end
+  let plv_44_45 = sqrt(c_44_45^2+s_44_45^2)/ncic
+  let dphi_44_45 = atan(s_44_45/(c_44_45+1e-30))
+  if c_44_45 < 0
+    if s_44_45 >= 0
+      let dphi_44_45 = dphi_44_45 + mypi
+    else
+      let dphi_44_45 = dphi_44_45 - mypi
+    end
+  end
+  let plv_45_46 = sqrt(c_45_46^2+s_45_46^2)/ncic
+  let dphi_45_46 = atan(s_45_46/(c_45_46+1e-30))
+  if c_45_46 < 0
+    if s_45_46 >= 0
+      let dphi_45_46 = dphi_45_46 + mypi
+    else
+      let dphi_45_46 = dphi_45_46 - mypi
+    end
+  end
+  let plv_46_47 = sqrt(c_46_47^2+s_46_47^2)/ncic
+  let dphi_46_47 = atan(s_46_47/(c_46_47+1e-30))
+  if c_46_47 < 0
+    if s_46_47 >= 0
+      let dphi_46_47 = dphi_46_47 + mypi
+    else
+      let dphi_46_47 = dphi_46_47 - mypi
+    end
+  end
+  let plv_47_48 = sqrt(c_47_48^2+s_47_48^2)/ncic
+  let dphi_47_48 = atan(s_47_48/(c_47_48+1e-30))
+  if c_47_48 < 0
+    if s_47_48 >= 0
+      let dphi_47_48 = dphi_47_48 + mypi
+    else
+      let dphi_47_48 = dphi_47_48 - mypi
+    end
+  end
+  let plv_48_49 = sqrt(c_48_49^2+s_48_49^2)/ncic
+  let dphi_48_49 = atan(s_48_49/(c_48_49+1e-30))
+  if c_48_49 < 0
+    if s_48_49 >= 0
+      let dphi_48_49 = dphi_48_49 + mypi
+    else
+      let dphi_48_49 = dphi_48_49 - mypi
+    end
+  end
+
+  * ---- 5) resumen de esta corrida
+  let fv = unitvec(49)
+  let fv[0] = f1
+  let fv[1] = f2
+  let fv[2] = f3
+  let fv[3] = f4
+  let fv[4] = f5
+  let fv[5] = f6
+  let fv[6] = f7
+  let fv[7] = f8
+  let fv[8] = f9
+  let fv[9] = f10
+  let fv[10] = f11
+  let fv[11] = f12
+  let fv[12] = f13
+  let fv[13] = f14
+  let fv[14] = f15
+  let fv[15] = f16
+  let fv[16] = f17
+  let fv[17] = f18
+  let fv[18] = f19
+  let fv[19] = f20
+  let fv[20] = f21
+  let fv[21] = f22
+  let fv[22] = f23
+  let fv[23] = f24
+  let fv[24] = f25
+  let fv[25] = f26
+  let fv[26] = f27
+  let fv[27] = f28
+  let fv[28] = f29
+  let fv[29] = f30
+  let fv[30] = f31
+  let fv[31] = f32
+  let fv[32] = f33
+  let fv[33] = f34
+  let fv[34] = f35
+  let fv[35] = f36
+  let fv[36] = f37
+  let fv[37] = f38
+  let fv[38] = f39
+  let fv[39] = f40
+  let fv[40] = f41
+  let fv[41] = f42
+  let fv[42] = f43
+  let fv[43] = f44
+  let fv[44] = f45
+  let fv[45] = f46
+  let fv[46] = f47
+  let fv[47] = f48
+  let fv[48] = f49
+  let pv = unitvec(49)
+  let pv[0] = plv_1_2
+  let pv[1] = plv_1_49
+  let pv[2] = plv_2_3
+  let pv[3] = plv_3_4
+  let pv[4] = plv_4_5
+  let pv[5] = plv_5_6
+  let pv[6] = plv_6_7
+  let pv[7] = plv_7_8
+  let pv[8] = plv_8_9
+  let pv[9] = plv_9_10
+  let pv[10] = plv_10_11
+  let pv[11] = plv_11_12
+  let pv[12] = plv_12_13
+  let pv[13] = plv_13_14
+  let pv[14] = plv_14_15
+  let pv[15] = plv_15_16
+  let pv[16] = plv_16_17
+  let pv[17] = plv_17_18
+  let pv[18] = plv_18_19
+  let pv[19] = plv_19_20
+  let pv[20] = plv_20_21
+  let pv[21] = plv_21_22
+  let pv[22] = plv_22_23
+  let pv[23] = plv_23_24
+  let pv[24] = plv_24_25
+  let pv[25] = plv_25_26
+  let pv[26] = plv_26_27
+  let pv[27] = plv_27_28
+  let pv[28] = plv_28_29
+  let pv[29] = plv_29_30
+  let pv[30] = plv_30_31
+  let pv[31] = plv_31_32
+  let pv[32] = plv_32_33
+  let pv[33] = plv_33_34
+  let pv[34] = plv_34_35
+  let pv[35] = plv_35_36
+  let pv[36] = plv_36_37
+  let pv[37] = plv_37_38
+  let pv[38] = plv_38_39
+  let pv[39] = plv_39_40
+  let pv[40] = plv_40_41
+  let pv[41] = plv_41_42
+  let pv[42] = plv_42_43
+  let pv[43] = plv_43_44
+  let pv[44] = plv_44_45
+  let pv[45] = plv_45_46
+  let pv[46] = plv_46_47
+  let pv[47] = plv_47_48
+  let pv[48] = plv_48_49
+  let fmax = vecmax(fv)
+  let fmin = vecmin(fv)
+  let df = fmax - fmin
+  let plvmin = vecmin(pv)
+  echo
+  echo "------------- R4val = $valor -------------"
+  echo "Frecuencias (Hz):" $&fv
+  echo "Dispersion de frecuencias df (Hz):" $&df
+  echo "Amplitud RMS A (V):" $&A
+  echo "Error de sincronizacion E/A:" $&EA
+  echo "Orden de Kuramoto R:" $&R
+  echo "Par 1-2:  PLV =" $&plv_1_2 "  desfase (rad) =" $&dphi_1_2
+  echo "Par 1-49:  PLV =" $&plv_1_49 "  desfase (rad) =" $&dphi_1_49
+  echo "Par 2-3:  PLV =" $&plv_2_3 "  desfase (rad) =" $&dphi_2_3
+  echo "Par 3-4:  PLV =" $&plv_3_4 "  desfase (rad) =" $&dphi_3_4
+  echo "Par 4-5:  PLV =" $&plv_4_5 "  desfase (rad) =" $&dphi_4_5
+  echo "Par 5-6:  PLV =" $&plv_5_6 "  desfase (rad) =" $&dphi_5_6
+  echo "Par 6-7:  PLV =" $&plv_6_7 "  desfase (rad) =" $&dphi_6_7
+  echo "Par 7-8:  PLV =" $&plv_7_8 "  desfase (rad) =" $&dphi_7_8
+  echo "Par 8-9:  PLV =" $&plv_8_9 "  desfase (rad) =" $&dphi_8_9
+  echo "Par 9-10:  PLV =" $&plv_9_10 "  desfase (rad) =" $&dphi_9_10
+  echo "Par 10-11:  PLV =" $&plv_10_11 "  desfase (rad) =" $&dphi_10_11
+  echo "Par 11-12:  PLV =" $&plv_11_12 "  desfase (rad) =" $&dphi_11_12
+  echo "Par 12-13:  PLV =" $&plv_12_13 "  desfase (rad) =" $&dphi_12_13
+  echo "Par 13-14:  PLV =" $&plv_13_14 "  desfase (rad) =" $&dphi_13_14
+  echo "Par 14-15:  PLV =" $&plv_14_15 "  desfase (rad) =" $&dphi_14_15
+  echo "Par 15-16:  PLV =" $&plv_15_16 "  desfase (rad) =" $&dphi_15_16
+  echo "Par 16-17:  PLV =" $&plv_16_17 "  desfase (rad) =" $&dphi_16_17
+  echo "Par 17-18:  PLV =" $&plv_17_18 "  desfase (rad) =" $&dphi_17_18
+  echo "Par 18-19:  PLV =" $&plv_18_19 "  desfase (rad) =" $&dphi_18_19
+  echo "Par 19-20:  PLV =" $&plv_19_20 "  desfase (rad) =" $&dphi_19_20
+  echo "Par 20-21:  PLV =" $&plv_20_21 "  desfase (rad) =" $&dphi_20_21
+  echo "Par 21-22:  PLV =" $&plv_21_22 "  desfase (rad) =" $&dphi_21_22
+  echo "Par 22-23:  PLV =" $&plv_22_23 "  desfase (rad) =" $&dphi_22_23
+  echo "Par 23-24:  PLV =" $&plv_23_24 "  desfase (rad) =" $&dphi_23_24
+  echo "Par 24-25:  PLV =" $&plv_24_25 "  desfase (rad) =" $&dphi_24_25
+  echo "Par 25-26:  PLV =" $&plv_25_26 "  desfase (rad) =" $&dphi_25_26
+  echo "Par 26-27:  PLV =" $&plv_26_27 "  desfase (rad) =" $&dphi_26_27
+  echo "Par 27-28:  PLV =" $&plv_27_28 "  desfase (rad) =" $&dphi_27_28
+  echo "Par 28-29:  PLV =" $&plv_28_29 "  desfase (rad) =" $&dphi_28_29
+  echo "Par 29-30:  PLV =" $&plv_29_30 "  desfase (rad) =" $&dphi_29_30
+  echo "Par 30-31:  PLV =" $&plv_30_31 "  desfase (rad) =" $&dphi_30_31
+  echo "Par 31-32:  PLV =" $&plv_31_32 "  desfase (rad) =" $&dphi_31_32
+  echo "Par 32-33:  PLV =" $&plv_32_33 "  desfase (rad) =" $&dphi_32_33
+  echo "Par 33-34:  PLV =" $&plv_33_34 "  desfase (rad) =" $&dphi_33_34
+  echo "Par 34-35:  PLV =" $&plv_34_35 "  desfase (rad) =" $&dphi_34_35
+  echo "Par 35-36:  PLV =" $&plv_35_36 "  desfase (rad) =" $&dphi_35_36
+  echo "Par 36-37:  PLV =" $&plv_36_37 "  desfase (rad) =" $&dphi_36_37
+  echo "Par 37-38:  PLV =" $&plv_37_38 "  desfase (rad) =" $&dphi_37_38
+  echo "Par 38-39:  PLV =" $&plv_38_39 "  desfase (rad) =" $&dphi_38_39
+  echo "Par 39-40:  PLV =" $&plv_39_40 "  desfase (rad) =" $&dphi_39_40
+  echo "Par 40-41:  PLV =" $&plv_40_41 "  desfase (rad) =" $&dphi_40_41
+  echo "Par 41-42:  PLV =" $&plv_41_42 "  desfase (rad) =" $&dphi_41_42
+  echo "Par 42-43:  PLV =" $&plv_42_43 "  desfase (rad) =" $&dphi_42_43
+  echo "Par 43-44:  PLV =" $&plv_43_44 "  desfase (rad) =" $&dphi_43_44
+  echo "Par 44-45:  PLV =" $&plv_44_45 "  desfase (rad) =" $&dphi_44_45
+  echo "Par 45-46:  PLV =" $&plv_45_46 "  desfase (rad) =" $&dphi_45_46
+  echo "Par 46-47:  PLV =" $&plv_46_47 "  desfase (rad) =" $&dphi_46_47
+  echo "Par 47-48:  PLV =" $&plv_47_48 "  desfase (rad) =" $&dphi_47_48
+  echo "Par 48-49:  PLV =" $&plv_48_49 "  desfase (rad) =" $&dphi_48_49
+  if EA < 0.05
+    echo "=> REGIMEN: sincronizacion completa"
+    set regimen = sincronizacion_completa
+  else
+    if plvmin > 0.95
+      echo "=> REGIMEN: enganche de fase (misma frecuencia, desfases fijos)"
+      set regimen = enganche_de_fase
+    else
+      echo "=> REGIMEN: sin sincronia (las fases se deslizan)"
+      set regimen = sin_sincronia
+    end
+  end
+  echo "R4val=$valor  E/A=$&EA  R=$&R  PLVmin=$&plvmin  df=$&df  $regimen" >> anillo_N49_resumen.txt
+  set tabla = ( $tabla "R4val=$valor  E/A=$&EA  R=$&R  PLVmin=$&plvmin  df=$&df  $regimen" )
+end
+
+echo
+echo "=============== RESUMEN (tambien en anillo_N49_resumen.txt) ==============="
+foreach fila $tabla
+  echo $fila
+end
+
+* ---- datos de la última corrida: solo los últimos 0.1 s, a paso uniforme
+set ptran = $curplot
+linearize v(x1) v(y1) v(z1) v(x2) v(y2) v(z2) v(x3) v(y3) v(z3) v(x4) v(y4) v(z4) v(x5) v(y5) v(z5) v(x6) v(y6) v(z6) v(x7) v(y7) v(z7) v(x8) v(y8) v(z8) v(x9) v(y9) v(z9) v(x10) v(y10) v(z10) v(x11) v(y11) v(z11) v(x12) v(y12) v(z12) v(x13) v(y13) v(z13) v(x14) v(y14) v(z14) v(x15) v(y15) v(z15) v(x16) v(y16) v(z16) v(x17) v(y17) v(z17) v(x18) v(y18) v(z18) v(x19) v(y19) v(z19) v(x20) v(y20) v(z20) v(x21) v(y21) v(z21) v(x22) v(y22) v(z22) v(x23) v(y23) v(z23) v(x24) v(y24) v(z24) v(x25) v(y25) v(z25) v(x26) v(y26) v(z26) v(x27) v(y27) v(z27) v(x28) v(y28) v(z28) v(x29) v(y29) v(z29) v(x30) v(y30) v(z30) v(x31) v(y31) v(z31) v(x32) v(y32) v(z32) v(x33) v(y33) v(z33) v(x34) v(y34) v(z34) v(x35) v(y35) v(z35) v(x36) v(y36) v(z36) v(x37) v(y37) v(z37) v(x38) v(y38) v(z38) v(x39) v(y39) v(z39) v(x40) v(y40) v(z40) v(x41) v(y41) v(z41) v(x42) v(y42) v(z42) v(x43) v(y43) v(z43) v(x44) v(y44) v(z44) v(x45) v(y45) v(z45) v(x46) v(y46) v(z46) v(x47) v(y47) v(z47) v(x48) v(y48) v(z48) v(x49) v(y49) v(z49)
+set plin = $curplot
+let dtl = time[1] - time[0]
+let n2 = length(time) - 1
+let n1 = n2 - floor(0.1/dtl)
+set i1 = "$&n1"
+set i2 = "$&n2"
+setplot new
+let tiempo = {$plin}.time[{$i1},{$i2}]
+let x1 = {$plin}.v(x1)[{$i1},{$i2}]
+let y1 = {$plin}.v(y1)[{$i1},{$i2}]
+let z1 = {$plin}.v(z1)[{$i1},{$i2}]
+let x2 = {$plin}.v(x2)[{$i1},{$i2}]
+let y2 = {$plin}.v(y2)[{$i1},{$i2}]
+let z2 = {$plin}.v(z2)[{$i1},{$i2}]
+let x3 = {$plin}.v(x3)[{$i1},{$i2}]
+let y3 = {$plin}.v(y3)[{$i1},{$i2}]
+let z3 = {$plin}.v(z3)[{$i1},{$i2}]
+let x4 = {$plin}.v(x4)[{$i1},{$i2}]
+let y4 = {$plin}.v(y4)[{$i1},{$i2}]
+let z4 = {$plin}.v(z4)[{$i1},{$i2}]
+let x5 = {$plin}.v(x5)[{$i1},{$i2}]
+let y5 = {$plin}.v(y5)[{$i1},{$i2}]
+let z5 = {$plin}.v(z5)[{$i1},{$i2}]
+let x6 = {$plin}.v(x6)[{$i1},{$i2}]
+let y6 = {$plin}.v(y6)[{$i1},{$i2}]
+let z6 = {$plin}.v(z6)[{$i1},{$i2}]
+let x7 = {$plin}.v(x7)[{$i1},{$i2}]
+let y7 = {$plin}.v(y7)[{$i1},{$i2}]
+let z7 = {$plin}.v(z7)[{$i1},{$i2}]
+let x8 = {$plin}.v(x8)[{$i1},{$i2}]
+let y8 = {$plin}.v(y8)[{$i1},{$i2}]
+let z8 = {$plin}.v(z8)[{$i1},{$i2}]
+let x9 = {$plin}.v(x9)[{$i1},{$i2}]
+let y9 = {$plin}.v(y9)[{$i1},{$i2}]
+let z9 = {$plin}.v(z9)[{$i1},{$i2}]
+let x10 = {$plin}.v(x10)[{$i1},{$i2}]
+let y10 = {$plin}.v(y10)[{$i1},{$i2}]
+let z10 = {$plin}.v(z10)[{$i1},{$i2}]
+let x11 = {$plin}.v(x11)[{$i1},{$i2}]
+let y11 = {$plin}.v(y11)[{$i1},{$i2}]
+let z11 = {$plin}.v(z11)[{$i1},{$i2}]
+let x12 = {$plin}.v(x12)[{$i1},{$i2}]
+let y12 = {$plin}.v(y12)[{$i1},{$i2}]
+let z12 = {$plin}.v(z12)[{$i1},{$i2}]
+let x13 = {$plin}.v(x13)[{$i1},{$i2}]
+let y13 = {$plin}.v(y13)[{$i1},{$i2}]
+let z13 = {$plin}.v(z13)[{$i1},{$i2}]
+let x14 = {$plin}.v(x14)[{$i1},{$i2}]
+let y14 = {$plin}.v(y14)[{$i1},{$i2}]
+let z14 = {$plin}.v(z14)[{$i1},{$i2}]
+let x15 = {$plin}.v(x15)[{$i1},{$i2}]
+let y15 = {$plin}.v(y15)[{$i1},{$i2}]
+let z15 = {$plin}.v(z15)[{$i1},{$i2}]
+let x16 = {$plin}.v(x16)[{$i1},{$i2}]
+let y16 = {$plin}.v(y16)[{$i1},{$i2}]
+let z16 = {$plin}.v(z16)[{$i1},{$i2}]
+let x17 = {$plin}.v(x17)[{$i1},{$i2}]
+let y17 = {$plin}.v(y17)[{$i1},{$i2}]
+let z17 = {$plin}.v(z17)[{$i1},{$i2}]
+let x18 = {$plin}.v(x18)[{$i1},{$i2}]
+let y18 = {$plin}.v(y18)[{$i1},{$i2}]
+let z18 = {$plin}.v(z18)[{$i1},{$i2}]
+let x19 = {$plin}.v(x19)[{$i1},{$i2}]
+let y19 = {$plin}.v(y19)[{$i1},{$i2}]
+let z19 = {$plin}.v(z19)[{$i1},{$i2}]
+let x20 = {$plin}.v(x20)[{$i1},{$i2}]
+let y20 = {$plin}.v(y20)[{$i1},{$i2}]
+let z20 = {$plin}.v(z20)[{$i1},{$i2}]
+let x21 = {$plin}.v(x21)[{$i1},{$i2}]
+let y21 = {$plin}.v(y21)[{$i1},{$i2}]
+let z21 = {$plin}.v(z21)[{$i1},{$i2}]
+let x22 = {$plin}.v(x22)[{$i1},{$i2}]
+let y22 = {$plin}.v(y22)[{$i1},{$i2}]
+let z22 = {$plin}.v(z22)[{$i1},{$i2}]
+let x23 = {$plin}.v(x23)[{$i1},{$i2}]
+let y23 = {$plin}.v(y23)[{$i1},{$i2}]
+let z23 = {$plin}.v(z23)[{$i1},{$i2}]
+let x24 = {$plin}.v(x24)[{$i1},{$i2}]
+let y24 = {$plin}.v(y24)[{$i1},{$i2}]
+let z24 = {$plin}.v(z24)[{$i1},{$i2}]
+let x25 = {$plin}.v(x25)[{$i1},{$i2}]
+let y25 = {$plin}.v(y25)[{$i1},{$i2}]
+let z25 = {$plin}.v(z25)[{$i1},{$i2}]
+let x26 = {$plin}.v(x26)[{$i1},{$i2}]
+let y26 = {$plin}.v(y26)[{$i1},{$i2}]
+let z26 = {$plin}.v(z26)[{$i1},{$i2}]
+let x27 = {$plin}.v(x27)[{$i1},{$i2}]
+let y27 = {$plin}.v(y27)[{$i1},{$i2}]
+let z27 = {$plin}.v(z27)[{$i1},{$i2}]
+let x28 = {$plin}.v(x28)[{$i1},{$i2}]
+let y28 = {$plin}.v(y28)[{$i1},{$i2}]
+let z28 = {$plin}.v(z28)[{$i1},{$i2}]
+let x29 = {$plin}.v(x29)[{$i1},{$i2}]
+let y29 = {$plin}.v(y29)[{$i1},{$i2}]
+let z29 = {$plin}.v(z29)[{$i1},{$i2}]
+let x30 = {$plin}.v(x30)[{$i1},{$i2}]
+let y30 = {$plin}.v(y30)[{$i1},{$i2}]
+let z30 = {$plin}.v(z30)[{$i1},{$i2}]
+let x31 = {$plin}.v(x31)[{$i1},{$i2}]
+let y31 = {$plin}.v(y31)[{$i1},{$i2}]
+let z31 = {$plin}.v(z31)[{$i1},{$i2}]
+let x32 = {$plin}.v(x32)[{$i1},{$i2}]
+let y32 = {$plin}.v(y32)[{$i1},{$i2}]
+let z32 = {$plin}.v(z32)[{$i1},{$i2}]
+let x33 = {$plin}.v(x33)[{$i1},{$i2}]
+let y33 = {$plin}.v(y33)[{$i1},{$i2}]
+let z33 = {$plin}.v(z33)[{$i1},{$i2}]
+let x34 = {$plin}.v(x34)[{$i1},{$i2}]
+let y34 = {$plin}.v(y34)[{$i1},{$i2}]
+let z34 = {$plin}.v(z34)[{$i1},{$i2}]
+let x35 = {$plin}.v(x35)[{$i1},{$i2}]
+let y35 = {$plin}.v(y35)[{$i1},{$i2}]
+let z35 = {$plin}.v(z35)[{$i1},{$i2}]
+let x36 = {$plin}.v(x36)[{$i1},{$i2}]
+let y36 = {$plin}.v(y36)[{$i1},{$i2}]
+let z36 = {$plin}.v(z36)[{$i1},{$i2}]
+let x37 = {$plin}.v(x37)[{$i1},{$i2}]
+let y37 = {$plin}.v(y37)[{$i1},{$i2}]
+let z37 = {$plin}.v(z37)[{$i1},{$i2}]
+let x38 = {$plin}.v(x38)[{$i1},{$i2}]
+let y38 = {$plin}.v(y38)[{$i1},{$i2}]
+let z38 = {$plin}.v(z38)[{$i1},{$i2}]
+let x39 = {$plin}.v(x39)[{$i1},{$i2}]
+let y39 = {$plin}.v(y39)[{$i1},{$i2}]
+let z39 = {$plin}.v(z39)[{$i1},{$i2}]
+let x40 = {$plin}.v(x40)[{$i1},{$i2}]
+let y40 = {$plin}.v(y40)[{$i1},{$i2}]
+let z40 = {$plin}.v(z40)[{$i1},{$i2}]
+let x41 = {$plin}.v(x41)[{$i1},{$i2}]
+let y41 = {$plin}.v(y41)[{$i1},{$i2}]
+let z41 = {$plin}.v(z41)[{$i1},{$i2}]
+let x42 = {$plin}.v(x42)[{$i1},{$i2}]
+let y42 = {$plin}.v(y42)[{$i1},{$i2}]
+let z42 = {$plin}.v(z42)[{$i1},{$i2}]
+let x43 = {$plin}.v(x43)[{$i1},{$i2}]
+let y43 = {$plin}.v(y43)[{$i1},{$i2}]
+let z43 = {$plin}.v(z43)[{$i1},{$i2}]
+let x44 = {$plin}.v(x44)[{$i1},{$i2}]
+let y44 = {$plin}.v(y44)[{$i1},{$i2}]
+let z44 = {$plin}.v(z44)[{$i1},{$i2}]
+let x45 = {$plin}.v(x45)[{$i1},{$i2}]
+let y45 = {$plin}.v(y45)[{$i1},{$i2}]
+let z45 = {$plin}.v(z45)[{$i1},{$i2}]
+let x46 = {$plin}.v(x46)[{$i1},{$i2}]
+let y46 = {$plin}.v(y46)[{$i1},{$i2}]
+let z46 = {$plin}.v(z46)[{$i1},{$i2}]
+let x47 = {$plin}.v(x47)[{$i1},{$i2}]
+let y47 = {$plin}.v(y47)[{$i1},{$i2}]
+let z47 = {$plin}.v(z47)[{$i1},{$i2}]
+let x48 = {$plin}.v(x48)[{$i1},{$i2}]
+let y48 = {$plin}.v(y48)[{$i1},{$i2}]
+let z48 = {$plin}.v(z48)[{$i1},{$i2}]
+let x49 = {$plin}.v(x49)[{$i1},{$i2}]
+let y49 = {$plin}.v(y49)[{$i1},{$i2}]
+let z49 = {$plin}.v(z49)[{$i1},{$i2}]
+setscale tiempo
+wrdata anillo_N49.dat x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 x5 y5 z5 x6 y6 z6 x7 y7 z7 x8 y8 z8 x9 y9 z9 x10 y10 z10 x11 y11 z11 x12 y12 z12 x13 y13 z13 x14 y14 z14 x15 y15 z15 x16 y16 z16 x17 y17 z17 x18 y18 z18 x19 y19 z19 x20 y20 z20 x21 y21 z21 x22 y22 z22 x23 y23 z23 x24 y24 z24 x25 y25 z25 x26 y26 z26 x27 y27 z27 x28 y28 z28 x29 y29 z29 x30 y30 z30 x31 y31 z31 x32 y32 z32 x33 y33 z33 x34 y34 z34 x35 y35 z35 x36 y36 z36 x37 y37 z37 x38 y38 z38 x39 y39 z39 x40 y40 z40 x41 y41 z41 x42 y42 z42 x43 y43 z43 x44 y44 z44 x45 y45 z45 x46 y46 z46 x47 y47 z47 x48 y48 z48 x49 y49 z49
+setplot $ptran
+
+* ---- gráficos de la última corrida (solo en modo interactivo)
+if $?batchmode
+  echo "(modo batch: sin graficos)"
+else
+  let tw = tfin - 0.02
+  plot v(y1)+0.0 v(y2)+1.2 v(y3)+2.4 v(y4)+3.6 v(y5)+4.8 v(y6)+6.0 v(y7)+7.2 v(y8)+8.4 v(y9)+9.6 v(y10)+10.8 v(y11)+12.0 v(y12)+13.2 v(y13)+14.4 v(y14)+15.6 v(y15)+16.8 v(y16)+18.0 v(y17)+19.2 v(y18)+20.4 v(y19)+21.6 v(y20)+22.8 v(y21)+24.0 v(y22)+25.2 v(y23)+26.4 v(y24)+27.6 v(y25)+28.8 v(y26)+30.0 v(y27)+31.2 v(y28)+32.4 v(y29)+33.6 v(y30)+34.8 v(y31)+36.0 v(y32)+37.2 v(y33)+38.4 v(y34)+39.6 v(y35)+40.8 v(y36)+42.0 v(y37)+43.2 v(y38)+44.4 v(y39)+45.6 v(y40)+46.8 v(y41)+48.0 v(y42)+49.2 v(y43)+50.4 v(y44)+51.6 v(y45)+52.8 v(y46)+54.0 v(y47)+55.2 v(y48)+56.4 v(y49)+57.6 xlimit $&tw $&tfin ylimit -0.8 58.2 title 'Espacio-tiempo: y_i(t) desplazadas 1.2 V (osc 1 abajo)'
+  let EAmedia = Et*0 + EA
+  plot Et/A EAmedia xlimit $&tw $&tfin title 'Error de sincronizacion E(t)/A, ultimos 20 ms (azul = promedio)'
+  plot v(y1) vs v(x1) retraceplot title 'Diagrama de fase osc 1'
+end
+.endc
+.end

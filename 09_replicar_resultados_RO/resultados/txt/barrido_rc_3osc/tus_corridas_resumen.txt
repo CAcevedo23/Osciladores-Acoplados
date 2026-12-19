@@ -1,0 +1,70 @@
+Resumenes de las corridas de ngspice que hiciste en circuitos/04_barrido_rc_3osc (consolidados al ordenar la carpeta).
+Los .dat y .log de esas corridas se borraron: se regeneran corriendo de nuevo cada .cir.
+
+== barrido_rc_completo.cir
+Rcval=100000  E/A=0.00424833  R=0.999763  PLVmin=1  df=0.000157498  sincronizacion_completa
+Rcval=200000  E/A=0.00782005  R=0.999775  PLVmin=1  df=0.000157526  sincronizacion_completa
+Rcval=300000  E/A=0.0105959  R=0.999792  PLVmin=1  df=0.000157532  sincronizacion_completa
+Rcval=400000  E/A=0.0126868  R=0.999805  PLVmin=1  df=0.000315065  sincronizacion_completa
+Rcval=500000  E/A=0.0142983  R=0.999811  PLVmin=1  df=0.00031506  sincronizacion_completa
+Rcval=600000  E/A=0.0158046  R=0.999812  PLVmin=1  df=4.54747E-13  sincronizacion_completa
+Rcval=700000  E/A=0.0173838  R=0.999809  PLVmin=1  df=0.000157522  sincronizacion_completa
+Rcval=800000  E/A=0.0189486  R=0.999805  PLVmin=0.999981  df=0.000157517  sincronizacion_completa
+Rcval=900000  E/A=0.0205341  R=0.999791  PLVmin=1  df=0.000157512  sincronizacion_completa
+Rcval=1000000  E/A=0.0222056  R=0.999776  PLVmin=1  df=0.000315016  sincronizacion_completa
+Rcval=3000000  E/A=0.0697673  R=0.999386  PLVmin=0.999772  df=0.000472482  enganche_de_fase
+Rcval=5000000  E/A=0.125125  R=0.997898  PLVmin=1  df=0.00063012  enganche_de_fase
+Rcval=7000000  E/A=0.18355  R=0.994746  PLVmin=1  df=0.000315144  enganche_de_fase
+Rcval=9000000  E/A=0.244353  R=0.98995  PLVmin=1  df=0.000157424  enganche_de_fase
+Rcval=11000000  E/A=0.307493  R=0.983296  PLVmin=1  df=0.000157468  enganche_de_fase
+Rcval=13000000  E/A=0.373462  R=0.974483  PLVmin=1  df=0.000157513  enganche_de_fase
+Rcval=15000000  E/A=0.442972  R=0.963059  PLVmin=1  df=2.27374E-13  enganche_de_fase
+Rcval=17000000  E/A=0.517188  R=0.948326  PLVmin=1  df=4.54747E-13  enganche_de_fase
+Rcval=19000000  E/A=0.598469  R=0.928984  PLVmin=1  df=0.000157676  enganche_de_fase
+Rcval=21000000  E/A=0.69137  R=0.902474  PLVmin=1  df=0.000157751  enganche_de_fase
+Rcval=23000000  E/A=0.81088  R=0.860685  PLVmin=0.999999  df=0.00299558  enganche_de_fase
+Rcval=25000000  E/A=1.0334  R=0.744812  PLVmin=0.863385  df=1.45809  sin_sincronia
+== rc01_100k.cir
+Rcval=100000  E/A=0.00424833  R=0.999763  PLVmin=1  df=0.000157498  sincronizacion_completa
+== rc02_200k.cir
+Rcval=200000  E/A=0.00782005  R=0.999775  PLVmin=1  df=0.000157526  sincronizacion_completa
+== rc03_300k.cir
+Rcval=300000  E/A=0.0105959  R=0.999792  PLVmin=1  df=0.000157532  sincronizacion_completa
+== rc04_400k.cir
+Rcval=400000  E/A=0.0126868  R=0.999805  PLVmin=1  df=0.000315065  sincronizacion_completa
+== rc05_500k.cir
+Rcval=500000  E/A=0.0142983  R=0.999811  PLVmin=1  df=0.00031506  sincronizacion_completa
+== rc06_600k.cir
+Rcval=600000  E/A=0.0158046  R=0.999812  PLVmin=1  df=4.54747E-13  sincronizacion_completa
+== rc07_700k.cir
+Rcval=700000  E/A=0.0173838  R=0.999809  PLVmin=1  df=0.000157522  sincronizacion_completa
+== rc08_800k.cir
+Rcval=800000  E/A=0.0189486  R=0.999805  PLVmin=0.999981  df=0.000157517  sincronizacion_completa
+== rc09_900k.cir
+Rcval=900000  E/A=0.0205341  R=0.999791  PLVmin=1  df=0.000157512  sincronizacion_completa
+== rc10_1M.cir
+Rcval=1000000  E/A=0.0222056  R=0.999776  PLVmin=1  df=0.000315016  sincronizacion_completa
+== rc11_3M.cir
+Rcval=3000000  E/A=0.0697673  R=0.999386  PLVmin=0.999772  df=0.000472482  enganche_de_fase
+== rc12_5M.cir
+Rcval=5000000  E/A=0.125125  R=0.997898  PLVmin=1  df=0.00063012  enganche_de_fase
+== rc13_7M.cir
+Rcval=7000000  E/A=0.18355  R=0.994746  PLVmin=1  df=0.000315144  enganche_de_fase
+== rc14_9M.cir
+Rcval=9000000  E/A=0.244353  R=0.98995  PLVmin=1  df=0.000157424  enganche_de_fase
+== rc15_11M.cir
+Rcval=11000000  E/A=0.307493  R=0.983296  PLVmin=1  df=0.000157468  enganche_de_fase
+== rc16_13M.cir
+Rcval=13000000  E/A=0.373462  R=0.974483  PLVmin=1  df=0.000157513  enganche_de_fase
+== rc17_15M.cir
+Rcval=15000000  E/A=0.442972  R=0.963059  PLVmin=1  df=2.27374E-13  enganche_de_fase
+== rc18_17M.cir
+Rcval=17000000  E/A=0.517188  R=0.948326  PLVmin=1  df=4.54747E-13  enganche_de_fase
+== rc19_19M.cir
+Rcval=19000000  E/A=0.598469  R=0.928984  PLVmin=1  df=0.000157676  enganche_de_fase
+== rc20_21M.cir
+Rcval=21000000  E/A=0.69137  R=0.902474  PLVmin=1  df=0.000157751  enganche_de_fase
+== rc21_23M.cir
+Rcval=23000000  E/A=0.81088  R=0.860685  PLVmin=0.999999  df=0.00299558  enganche_de_fase
+== rc22_25M.cir
+Rcval=25000000  E/A=1.0334  R=0.744812  PLVmin=0.863385  df=1.45809  sin_sincronia

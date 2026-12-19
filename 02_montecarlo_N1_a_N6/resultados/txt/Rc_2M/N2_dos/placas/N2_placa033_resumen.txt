@@ -1,0 +1,2 @@
+=== Resumen: N=2  barrido de Rcval ===
+Rcval=2000000  E/A=0.0198273  R=0.999717  PLVmin=0.99909  df=0.000397334  sincronizacion_completa

@@ -1,0 +1,40 @@
+* Anillo de 1 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=ring acoplador=fixed R4=43k Rc=50Meg seed=1 alimentacion=+-9 V
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=43k   $ resistencia de control (si es igual en todos)
+.param Rcval=50Meg   $ resistencia de acoplamiento
+V1 V+ 0 9
+V2 0 V- 9
+
+* ---------------- oscilador 1  (R4 = {R4val}, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 200k
+R2_1 nx_1 z1 100k
+R3_1 x1 nx_1 2000k
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 10k
+R4_1 ninv_1 y1 {R4val}
+R6_1 inv_1 ninv_1 10k
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100k
+R13_1 y1 ny_1 5000k
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 10k
+R9_1 nd_1 0 68k
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 150k
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 100k
+R12_1 z1 nz_1 100k
+C3_1 z1 nz_1 1n
+
+.include ../../../../../models.lib
+.tran 20u 0.3 0 10u
+.save v(x1) v(y1) v(z1)
+.options klu
+.end

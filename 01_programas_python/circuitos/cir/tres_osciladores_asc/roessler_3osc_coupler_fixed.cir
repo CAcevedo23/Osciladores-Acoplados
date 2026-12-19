@@ -1,0 +1,144 @@
+* Variante con acopladores corregidos (restador y_j - y_i).
+* Rössler-like circuit based in the following article:
+* Heagy, Carroll, Pecora - 1994 - Synchronous chaos in coupled oscillator systems
+* Chaos: R4 = 33 -> 48k
+* Suggested:
+* opamps TL082CD
+* diode 1N4148
+* R4: 50k potentiometer
+* R15: 50000k potentiometer
+* How can we change the sign of the coupling?
+
+V1 V+ 0 9
+V2 0 V- 9
+R1_osc1 N001 y_osc1 200k
+R2_osc1 N001 z_osc1 100k
+R3_osc1 x_osc1 N001 2000k
+R5_osc1 N002 x_osc1 10k
+R6_osc1 N003 N002 10k
+R7_osc1 N004 N003 100k
+R8_osc1 x_osc1 N005 10k
+R9_osc1 N005 0 68k
+R10_osc1 N006 N007 150k
+R11_osc1 N008 N006 100k
+R12_osc1 z_osc1 N008 100k
+C1_osc1 x_osc1 N001 0.001u
+C2_osc1 y_osc1 N004 0.001u
+C3_osc1 z_osc1 N008 0.001u
+D1_osc1 N005 N007 1N4148
+R13_osc1 y_osc1 N004 5000k
+R4_osc1 y_osc1 N002 43k
+R_coupling_osc1 N004 N009 50000k
+R2_coupler1_osc1 N010 N011 1k
+R1_sum_osc1 N009 N010 1k
+R1_coupler1_osc1 N012 y_osc1 1k
+R3_coupler1_osc1 N011 N012 1k   ; CORREGIDO: realimentación a In-
+R4_coupler1_osc1 N013 y_osc2 1k
+R5_coupler1_osc1 N013 0 1k
+R2_coupler2_osc1 N010 N014 1k
+R1_coupler2_osc1 N015 y_osc1 1k
+R3_coupler2_osc1 N014 N015 1k   ; CORREGIDO: realimentación a In-
+R4_coupler2_osc1 N016 y_osc3 1k
+R5_coupler2_osc1 N016 0 1k
+XUx_osc1 0 N001 V+ V- x_osc1 TL082
+XUy_osc1 0 N004 V+ V- y_osc1 TL082
+XUz_osc1 0 N008 V+ V- z_osc1 TL082
+XU4_osc1 0 N007 V+ V- N006 TL082
+XU_sum_osc1 0 N010 V+ V- N009 TL082
+XU_coupler1_osc1 N013 N012 V+ V- N011 TL082
+XU_coupler2_osc1 N016 N015 V+ V- N014 TL082
+XU8_osc1 0 N002 V+ V- N003 TL082
+R1 N017 y_osc3 200k
+R2 N017 z_osc3 100k
+R3 x_osc3 N017 2000k
+R4 N018 x_osc3 10k
+R5 N019 N018 10k
+R6 N020 N019 100k
+R7 x_osc3 N021 10k
+R8 N021 0 68k
+R9 N022 N023 150k
+R10 N024 N022 100k
+R11 z_osc3 N024 100k
+C1 x_osc3 N017 0.001u
+C2 y_osc3 N020 0.001u
+C3 z_osc3 N024 0.001u
+D1 N021 N023 1N4148
+R12 y_osc3 N020 5000k
+R13 y_osc3 N018 40k
+R_coupling_osc2 N020 N025 50000k
+R14 N026 N027 1k
+R15 N025 N026 1k
+R16 N028 y_osc3 1k
+R17 N027 N028 1k   ; CORREGIDO: realimentación a In-
+R18 N029 y_osc1 1k
+R19 N029 0 1k
+R20 N026 N030 1k
+R21 N031 y_osc3 1k
+R22 N030 N031 1k   ; CORREGIDO: realimentación a In-
+R23 N032 y_osc2 1k
+R24 N032 0 1k
+XUx_osc2 0 N017 V+ V- x_osc3 TL082
+XUy_osc2 0 N020 V+ V- y_osc3 TL082
+XUz_osc2 0 N024 V+ V- z_osc3 TL082
+XU1 0 N023 V+ V- N022 TL082
+XU_sum_osc2 0 N026 V+ V- N025 TL082
+XU_coupler1 N029 N028 V+ V- N027 TL082
+XU_coupler2 N032 N031 V+ V- N030 TL082
+XU2 0 N018 V+ V- N019 TL082
+R25 N033 y_osc2 200k
+R26 N033 z_osc2 100k
+R27 x_osc2 N033 2000k
+R28 N034 x_osc2 10k
+R29 N035 N034 10k
+R30 N036 N035 100k
+R31 x_osc2 N037 10k
+R32 N037 0 68k
+R33 N038 N039 150k
+R34 N040 N038 100k
+R35 z_osc2 N040 100k
+C4 x_osc2 N033 0.001u
+C5 y_osc2 N036 0.001u
+C6 z_osc2 N040 0.001u
+D2 N037 N039 1N4148
+R36 y_osc2 N036 5000k
+R37 y_osc2 N034 41k
+R_coupling_osc3 N036 N041 50000k
+R38 N042 N043 1k
+R39 N041 N042 1k
+R40 N044 y_osc2 1k
+R41 N043 N044 1k   ; CORREGIDO: realimentación a In-
+R42 N045 y_osc1 1k
+R43 N045 0 1k
+R44 N042 N046 1k
+R45 N047 y_osc2 1k
+R46 N046 N047 1k   ; CORREGIDO: realimentación a In-
+R47 N048 y_osc3 1k
+R48 N048 0 1k
+XUx_osc3 0 N033 V+ V- x_osc2 TL082
+XUy_osc3 0 N036 V+ V- y_osc2 TL082
+XUz_osc3 0 N040 V+ V- z_osc2 TL082
+XU3 0 N039 V+ V- N038 TL082
+XU_sum_osc3 0 N042 V+ V- N041 TL082
+XU_coupler3 N045 N044 V+ V- N043 TL082
+XU_coupler4 N048 N047 V+ V- N046 TL082
+XU4 0 N034 V+ V- N035 TL082
+
+.include ../../../../models.lib
+.tran 10u 1 0.01 10u
+* Condiciones iniciales para los 3 osciladores: sin ellas el punto DC de osc2/osc3
+* cae en el equilibrio exterior (y ~ -2 V) y la trayectoria puede escapar a saturación.
+.ic V(x_osc1)=0.1 V(y_osc1)=0.1 V(z_osc1)=0.1 V(N001)=0 V(N004)=0 V(N008)=0
+.ic V(x_osc2)=0.12 V(y_osc2)=0.08 V(z_osc2)=0.1 V(N033)=0 V(N036)=0 V(N040)=0
+.ic V(x_osc3)=0.08 V(y_osc3)=0.12 V(z_osc3)=0.1 V(N017)=0 V(N020)=0 V(N024)=0
+* (N001/N004/N008 etc. = entradas inversoras de los integradores: se fijan en 0 V para que el
+*  capacitor arranque con la tensión indicada; si no, la salida salta a ~ -6 V al inicio)
+.control
+* Ejecuta y guarda t, x, y, z en texto (una columna por vector)
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+run
+wrdata roessler_3osc_coupler_fixed.dat v(x_osc1) v(y_osc1) v(z_osc1) v(x_osc2) v(y_osc2) v(z_osc2) v(x_osc3) v(y_osc3) v(z_osc3)
+* En modo interactivo: plot v(y_osc1) vs v(x_osc1)
+.endc
+.end

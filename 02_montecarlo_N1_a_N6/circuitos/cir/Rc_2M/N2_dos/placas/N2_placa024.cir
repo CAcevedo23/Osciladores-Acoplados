@@ -1,0 +1,260 @@
+* Red de 2 osciladores de Rössler (HCP 1994) - generado por gen_ring.py
+* topologia=1-2 acoplador=fixed R4=44549,41669 Rc=2Meg,2Meg seed=1 alimentacion=+-9 V
+* Monte Carlo: tolerancia 1 % (3 sigma) en todas las resistencias fijas, R4 fija, mc_seed=24
+*
+* Para cambiar valores: edita las líneas .param, o la lista del bloque .control
+* (barrido con alterparam). Uso:  ngspice este_archivo.cir
+
+.param R4val=43k   $ resistencia de control (si es igual en todos)
+.param Rcval=2Meg   $ resistencia de acoplamiento
+V1 V+ 0 9
+V2 0 V- 9
+
+* ---------------- oscilador 1  (R4 = 44549, Rc = {Rcval}) ----------------
+XUx_1 0 nx_1 V+ V- x1 TL082
+R1_1 nx_1 y1 199701
+R2_1 nx_1 z1 99379.8
+R3_1 x1 nx_1 2.00978e+06
+C1_1 x1 nx_1 1n
+XU8_1 0 ninv_1 V+ V- inv_1 TL082
+R5_1 ninv_1 x1 10108.4
+R4_1 ninv_1 y1 44549
+R6_1 inv_1 ninv_1 10017.1
+XUy_1 0 ny_1 V+ V- y1 TL082
+R7_1 ny_1 inv_1 100467
+R13_1 y1 ny_1 5.02353e+06
+C2_1 y1 ny_1 1n
+R8_1 x1 nd_1 10030.6
+R9_1 nd_1 0 68206.3
+D1_1 nd_1 ng_1 1N4148
+XU4_1 0 ng_1 V+ V- g_1 TL082
+R10_1 g_1 ng_1 150637
+XUz_1 0 nz_1 V+ V- z1 TL082
+R11_1 nz_1 g_1 99909.2
+R12_1 z1 nz_1 99439.2
+C3_1 z1 nz_1 1n
+XUc_1_2 cp_1_2 cm_1_2 V+ V- c_1_2 TL082
+Rca_1_2 cm_1_2 y1 993.768
+Rcf_1_2 c_1_2 cm_1_2 1002.41
+Rcb_1_2 cp_1_2 y2 1001.65
+Rcg_1_2 cp_1_2 0 999.875
+XUs_1 0 ns_1 V+ V- s_1 TL082
+Rsf_1 s_1 ns_1 991.649
+Rs_1_2 ns_1 c_1_2 999.11
+Rcoup_1 ny_1 s_1 {Rcval*0.999754}
+
+* ---------------- oscilador 2  (R4 = 41669, Rc = {Rcval}) ----------------
+XUx_2 0 nx_2 V+ V- x2 TL082
+R1_2 nx_2 y2 199279
+R2_2 nx_2 z2 99722.7
+R3_2 x2 nx_2 2.01553e+06
+C1_2 x2 nx_2 1n
+XU8_2 0 ninv_2 V+ V- inv_2 TL082
+R5_2 ninv_2 x2 10048.5
+R4_2 ninv_2 y2 41669
+R6_2 inv_2 ninv_2 10028.7
+XUy_2 0 ny_2 V+ V- y2 TL082
+R7_2 ny_2 inv_2 100108
+R13_2 y2 ny_2 4.99186e+06
+C2_2 y2 ny_2 1n
+R8_2 x2 nd_2 9986.78
+R9_2 nd_2 0 68171.4
+D1_2 nd_2 ng_2 1N4148
+XU4_2 0 ng_2 V+ V- g_2 TL082
+R10_2 g_2 ng_2 149538
+XUz_2 0 nz_2 V+ V- z2 TL082
+R11_2 nz_2 g_2 99916.7
+R12_2 z2 nz_2 100595
+C3_2 z2 nz_2 1n
+XUc_2_1 cp_2_1 cm_2_1 V+ V- c_2_1 TL082
+Rca_2_1 cm_2_1 y2 995.305
+Rcf_2_1 c_2_1 cm_2_1 997.143
+Rcb_2_1 cp_2_1 y1 1006.47
+Rcg_2_1 cp_2_1 0 1001.36
+XUs_2 0 ns_2 V+ V- s_2 TL082
+Rsf_2 s_2 ns_2 1000.64
+Rs_2_1 ns_2 c_2_1 996.964
+Rcoup_2 ny_2 s_2 {Rcval*0.994857}
+
+.include ../../../../../../models.lib
+.ic V(x1)=0 V(y1)=0 V(z1)=0 V(nx_1)=0 V(ny_1)=0 V(nz_1)=0
+.ic V(x2)=0 V(y2)=0 V(z2)=0 V(nx_2)=0 V(ny_2)=0 V(nz_2)=0
+.tran 10u 0.8 0.144 10u
+.save v(x1) v(y1) v(z1) v(x2) v(y2) v(z2)
+.options klu
+.control
+set nomoremode
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+* ===================== PARÁMETROS DE LA CORRIDA (editables) =====================
+* Lista de valores de Rcval a simular. Un solo valor = una corrida;
+* varios valores = barrido. Ejemplo: set lista = ( 46k 43k 40k 37k 35k )
+set lista = ( 2Meg )
+* tini: inicio de la ventana de medición (descarta el transitorio)
+let tini = 0.16
+* tfin: fin de la ventana (un poco antes de tstop)
+let tfin = 0.7992
+* ncic: ciclos usados para medir fases
+let ncic = 50
+let mypi = 3.14159265
+
+echo
+echo "=== Resumen: N=2  barrido de Rcval ===" > N2_placa024_resumen.txt
+let corrida = 0
+set tabla = ( )
+foreach valor $lista
+  alterparam Rcval = $valor
+  reset
+  if corrida > 0
+    destroy all
+  end
+  run
+  let corrida = corrida + 1
+
+  * ---- 1) frecuencia media de cada oscilador: 100 cruces de x_i por cero (subida)
+  * estimación de cuántos ciclos caben en la ventana (con margen del 10%)
+  meas tran tq0 when v(x1)=0 rise=1 td=$&tini
+  meas tran tq1 when v(x1)=0 rise=11 td=$&tini
+  let ncyc = floor(0.9*(tfin-tini)/((tq1-tq0)/10))
+  let paso = floor((ncyc-2)/ncic)
+  if paso < 1
+    let paso = 1
+  end
+  meas tran ta1 when v(x1)=0 rise=1 td=$&tini
+  meas tran tb1 when v(x1)=0 rise=$&ncyc td=$&tini
+  let per1 = (tb1-ta1)/(ncyc-1)
+  let f1 = 1/per1
+  meas tran ta2 when v(x2)=0 rise=1 td=$&tini
+  meas tran tb2 when v(x2)=0 rise=$&ncyc td=$&tini
+  let per2 = (tb2-ta2)/(ncyc-1)
+  let f2 = 1/per2
+
+  * ---- 2) amplitud RMS del atractor (sin la media), A
+  meas tran av_x1 avg v(x1) from=$&tini to=$&tfin
+  meas tran rm_x1 rms v(x1) from=$&tini to=$&tfin
+  meas tran av_y1 avg v(y1) from=$&tini to=$&tfin
+  meas tran rm_y1 rms v(y1) from=$&tini to=$&tfin
+  meas tran av_z1 avg v(z1) from=$&tini to=$&tfin
+  meas tran rm_z1 rms v(z1) from=$&tini to=$&tfin
+  meas tran av_x2 avg v(x2) from=$&tini to=$&tfin
+  meas tran rm_x2 rms v(x2) from=$&tini to=$&tfin
+  meas tran av_y2 avg v(y2) from=$&tini to=$&tfin
+  meas tran rm_y2 rms v(y2) from=$&tini to=$&tfin
+  meas tran av_z2 avg v(z2) from=$&tini to=$&tfin
+  meas tran rm_z2 rms v(z2) from=$&tini to=$&tfin
+  let A2 = (rm_x1^2-av_x1^2 + rm_y1^2-av_y1^2 + rm_z1^2-av_z1^2 + rm_x2^2-av_x2^2 + rm_y2^2-av_y2^2 + rm_z2^2-av_z2^2)
+  let A = sqrt(A2/2)
+
+  * ---- 3) error de sincronización entre vecinos: e_ij(t) = |X_i - X_j|, X=(x,y,z)
+  let e_1_2 = sqrt((v(x1)-v(x2))^2+(v(y1)-v(y2))^2+(v(z1)-v(z2))^2)
+  meas tran Em_1_2 avg e_1_2 from=$&tini to=$&tfin
+  let Et = (e_1_2)/1
+  let EA = (Em_1_2)/1/A
+
+  * ---- 4) fases. En cada cruce por cero de x1 (fase de referencia = 0) se busca el
+  *      siguiente cruce de x_j: phi_j = -2*pi*(t_j - t_ref)/T_j. Los ncic cruces
+  *      de referencia se reparten en toda la ventana.
+  *      Con eso: PLV y desfase medio por par de vecinos, y orden de Kuramoto R.
+  let rsum = 0
+  let c_1_2 = 0
+  let s_1_2 = 0
+  let k = 1
+  while k <= ncic
+    let rk = 1 + (k-1)*paso
+    meas tran tref when v(x1)=0 rise=$&rk td=$&tini
+    let ph1 = 0
+    meas tran tc2 when v(x2)=0 rise=1 td=$&tref
+    let ph2 = -2*mypi*(tc2-tref)/per2
+    let rc = (cos(ph1) + cos(ph2))
+    let rs = (sin(ph1) + sin(ph2))
+    let rsum = rsum + sqrt(rc^2+rs^2)/2
+    let c_1_2 = c_1_2 + cos(ph2-ph1)
+    let s_1_2 = s_1_2 + sin(ph2-ph1)
+    let k = k + 1
+  end
+  let R = rsum/ncic
+  let plv_1_2 = sqrt(c_1_2^2+s_1_2^2)/ncic
+  let dphi_1_2 = atan(s_1_2/(c_1_2+1e-30))
+  if c_1_2 < 0
+    if s_1_2 >= 0
+      let dphi_1_2 = dphi_1_2 + mypi
+    else
+      let dphi_1_2 = dphi_1_2 - mypi
+    end
+  end
+
+  * ---- 5) resumen de esta corrida
+  let fv = unitvec(2)
+  let fv[0] = f1
+  let fv[1] = f2
+  let pv = unitvec(1)
+  let pv[0] = plv_1_2
+  let fmax = vecmax(fv)
+  let fmin = vecmin(fv)
+  let df = fmax - fmin
+  let plvmin = vecmin(pv)
+  echo
+  echo "------------- Rcval = $valor -------------"
+  echo "Frecuencias (Hz):" $&fv
+  echo "Dispersion de frecuencias df (Hz):" $&df
+  echo "Amplitud RMS A (V):" $&A
+  echo "Error de sincronizacion E/A:" $&EA
+  echo "Orden de Kuramoto R:" $&R
+  echo "Par 1-2:  PLV =" $&plv_1_2 "  desfase (rad) =" $&dphi_1_2
+  if EA < 0.05
+    echo "=> REGIMEN: sincronizacion completa"
+    set regimen = sincronizacion_completa
+  else
+    if plvmin > 0.95
+      echo "=> REGIMEN: enganche de fase (misma frecuencia, desfases fijos)"
+      set regimen = enganche_de_fase
+    else
+      echo "=> REGIMEN: sin sincronia (las fases se deslizan)"
+      set regimen = sin_sincronia
+    end
+  end
+  echo "Rcval=$valor  E/A=$&EA  R=$&R  PLVmin=$&plvmin  df=$&df  $regimen" >> N2_placa024_resumen.txt
+  set tabla = ( $tabla "Rcval=$valor  E/A=$&EA  R=$&R  PLVmin=$&plvmin  df=$&df  $regimen" )
+end
+
+echo
+echo "=============== RESUMEN (tambien en N2_placa024_resumen.txt) ==============="
+foreach fila $tabla
+  echo $fila
+end
+
+* ---- datos de la última corrida: solo los últimos 0.1 s, a paso uniforme
+set ptran = $curplot
+linearize
+set plin = $curplot
+let dtl = time[1] - time[0]
+let n2 = length(time) - 1
+let n1 = n2 - floor(0.1/dtl)
+set i1 = "$&n1"
+set i2 = "$&n2"
+setplot new
+let tiempo = {$plin}.time[{$i1},{$i2}]
+let x1 = {$plin}.v(x1)[{$i1},{$i2}]
+let y1 = {$plin}.v(y1)[{$i1},{$i2}]
+let z1 = {$plin}.v(z1)[{$i1},{$i2}]
+let x2 = {$plin}.v(x2)[{$i1},{$i2}]
+let y2 = {$plin}.v(y2)[{$i1},{$i2}]
+let z2 = {$plin}.v(z2)[{$i1},{$i2}]
+setscale tiempo
+wrdata N2_placa024.dat x1 y1 z1 x2 y2 z2
+setplot $ptran
+
+* ---- gráficos de la última corrida (solo en modo interactivo)
+if $?batchmode
+  echo "(modo batch: sin graficos)"
+else
+  let tw = tfin - 0.02
+  plot v(y1)+0.0 v(y2)+1.2 xlimit $&tw $&tfin ylimit -0.8 1.8 title 'Espacio-tiempo: y_i(t) desplazadas 1.2 V (osc 1 abajo)'
+  let EAmedia = Et*0 + EA
+  plot Et/A EAmedia xlimit $&tw $&tfin title 'Error de sincronizacion E(t)/A, ultimos 20 ms (azul = promedio)'
+  plot v(y1) vs v(x1) retraceplot title 'Diagrama de fase osc 1'
+end
+.endc
+.end

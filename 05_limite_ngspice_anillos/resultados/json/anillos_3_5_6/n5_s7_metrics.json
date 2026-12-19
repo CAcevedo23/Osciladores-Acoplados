@@ -1,0 +1,52 @@
+{
+  "N": 5,
+  "topologia": "ring",
+  "duracion_analizada_s": 0.8,
+  "amplitud_rms_V": 0.3565,
+  "E_norm_vecinos": 0.0017,
+  "frecuencia_media_Hz": [
+    1136.29,
+    1136.29,
+    1136.29,
+    1136.29,
+    1136.29
+  ],
+  "dispersion_frecuencias_Hz": 0.007,
+  "Kuramoto_R_medio": 1.0,
+  "Kuramoto_R_std": 0.0,
+  "PLV_vecinos": {
+    "1-2": 1.0,
+    "2-3": 1.0,
+    "3-4": 1.0,
+    "4-5": 1.0,
+    "1-5": 1.0
+  },
+  "desfase_medio_vecinos_rad": {
+    "1-2": -0.001,
+    "2-3": 0.001,
+    "3-4": 0.001,
+    "4-5": -0.0,
+    "1-5": 0.002
+  },
+  "deslizamientos_de_fase_ciclos": {
+    "1-2": 0.0,
+    "2-3": 0.0,
+    "3-4": 0.0,
+    "4-5": 0.0,
+    "1-5": 0.0
+  },
+  "correlacion_y_vecinos": {
+    "1-2": 1.0,
+    "2-3": 1.0,
+    "3-4": 1.0,
+    "4-5": 1.0,
+    "1-5": 1.0
+  },
+  "lag_max_corr_vecinos_ms": {
+    "1-2": 0.0,
+    "2-3": 0.0,
+    "3-4": 0.0,
+    "4-5": 0.0,
+    "1-5": 0.0
+  }
+}
