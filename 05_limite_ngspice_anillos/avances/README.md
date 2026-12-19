@@ -11,4 +11,7 @@
 - Anillos grandes: 0,1 s de 800 osciladores toma 0,8 s, y de 6400, 3,3 s (Rc = 2 MΩ, arranque al azar). Con ngspice, 8,7 ms de 800 tomaron 8 minutos.
 - **Diferencia conocida:** da una frecuencia 3,7 a 3,8 Hz más alta (0,33 %), igual en todos los osciladores, porque no incluye el ancho de banda de los opamps. Tampoco incluye su saturación: no sirve para estudiar osciladores trabados (carpeta 09).
 
+**Nube contra PC, 19-12-2026**
+- ngspice da lo mismo en el PC y en la nube (N = 1 a 6), y el método propio coincide con ngspice en 19 de 20 anillos. El distinto, N = 3, parte justo en un borde del mapa de carga inicial. [Detalle y figura](nube_vs_pc.md).
+
 Detalle: [límites de ngspice](11_limites_ngspice.md), [anillos de 1 a 50](09_anillos_N1_50.md), [anillo de 800](anillo_N800.md), [análisis espacio-temporal](02_anillos_espacio_temporal.md).

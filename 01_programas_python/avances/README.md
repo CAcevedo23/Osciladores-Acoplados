@@ -7,6 +7,10 @@
 | `compara_arranques.py` | Monte Carlo con condensadores cargados o descargados |
 | `arranques_vs_R4.py` | Lo mismo para varios valores de R4 |
 | `compara_ic.py` | ngspice con y sin condiciones iniciales fijas |
+| `estados_iniciales.py` | Patrón final según la carga inicial, N = 1 a 6 |
+| `mc_opamps.py` | Monte Carlo del offset de los opamps |
+| `figuras_estados_opamps.py` | Figuras de los dos anteriores |
+| `compara_anillos.py`, `nube_vs_pc.py` | Anillos de ngspice contra el método propio, y PC contra nube |
 | `pares_dominantes.py` | Prueba si los pares sincronizados mandan sobre el resto |
 | `r_quiebre.py` | Rc en que se pierde la sincronía, por placa y por N |
 | `barrido_R4.py` | Bifurcación, sincronía y espacio-tiempo al subir R4 |

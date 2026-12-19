@@ -77,14 +77,35 @@ Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los
 
 **Contraste con ngspice:** 8 casos de N = 6 a 50 MΩ (R4 = 40 y 48 kΩ) dan el mismo resultado; el E/A promedio difiere como máximo 0,003.
 
-## 5. Antes
+## 5. Patrones según la carga inicial (19-12-2026)
+
+![Catálogo de patrones](../resultados/png/estados_iniciales/catalogo_patrones.png)
+
+- Los estados finales son pocos y cada uno tiene su E/A: 2 patrones para N = 2 y 3, 4 para N = 4, 16 para N = 5, y 8 más una onda para N = 6. La carga inicial solo elige cuál.
+- Un oscilador al revés que está solo se corrige al acoplar más fuerte; un bloque de vecinos al revés aguanta más.
+- Simular cada oscilador solo ya predice con 50 MΩ si un par quedará al revés, en 82 a 93 % de los casos.
+
+[Detalle, mapa de N = 1 y tablas](patrones_carga_inicial.md)
+
+## 6. Monte Carlo de los opamps (19-12-2026)
+
+![Monte Carlo de opamps](../resultados/png/opamps/opamps_montecarlo.png)
+
+- Con offsets de 5 mV (sigma, supuesto), **el offset separa a los osciladores más que las resistencias al 1 %**: con 2 MΩ el E/A pasa de 0,03 a 0,12 y casi ninguna placa baja de 0,05, aunque todas van a la misma frecuencia.
+- Cerca de la mitad de ese error es un corrimiento del nivel medio. Conviene restar la media de cada señal antes de comparar.
+- Con offsets de 1 mV o menos, el offset solo ya no hace fallar a ninguna.
+
+[Detalle y tablas](montecarlo_opamps.md)
+
+## 7. Antes
 
 - [Monte Carlo a 50 MΩ](10_montecarlo.md): sin ajustar R4, casi ninguna placa se sincroniza.
 - [Monte Carlo a 2 MΩ, 200 placas](sincronizacion_Rc_2M.md): pasan por peor par 72, 64, 45, 24 y 25 % (N = 2 a 6).
 
 ## Qué falta
 
-- Sortear también condensadores y opamps.
+- Sortear también los condensadores.
+- Medir el offset de los TL082 de las placas, para usar el sigma real.
 
 ## Cómo repetirlo
 
@@ -93,4 +114,6 @@ cd 01_programas_python/experimentos
 python3 compara_arranques.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/carga_inicial
 python3 compara_ic.py --salida ../../02_montecarlo_N1_a_N6/circuitos/cir/condiciones_iniciales --correr
 python3 pares_dominantes.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/pares
+python3 estados_iniciales.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/estados_iniciales
+python3 mc_opamps.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/opamps
 ```

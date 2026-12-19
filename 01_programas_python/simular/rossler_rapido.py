@@ -17,7 +17,8 @@ que iterar. Se integra con Runge-Kutta de orden 4 a paso fijo, muchas placas a l
 
 Las resistencias se leen del mismo netlist que escribe gen_ring.py: mismas placas Monte Carlo que en ngspice.
 
-Que NO incluye: ancho de banda, offset ni saturacion de los opamps. Por eso se contrasta contra ngspice.
+El offset de los opamps se agrega con con_offsets().
+Que NO incluye: ancho de banda ni saturacion de los opamps. Por eso se contrasta contra ngspice.
 """
 import ctypes, hashlib, os, re, shutil, subprocess, tempfile
 import numpy as np
@@ -45,17 +46,17 @@ def omega(L):
 C_FUENTE = r"""
 #include <math.h>
 #include <stdlib.h>
-/* Runge-Kutta 4 de B placas de N osciladores. p: (B, N, 10) coeficientes; J, W: conexiones (N, G) y (B, N, G). */
+/* Runge-Kutta 4 de B placas de N osciladores. p: (B, N, 12) coeficientes; J, W: conexiones (N, G) y (B, N, G). */
 static double L0, H; static const double *T; static long nT;
 static inline double om(double L){ double q=(L-L0)/H; long k=(long)q; if(k<0)k=0; if(k>nT-2)k=nT-2; return T[k]+(q-k)*(T[k+1]-T[k]); }
 static void f(int N,int G,const double*p,const long*J,const double*W,const double*s,double*d){
-  for(int i=0;i<N;i++){ const double*c=p+10*i; double x=s[3*i],y=s[3*i+1],z=s[3*i+2];
+  for(int i=0;i<N;i++){ const double*c=p+12*i; double x=s[3*i],y=s[3*i+1],z=s[3*i+2];
     double a=c[3]*x+c[4]*y; for(int g=0;g<G;g++) a+=W[i*G+g]*s[3*J[i*G+g]+1];
-    d[3*i]=c[0]*x+c[1]*y+c[2]*z; d[3*i+1]=a; d[3*i+2]=c[5]*z+c[6]*om(c[7]+c[8]*x)-c[9]; } }
+    d[3*i]=c[0]*x+c[1]*y+c[2]*z+c[10]; d[3*i+1]=a+c[11]; d[3*i+2]=c[5]*z+c[6]*om(c[7]+c[8]*x)-c[9]; } }
 void simula(int B,int N,int G,const double*p,const long*J,const double*W,double*S,long n,long n0,long cada,double dt,
             const double*tab,long nt,double l0,double h,float*out){
   T=tab;nT=nt;L0=l0;H=h; int m=3*N; double*k=malloc(5*m*sizeof(double)),*a=k,*b=k+m,*c=k+2*m,*d=k+3*m,*u=k+4*m;
-  for(int q=0;q<B;q++){ double*s=S+(long)q*m; const double*pq=p+(long)q*N*10,*Wq=W+(long)q*N*G; long r=0;
+  for(int q=0;q<B;q++){ double*s=S+(long)q*m; const double*pq=p+(long)q*N*12,*Wq=W+(long)q*N*G; long r=0;
     for(long t=0;t<=n;t++){
       if(t>=n0&&(t-n0)%cada==0){ float*o=out+(r*B+q)*m; for(int i=0;i<m;i++)o[i]=(float)s[i]; r++; }
       f(N,G,pq,J,Wq,s,a); for(int i=0;i<m;i++)u[i]=s[i]+dt/2*a[i];
@@ -118,6 +119,21 @@ def leer_netlist(texto, N, Rc=None):
     return p, K
 
 
+def con_offsets(p, K, v):
+    """Agrega la tension de offset de los opamps. v: diccionario con arreglos (N,) en volts:
+    x, y, z (integradores), inv (inversor U8), dio (etapa del diodo U4), res (restadores, (N, vecinos)) y sum (sumador)."""
+    q = dict(p); N = len(p["R1"]); cero = np.zeros(N); g = lambda k: np.asarray(v.get(k, cero), float)
+    gr = (K - np.diag(np.diag(K)) != 0).sum(1); Gc = np.where(gr > 0, -np.diag(K) / np.maximum(gr, 1), 0)     # 1/Rc de cada oscilador
+    res = np.asarray(v.get("res", np.zeros((N, 1))), float); res = np.array([res[i, :gr[i]].sum() for i in range(N)])
+    inv = g("inv") * (1 + p["R6"] / p["R5"] + p["R6"] / p["R4"])
+    s = g("sum") * (1 + gr) - 2 * res
+    q["ox"] = g("x") * (1 / p["R1"] + 1 / p["R2"] + 1 / p["R3"])
+    q["oy"] = g("y") * (1 / p["R7"] + 1 / p["R13"] + Gc) - inv / p["R7"] - s * Gc
+    q["oz"] = g("z") * (1 / p["R11"] + 1 / p["R12"])
+    q["og"] = g("dio")
+    return q, K
+
+
 def simular(placas, X0, T, dt=5e-6, guardar_desde=0.0, cada=2, C=1e-9):
     """placas: lista de (p, K), todas con el mismo N. X0: (B, N, 3) voltajes iniciales.
     Devuelve t (M) y X (M, B, N, 3) en simple precision."""
@@ -141,11 +157,16 @@ def simular(placas, X0, T, dt=5e-6, guardar_desde=0.0, cada=2, C=1e-9):
     L1 = np.log(IS * Rt / VT) + IS * Rt / VT
     gz, g0 = P["R10"] / P["R11"] / C * VT / Rt, P["R10"] / P["R11"] / C * IS
     W = W / C
+    # tension de offset de cada opamp (con_offsets): corrientes constantes en cada integrador
+    O = {k: P.get(k, 0.0) for k in ("ox", "oy", "oz", "og")}
+    bx, by = O["ox"] / C, O["oy"] / C
+    L1 = L1 - O["og"] / VT
+    g0 = g0 + O["og"] / P["R11"] / C - O["oz"] / C
 
     n = int(round(T / dt)); n0 = int(round(guardar_desde / dt)); h = dt / 2
     if _lib:
         B, G = K.shape[0], J.shape[1]
-        p = np.stack(np.broadcast_arrays(a11, a12, a13, a21, a22, a33, gz, L1, div, g0), -1).astype(float).copy()
+        p = np.stack(np.broadcast_arrays(a11, a12, a13, a21, a22, a33, gz, L1, div, g0, bx, by), -1).astype(float).copy()
         S = np.ascontiguousarray(np.array(X0, float)); M = (n - n0) // cada + 1
         out = np.empty((M, B, N, 3), np.float32); W = np.ascontiguousarray(W); J = np.ascontiguousarray(J.astype(ctypes.c_long))
         v = lambda q: q.ctypes.data_as(ctypes.c_void_p); L, D = ctypes.c_long, ctypes.c_double
@@ -153,10 +174,10 @@ def simular(placas, X0, T, dt=5e-6, guardar_desde=0.0, cada=2, C=1e-9):
         return (n0 + cada * np.arange(M)) * dt, out
 
     def f(x, y, z):
-        dy = a21 * x + a22 * y
+        dy = a21 * x + a22 * y + by
         for q in range(grado):
             dy = dy + W[:, :, q] * y[:, J[:, q]]
-        return a11 * x + a12 * y + a13 * z, dy, a33 * z + gz * omega(L1 + div * x) - g0
+        return a11 * x + a12 * y + a13 * z + bx, dy, a33 * z + gz * omega(L1 + div * x) - g0
 
     x, y, z = (np.array(X0[..., v], float) for v in range(3))
     sal, ts = [], []

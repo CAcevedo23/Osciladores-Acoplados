@@ -12,7 +12,7 @@ Cada carpeta tiene cuatro partes:
 | Carpeta | Qué contiene |
 |---|---|
 | [01_programas_python](01_programas_python) | Los programas que generan, corren y miden las simulaciones |
-| [02_montecarlo_N1_a_N6](02_montecarlo_N1_a_N6) | Las conexiones de 1 a 6 osciladores con resistencias sorteadas al 1 %, y el efecto del estado inicial |
+| [02_montecarlo_N1_a_N6](02_montecarlo_N1_a_N6) | Las conexiones de 1 a 6 osciladores con resistencias y opamps sorteados, y los patrones según la carga inicial |
 | [03_exponente_lyapunov](03_exponente_lyapunov) | Cálculo del mayor exponente de Lyapunov |
 | [04_conexiones_N1_a_N6](04_conexiones_N1_a_N6) | Las seis formas de conectar los osciladores que pidió JC, con resistencias ideales |
 | [05_limite_ngspice_anillos](05_limite_ngspice_anillos) | Hasta cuántos osciladores en anillo llega ngspice, y un método propio más rápido |
