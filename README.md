@@ -37,8 +37,8 @@ Si parte con demasiada carga, sus opamps se saturan y deja de oscilar. Con tres 
 → [Osciladores trabados y barrido de Rc](09_replicar_resultados_RO/avances/README.md)
 
 **7. Hay un programa propio miles de veces más rápido que ngspice, con casi los mismos resultados.**
-Coincide con ngspice en 29 de 30 anillos (N = 1 a 30). Esos 30 sumaron 13 horas de ngspice y 4 segundos con el programa propio. No sirve para osciladores trabados, porque no satura los opamps.
-→ [Nube contra PC](05_limite_ngspice_anillos/avances/nube_vs_pc.md) · [Límites de ngspice](05_limite_ngspice_anillos/avances/README.md)
+En 300 circuitos al azar coincide con ngspice en 209 de 210 hasta N = 7, y en 69 de 90 de N = 8 a 10, donde falla sobre todo con acoplamiento débil. No sirve para osciladores trabados, porque no satura los opamps.
+→ [Validación con 300 comparaciones](05_limite_ngspice_anillos/avances/validacion_metodo_rapido.md) · [Nube contra PC](05_limite_ngspice_anillos/avances/nube_vs_pc.md) · [Límites de ngspice](05_limite_ngspice_anillos/avances/README.md)
 
 ## Qué falta
 

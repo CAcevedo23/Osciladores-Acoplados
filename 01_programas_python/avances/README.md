@@ -8,6 +8,7 @@
 | `arranques_vs_R4.py` | Lo mismo para varios valores de R4 |
 | `compara_ic.py` | ngspice con y sin condiciones iniciales fijas |
 | `estados_iniciales.py` | Patrón final según la carga inicial, N = 1 a 6 |
+| `valida_rapido.py`, `valida_sensibilidad.py`, `figura_validacion.py` | Cientos de circuitos al azar en ngspice y en el método propio |
 | `multiestabilidad.py`, `figura_multiestabilidad.py` | Cuántos estados finales tiene una misma placa |
 | `mc_opamps.py` | Monte Carlo del offset de los opamps |
 | `figuras_estados_opamps.py` | Figuras de los dos anteriores |
