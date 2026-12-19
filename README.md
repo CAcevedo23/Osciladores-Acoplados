@@ -32,7 +32,7 @@ ngspice t6_anillo.cir
 
 ngspice se corre desde la carpeta del circuito, porque cada `.cir` busca `models.lib` (en la raíz) con una ruta relativa. Los `.dat`, `.raw` y `.log` que genera no se suben: `.gitignore` los deja fuera y se pueden volver a generar.
 
-## Palabras que se repiten
+## Palabras que se repiten / Glosario:
 
 - **E/A**: distancia media entre dos osciladores dividida por la amplitud. Bajo 0,05 se cuentan como sincronizados.
 - **Peor par**: una placa pasa solo si todos sus pares conectados están bajo 0,05. El promedio esconde a los pares que fallan.
