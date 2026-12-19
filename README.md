@@ -2,6 +2,52 @@
 
 Simulación del circuito de Heagy, Carroll y Pecora (1994) con 1 a 6 osciladores y en anillos grandes, en ngspice y con un programa propio, para compararla con las placas reales.
 
+> Todo lo que sigue sale de **simulaciones**. Todavía no hay mediciones de las placas reales en el repositorio. El significado de E/A, Rc, R4 y otras palabras está en el [glosario](#palabras-que-se-repiten--glosario).
+
+## Lo más importante
+
+**1. El mismo circuito puede terminar en varios estados, y la carga inicial de los condensadores elige en cuál (multiestabilidad).**
+Pasa también con componentes reales: con Rc = 50 MΩ, 68 de 75 placas sorteadas tienen más de un estado final. Con más osciladores hay más estados; con un acoplamiento más fuerte, menos.
+→ [Multiestabilidad](02_montecarlo_N1_a_N6/avances/multiestabilidad.md) · [Catálogo de patrones de N = 1 a 6](02_montecarlo_N1_a_N6/avances/patrones_carga_inicial.md)
+
+![Patrones finales de 2 a 6 osciladores](02_montecarlo_N1_a_N6/resultados/png/estados_iniciales/catalogo_patrones.png)
+
+*Cada dibujo es un estado final posible. Azul y naranja van a la misma frecuencia, pero hacen el pico alto en turnos distintos.*
+
+**2. Con más osciladores cuesta más mantenerlos juntos.**
+El Rc donde se pierde la frecuencia común baja de 46 MΩ (N = 2) a 20 MΩ (N = 6) y 11 MΩ (anillo de 20). N = 5 es más frágil que N = 6 porque su lazo va en un solo sentido.
+→ [R de quiebre según N](10_R_quiebre_segun_N/avances/README.md)
+
+![R de quiebre según N](10_R_quiebre_segun_N/resultados/png/r_quiebre_vs_N.png)
+
+**3. El offset de los opamps separa a los osciladores más que las resistencias al 1 %.**
+Con Rc = 2 MΩ el error E/A sube de 0,03 a 0,12, aunque todos siguen a la misma frecuencia. Cerca de la mitad es solo un corrimiento del nivel medio. Supone offsets de 5 mV; falta medir los de las placas.
+→ [Monte Carlo de opamps](02_montecarlo_N1_a_N6/avances/montecarlo_opamps.md)
+
+**4. Los pares que se sincronizan bien no arrastran a los demás.**
+Son pares con componentes parecidos. El promedio esconde a los que fallan, así que hay que mirar el peor par.
+→ [Pares sincronizados](02_montecarlo_N1_a_N6/avances/README.md#3-los-pares-sincronizados-dictan-el-comportamiento-19-12-2026)
+
+**5. R4 decide qué hace cada oscilador, y también cuánto importa la carga inicial.**
+Sobre unos 45 kΩ todos los picos son iguales; entre 38 y 45 kΩ se alternan uno alto y uno bajo; bajo 36,5 kΩ aparece caos por tramos. Desde 46 kΩ la carga inicial deja de importar para N = 2 a 5.
+→ [Barrido de R4](08_barrido_R4/avances/README.md) · [R4 y carga inicial](02_montecarlo_N1_a_N6/avances/README.md#4-efecto-de-r4-sobre-la-carga-inicial-19-12-2026) · [Espacio-tiempo](06_espacio_tiempo_barrido_R4/avances/README.md) · [Exponente de Lyapunov](03_exponente_lyapunov/avances/README.md)
+
+**6. Un oscilador puede quedar trabado, y dos trabados detienen al tercero.**
+Si parte con demasiada carga, sus opamps se saturan y deja de oscilar. Es una explicación posible, aún sin comprobar, de que tres osciladores no oscilen con Rc bajo en las placas.
+→ [Comparación con lo que mide RO](09_replicar_resultados_RO/avances/README.md)
+
+**7. Hay un programa propio miles de veces más rápido que ngspice, con casi los mismos resultados.**
+Coincide con ngspice en 29 de 30 anillos (N = 1 a 30). Esos 30 sumaron 13 horas de ngspice y 4 segundos con el programa propio. No sirve para osciladores trabados, porque no satura los opamps.
+→ [Nube contra PC](05_limite_ngspice_anillos/avances/nube_vs_pc.md) · [Límites de ngspice](05_limite_ngspice_anillos/avances/README.md)
+
+## Qué falta
+
+- Comparar con mediciones de las placas reales de RO.
+- Medir el offset de los TL082 y sortear también los condensadores.
+- Anillos de 31 a 50 en ngspice, para completar la comparación.
+
+## Carpetas
+
 Cada carpeta tiene cuatro partes:
 
 - `objetivos/`: qué se quiere lograr.
