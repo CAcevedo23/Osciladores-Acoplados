@@ -2,25 +2,28 @@
 
 ![R de quiebre](../resultados/png/r_quiebre_vs_N.png)
 
+> Cifras y tablas del 20-12-2026, con el [método propio corregido](../../05_limite_ngspice_anillos/avances/validacion_metodo_rapido.md#qué-se-le-corrigió-al-método).
+> Ninguna mediana cambió más de 3 %. La figura y las variantes de N = 5 son las anteriores.
+
 Resistencias al 1 %, R4 = 43 kΩ en todos **sin ajustar**, condensadores en 0 V, método propio. El quiebre es el Rc más alto con que todos los osciladores tienen la misma frecuencia (diferencia menor a 0,2 Hz).
 
 | N | Conexión | Placas | R de quiebre, mediana | 80 % de las placas |
 |---|---|---|---|---|
-| 2 | 1⇄2 | 200 | 46 MΩ | 15 a 252 MΩ |
-| 3 | todos con todos | 200 | 43 MΩ | 20 a 95 MΩ |
+| 2 | 1⇄2 | 200 | 46 MΩ | 15 a 248 MΩ |
+| 3 | todos con todos | 200 | 43 MΩ | 20 a 94 MΩ |
 | 4 | cuadrado | 200 | 30 MΩ | 16 a 63 MΩ |
-| 5 | lazo en un sentido y centro | 200 | 17 MΩ | 9 a 34 MΩ |
-| 6 | anillo | 200 | 20 MΩ | 13 a 33 MΩ |
+| 5 | lazo en un sentido y centro | 200 | 17 MΩ | 9 a 33 MΩ |
+| 6 | anillo | 200 | 20 MΩ | 12 a 34 MΩ |
 | 8 | anillo | 30 | 16 MΩ | 9 a 24 MΩ |
 | 10 | anillo | 30 | 14 MΩ | 10 a 20 MΩ |
-| 12 | anillo | 30 | 14 MΩ | 9 a 18 MΩ |
-| 15 | anillo | 30 | 13 MΩ | 9 a 17 MΩ |
-| 20 | anillo | 30 | 11 MΩ | 7 a 16 MΩ |
+| 12 | anillo | 30 | 14 MΩ | 9 a 19 MΩ |
+| 15 | anillo | 30 | 12 MΩ | 9 a 16 MΩ |
+| 20 | anillo | 30 | 11 MΩ | 7 a 17 MΩ |
 
 - **Con más osciladores el quiebre baja:** hace falta acoplar más fuerte. La excepción es N = 5, que queda por debajo de N = 6.
 - **Lo que manda es cuánto difieren las frecuencias propias (Δf).** Con N = 2, R_quiebre = 1/(2π C Δf), o sea unos 160 MΩ dividido por Δf en Hz. La fórmula sale del circuito, sin ajustar nada, y acierta con un error mediano de 2 %.
 - Con más osciladores es más probable que alguno se aleje del resto: la Δf mediana sube de 3,5 Hz (N = 2) a 9,8 Hz (N = 6) y 15 Hz (anillo de 20).
-- **Con Rc = 50 MΩ** siguen enganchadas el 45, 41, 19, 0 y 2 % de las placas (N = 2 a 6). **Con 5 MΩ, todas.**
+- **Con Rc = 50 MΩ** siguen enganchadas el 44, 41, 19, 0 y 2 % de las placas (N = 2 a 6). **Con 5 MΩ, todas.**
 
 ## ¿Por qué N = 5 es más frágil?
 

@@ -18,7 +18,11 @@ que iterar. Se integra con Runge-Kutta de orden 4 a paso fijo, muchas placas a l
 Las resistencias se leen del mismo netlist que escribe gen_ring.py: mismas placas Monte Carlo que en ngspice.
 
 El offset de los opamps se agrega con con_offsets().
-Que NO incluye: ancho de banda ni saturacion de los opamps. Por eso se contrasta contra ngspice.
+Desde el 19-12-2026 incluye el ancho de banda de los opamps y la carga almacenada del diodo, a primer orden y sin ajustar
+nada: los valores salen de models.lib. Baja la diferencia de frecuencia con ngspice de 0,33 % a menos de 0,01 % (con ngspice a
+paso fino, 2 us). ROSSLER_BANDA=0 vuelve a opamps infinitamente rapidos, como en los resultados anteriores a esa fecha.
+
+Que NO incluye: saturacion de los opamps. Por eso no sirve para osciladores trabados.
 """
 import ctypes, hashlib, os, re, shutil, subprocess, tempfile
 import numpy as np
@@ -53,17 +57,30 @@ static void f(int N,int G,const double*p,const long*J,const double*W,const doubl
   for(int i=0;i<N;i++){ const double*c=p+12*i; double x=s[3*i],y=s[3*i+1],z=s[3*i+2];
     double a=c[3]*x+c[4]*y; for(int g=0;g<G;g++) a+=W[i*G+g]*s[3*J[i*G+g]+1];
     d[3*i]=c[0]*x+c[1]*y+c[2]*z+c[10]; d[3*i+1]=a+c[11]; d[3*i+2]=c[5]*z+c[6]*om(c[7]+c[8]*x)-c[9]; } }
-void simula(int B,int N,int G,const double*p,const long*J,const double*W,double*S,long n,long n0,long cada,double dt,
+/* Con el ancho de banda de los opamps a primer orden: se calculan las derivadas ideales y con ellas el atraso de cada etapa.
+   e: (B, N, 15) = tinv c14 | gx tx | gy ty ts | gz tz | vtr tt cj vt | rg r11c */
+static double*Y0;
+#define F(a,b) (e?fb(N,G,pq,eq,J,Wq,a,b):f(N,G,pq,J,Wq,a,b))
+static void fb(int N,int G,const double*p,const double*e,const long*J,const double*W,const double*s,double*d){
+  double*w=Y0+3*N; for(int i=0;i<N;i++){ const double*c=p+12*i; double x=s[3*i],y=s[3*i+1],z=s[3*i+2]; w[i]=om(c[7]+c[8]*x);
+    double a=c[3]*x+c[4]*y; for(int g=0;g<G;g++) a+=W[i*G+g]*s[3*J[i*G+g]+1];
+    Y0[3*i]=c[0]*x+c[1]*y+c[2]*z+c[10]; Y0[3*i+1]=a+c[11]; Y0[3*i+2]=c[5]*z+c[6]*w[i]-c[9]; }
+  for(int i=0;i<N;i++){ const double*c=p+12*i,*q=e+15*i; double X=Y0[3*i],Y=Y0[3*i+1],Z=Y0[3*i+2],u=0; for(int g=0;g<G;g++) u+=W[i*G+g]*Y0[3*J[i*G+g]+1];
+    d[3*i]=X-q[2]*X-q[3]*(c[0]*X+c[1]*Y+c[2]*Z);
+    d[3*i+1]=Y-q[0]*(c[3]*X+q[1]*Y)-q[6]*u-q[4]*Y-q[5]*(c[3]*X+c[4]*Y+u);
+    double m=1/(1+w[i]),w1=w[i]*m*c[8]*X,I1=q[9]*w1,Q=q[10]*I1+q[11]*q[12]*c[8]*X*m,ng=q[13]*I1;
+    d[3*i+2]=Z+c[6]*(Q*m/q[9]-w[i]*m*ng/q[12])-ng*q[14]-q[7]*Z-q[8]*(c[5]*Z+c[6]*w1); } }
+void simula(int B,int N,int G,const double*p,const double*e,const long*J,const double*W,double*S,long n,long n0,long cada,double dt,
             const double*tab,long nt,double l0,double h,float*out){
-  T=tab;nT=nt;L0=l0;H=h; int m=3*N; double*k=malloc(5*m*sizeof(double)),*a=k,*b=k+m,*c=k+2*m,*d=k+3*m,*u=k+4*m;
-  for(int q=0;q<B;q++){ double*s=S+(long)q*m; const double*pq=p+(long)q*N*12,*Wq=W+(long)q*N*G; long r=0;
+  T=tab;nT=nt;L0=l0;H=h; int m=3*N; Y0=malloc(4*N*sizeof(double)); double*k=malloc(5*m*sizeof(double)),*a=k,*b=k+m,*c=k+2*m,*d=k+3*m,*u=k+4*m;
+  for(int q=0;q<B;q++){ double*s=S+(long)q*m; const double*pq=p+(long)q*N*12,*Wq=W+(long)q*N*G,*eq=e?e+(long)q*N*15:0; long r=0;
     for(long t=0;t<=n;t++){
       if(t>=n0&&(t-n0)%cada==0){ float*o=out+(r*B+q)*m; for(int i=0;i<m;i++)o[i]=(float)s[i]; r++; }
-      f(N,G,pq,J,Wq,s,a); for(int i=0;i<m;i++)u[i]=s[i]+dt/2*a[i];
-      f(N,G,pq,J,Wq,u,b); for(int i=0;i<m;i++)u[i]=s[i]+dt/2*b[i];
-      f(N,G,pq,J,Wq,u,c); for(int i=0;i<m;i++)u[i]=s[i]+dt*c[i];
-      f(N,G,pq,J,Wq,u,d); for(int i=0;i<m;i++)s[i]+=dt/6*(a[i]+2*b[i]+2*c[i]+d[i]); } }
-  free(k); }
+      F(s,a); for(int i=0;i<m;i++)u[i]=s[i]+dt/2*a[i];
+      F(u,b); for(int i=0;i<m;i++)u[i]=s[i]+dt/2*b[i];
+      F(u,c); for(int i=0;i<m;i++)u[i]=s[i]+dt*c[i];
+      F(u,d); for(int i=0;i<m;i++)s[i]+=dt/6*(a[i]+2*b[i]+2*c[i]+d[i]); } }
+  free(k); free(Y0); }
 """
 
 
@@ -72,7 +89,7 @@ def _compila():
     if not gcc or os.environ.get("ROSSLER_MOTOR") == "numpy":
         return None
     d = os.path.join(tempfile.gettempdir(), f"rossler_{os.getuid() if hasattr(os, 'getuid') else 0}"); os.makedirs(d, exist_ok=True)
-    so = os.path.join(d, hashlib.md5((C_FUENTE + "v2").encode()).hexdigest() + ".so")
+    so = os.path.join(d, hashlib.md5((C_FUENTE + "v3").encode()).hexdigest() + ".so")
     if not os.path.exists(so):
         c = f"{so}.{os.getpid()}"
         open(c + ".c", "w").write(C_FUENTE)
@@ -119,6 +136,22 @@ def leer_netlist(texto, N, Rc=None):
     return p, K
 
 
+WT = 282.8e-6 / 15e-12                             # GA/C2 del TL082 de models.lib: 3 MHz en rad/s
+RO = 150.0                                         # RO1; RO2 queda dentro del lazo que cierra C2
+TT, CJ = 20e-9, 4e-12                              # 1N4148: tiempo de transito y capacidad
+
+
+def banda(P, K, C):
+    """Coeficientes del atraso de cada opamp a primer orden en 1/WT (ver fb en C_FUENTE). Sin parametros ajustados."""
+    d = np.arange(K.shape[1]); Kd = -K[:, d, d]; n = (np.where(d[:, None] == d, 0, K) != 0).sum(2); R = {k: v for k, v in P.items()}; w = 1 / WT
+    lx, lz = 1 + RO * (1 / R["R5"] + 1 / (R["R8"] + R["R9"])), 1 + RO / R["R2"]
+    ly = 1 + RO * (1 / R["R4"] + 1 / R["R1"] + n / 1e3); li = 1 + RO * (1 / R["R7"] + 1 / R["R6"]); lg = 1 + RO * (1 / R["R11"] + 1 / R["R10"])
+    Rt = R["R8"] * R["R9"] / (R["R8"] + R["R9"]) + RS_D; Gc = np.where(n > 0, Kd / np.maximum(n, 1), 0)
+    gx = lx * w / C * (1 / R["R1"] + 1 / R["R2"] + 1 / R["R3"]); gy = ly * w / C * (1 / R["R7"] + 1 / R["R13"] + Gc); gz = lz * w / C * (1 / R["R11"] + 1 / R["R12"]); u = np.ones_like(gx)
+    return np.stack([li * w * (1 + R["R6"] / R["R5"] + R["R6"] / R["R4"]), R["R6"] / R["R4"] / R["R7"] / C, gx, lx * w, gy, ly * w, w * (2 * (1 + 2 * RO / 1e3) + (1 + n) * (1 + RO / 1e3 + RO / R["R7"])),
+                     gz, lz * w, VT / Rt, TT * u, CJ * u, VT * u, R["R10"] * lg * w, 1 / R["R11"] / C], -1).astype(float)
+
+
 def con_offsets(p, K, v):
     """Agrega la tension de offset de los opamps. v: diccionario con arreglos (N,) en volts:
     x, y, z (integradores), inv (inversor U8), dio (etapa del diodo U4), res (restadores, (N, vecinos)) y sum (sumador)."""
@@ -132,6 +165,9 @@ def con_offsets(p, K, v):
     q["oz"] = g("z") * (1 / p["R11"] + 1 / p["R12"])
     q["og"] = g("dio")
     return q, K
+
+
+BANDA = os.environ.get("ROSSLER_BANDA", "1") != "0"    # False: opamps infinitamente rapidos (como antes del 19-12-2026)
 
 
 def simular(placas, X0, T, dt=5e-6, guardar_desde=0.0, cada=2, C=1e-9):
@@ -157,6 +193,7 @@ def simular(placas, X0, T, dt=5e-6, guardar_desde=0.0, cada=2, C=1e-9):
     L1 = np.log(IS * Rt / VT) + IS * Rt / VT
     gz, g0 = P["R10"] / P["R11"] / C * VT / Rt, P["R10"] / P["R11"] / C * IS
     W = W / C
+    E = np.ascontiguousarray(banda(P, K, C)) if BANDA else None
     # tension de offset de cada opamp (con_offsets): corrientes constantes en cada integrador
     O = {k: P.get(k, 0.0) for k in ("ox", "oy", "oz", "og")}
     bx, by = O["ox"] / C, O["oy"] / C
@@ -170,14 +207,19 @@ def simular(placas, X0, T, dt=5e-6, guardar_desde=0.0, cada=2, C=1e-9):
         S = np.ascontiguousarray(np.array(X0, float)); M = (n - n0) // cada + 1
         out = np.empty((M, B, N, 3), np.float32); W = np.ascontiguousarray(W); J = np.ascontiguousarray(J.astype(ctypes.c_long))
         v = lambda q: q.ctypes.data_as(ctypes.c_void_p); L, D = ctypes.c_long, ctypes.c_double
-        _lib.simula(B, N, G, v(p), v(J), v(W), v(S), L(n), L(n0), L(cada), D(dt), v(_w), L(_w.size), D(_L0), D(_H), v(out))
+        _lib.simula(B, N, G, v(p), v(E) if BANDA else None, v(J), v(W), v(S), L(n), L(n0), L(cada), D(dt), v(_w), L(_w.size), D(_L0), D(_H), v(out))
         return (n0 + cada * np.arange(M)) * dt, out
 
     def f(x, y, z):
         dy = a21 * x + a22 * y + by
         for q in range(grado):
             dy = dy + W[:, :, q] * y[:, J[:, q]]
-        return a11 * x + a12 * y + a13 * z + bx, dy, a33 * z + gz * omega(L1 + div * x) - g0
+        w = omega(L1 + div * x); X, Y, Z = a11 * x + a12 * y + a13 * z + bx, dy, a33 * z + gz * w - g0
+        if not BANDA: return X, Y, Z
+        q = E.transpose(2, 0, 1); u = sum((W[:, :, k] * Y[:, J[:, k]] for k in range(grado)), 0 * Y)       # igual que fb en C_FUENTE
+        m = 1 / (1 + w); w1 = w * m * div * X; I1 = q[9] * w1; Q = q[10] * I1 + q[11] * q[12] * div * X * m; ng = q[13] * I1
+        return (X - q[2] * X - q[3] * (a11 * X + a12 * Y + a13 * Z), Y - q[0] * (a21 * X + q[1] * Y) - q[6] * u - q[4] * Y - q[5] * (a21 * X + a22 * Y + u),
+                Z + gz * (Q * m / q[9] - w * m * ng / q[12]) - ng * q[14] - q[7] * Z - q[8] * (a33 * Z + gz * w1))
 
     x, y, z = (np.array(X0[..., v], float) for v in range(3))
     sal, ts = [], []

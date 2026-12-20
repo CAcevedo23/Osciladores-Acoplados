@@ -8,6 +8,9 @@ miden los ultimos 0,1 s. N = 2 a 6 usa las conexiones de la carpeta 04 y N = 7 e
 
   python3 valida_rapido.py --reps 100 --salida validacion.csv        (si se corta, sigue donde quedo)
 
+Con --Rc 50 usa siempre ese Rc (Mohm), las placas con R4 ajustado de compara_arranques.py (N = 2 a 6) y 2 s por caso: las
+condiciones en que aparecen mas estados finales. --paso es el paso maximo de ngspice (10u el de siempre, 2u a 4u para arbitrar).
+
 Columnas: f (Hz, promedio), amp (V pico a pico de x, promedio), EA (por par conectado, separados por ;), deriva (Hz, mayor
 diferencia de frecuencia entre pares conectados) y segundos, con sufijo _ng (ngspice) y _ra (metodo rapido).
 """
@@ -21,6 +24,7 @@ import rossler_rapido as rr
 import compara_arranques as ca
 
 T, DESDE = 0.4, 0.3
+PASO = "10u"
 MODELOS = os.path.abspath(os.path.join(AQUI, "..", "..", "models.lib"))
 CAB = "N rep Rc_ohm R4_ohm f_ng f_ra amp_ng amp_ra EA_ng EA_ra deriva_ng deriva_ra seg_ng seg_ra".split()
 
@@ -28,7 +32,10 @@ CAB = "N rep Rc_ohm R4_ohm f_ng f_ra amp_ng amp_ra EA_ng EA_ra deriva_ng deriva_
 def pares(N): return [] if N == 1 else ca.PARES[N] if N <= 6 else [(i, i % N + 1) for i in range(1, N + 1)]
 
 
-def caso(N, k):
+def caso(N, k, Rc=None):
+    if Rc:                                                                     # placa k con R4 ajustado y Rc fijo, en Mohm
+        while ca.placa(N, k) is None: k += 1000
+        return ca.placa(N, k, f"{Rc}Meg")[0], Rc * 10 ** 6, "ajustado", np.random.default_rng([2027, N, k]).uniform(-0.3, 0.3, (N, 3))
     r = np.random.default_rng([2026, N, k]); Rc = float(np.exp(r.uniform(np.log(1e6), np.log(20e6)))); R4 = float(r.uniform(38e3, 50e3)); X0 = r.uniform(-0.3, 0.3, (N, 3))
     net = gen_ring.build(N, R4=f"{R4:.1f}", Rc=f"{Rc:.0f}", topology=ca.TOP[N] if 2 <= N <= 6 else "ring", tol=0.01, mc_seed=1000 * N + k, sweep="R4")
     return net, round(Rc), round(R4, 1), X0
@@ -39,7 +46,7 @@ def circuito(net, N, X0, raw_opts=True):
     for i in range(N):
         s, n = re.subn(rf"V\(x{i+1}\)=\S+ V\(y{i+1}\)=\S+ V\(z{i+1}\)=\S+", "V(x%d)=%.12g V(y%d)=%.12g V(z%d)=%.12g" % (i + 1, X0[i, 0], i + 1, X0[i, 1], i + 1, X0[i, 2]), s); assert n == 1
     v = " ".join(f"v({c}{i+1})" for i in range(N) for c in "xyz")
-    return s + f"\n.include {MODELOS}\n.tran 20u {T} {DESDE} 10u\n.save {v}\n.options klu\n.end\n"
+    return s + f"\n.include {MODELOS}\n.tran 20u {T} {DESDE} {PASO}\n.save {v}\n.options klu\n.end\n"
 
 
 def lee_raw(f, N):
@@ -57,7 +64,9 @@ def mide(t, X, N):
 
 
 def tarea(a):
-    N, k, ng = a; net, Rc, R4, X0 = caso(N, k)
+    global T, DESDE, PASO
+    N, k, ng, fijo, PASO = a; net, Rc, R4, X0 = caso(N, k, fijo)
+    if fijo: T, DESDE = 2.0, 1.9
     with tempfile.TemporaryDirectory() as d:
         c, r = os.path.join(d, "c.cir"), os.path.join(d, "c.raw"); open(c, "w", encoding="utf-8").write(circuito(net, N, X0)); t0 = time.time()
         p = subprocess.run([ng, "-b", "-r", r, c], capture_output=True, text=True); sn = time.time() - t0
@@ -70,10 +79,10 @@ def tarea(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--salida", default="validacion.csv"); ap.add_argument("--reps", type=int, default=100)
-    ap.add_argument("--N", type=int, nargs="+", default=list(range(1, 11))); ap.add_argument("--nucleos", type=int, default=2); ap.add_argument("--ngspice", default="ngspice"); a = ap.parse_args()
+    ap.add_argument("--N", type=int, nargs="+", default=list(range(1, 11))); ap.add_argument("--Rc", type=int, help="fijo, en Mohm"); ap.add_argument("--paso", default="10u"); ap.add_argument("--nucleos", type=int, default=2); ap.add_argument("--ngspice", default="ngspice"); a = ap.parse_args()
     hecho = set()
     if os.path.exists(a.salida): hecho = {(int(r["N"]), int(r["rep"])) for r in csv.DictReader(open(a.salida))}
-    L = [(N, k, a.ngspice) for k in range(1, a.reps + 1) for N in a.N if (N, k) not in hecho]; nuevo = not hecho
+    L = [(N, k, a.ngspice, a.Rc, a.paso) for k in range(1, a.reps + 1) for N in a.N if (N, k) not in hecho]; nuevo = not hecho
     with open(a.salida, "a", newline="") as f, Pool(a.nucleos) as p:
         w = csv.writer(f)
         if nuevo: w.writerow(CAB)

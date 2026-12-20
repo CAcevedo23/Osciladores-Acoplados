@@ -1,48 +1,87 @@
-# ¿Se puede confiar en el método rápido? 300 comparaciones con ngspice (19-12-2026)
+# ¿Se puede confiar en el método rápido? (20-12-2026)
 
-30 circuitos por cada N de 1 a 10, cada uno simulado en ngspice y en el método propio (`rossler_rapido.py`), los dos en la nube. En cada caso se sortean las resistencias (1 %), R4 (38 a 50 kΩ), Rc (1 a 20 MΩ) y la carga inicial (±0,3 V). Se simulan 0,4 s y se miden los últimos 0,1 s. N = 2 a 6 usa las conexiones de la carpeta 04 y N = 7 a 10, anillos.
+El método propio (`rossler_rapido.py`) se comparó con ngspice en **350 circuitos sorteados**: 300 de N = 1 a 10 con Rc de 1 a 20 MΩ, y 50 de N = 2 a 6 con Rc = 50 MΩ. La primera comparación mostró qué le faltaba al método; se corrigió y se repitió todo.
 
 Un caso **coincide** si el E/A de todos sus pares conectados difiere en menos de 0,02.
 
+## Qué se le corrigió al método
+
+Suponía opamps infinitamente rápidos. Ahora incluye, a primer orden, el retraso de cada opamp (3 MHz, el valor de `models.lib`) y la carga que guarda el diodo. **No se ajustó ningún número a mano.**
+
+| | Antes | Corregido |
+|---|---|---|
+| Diferencia de frecuencia con ngspice (mediana de 300) | 3,8 Hz | 0,3 Hz |
+| Diferencia de frecuencia con ngspice a paso fino (24 casos, mediana) | | 0,07 Hz |
+| Coinciden, N = 1 a 7 | 209 de 210 | 206 de 210 |
+| Coinciden, N = 8 a 10 | 69 de 90 | 76 de 90 |
+| Coinciden a 50 MΩ, N = 2 a 6 | 35 de 50 | 42 de 50 |
+
+Con `ROSSLER_BANDA=0` corre la versión anterior.
+
+## 300 circuitos, Rc de 1 a 20 MΩ
+
 ![Validación](../resultados/png/validacion/validacion.png)
+
+30 por cada N. Se sortean las resistencias (1 %), R4 (38 a 50 kΩ), Rc y la carga inicial (±0,3 V). Se simulan 0,4 s y se miden los últimos 0,1 s. N = 2 a 6 usa las conexiones de la carpeta 04 y N = 7 a 10, anillos.
 
 | N | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Coinciden, de 30 | 30 | 30 | 30 | 30 | 29 | 30 | 30 | 26 | 24 | 19 |
-| Diferencia de E/A, mediana | – | 0,0005 | 0,0008 | 0,0004 | 0,002 | 0,001 | 0,0009 | 0,001 | 0,002 | 0,006 |
+| Coinciden, de 30 | 30 | 29 | 30 | 30 | 28 | 29 | 30 | 26 | 27 | 23 |
+| Diferencia de E/A, mediana | – | 0,0002 | 0,0002 | 0,0002 | 0,0005 | 0,0005 | 0,0002 | 0,0007 | 0,001 | 0,004 |
 | Segundos de ngspice | 1,1 | 4,0 | 6,4 | 8,8 | 11 | 15 | 20 | 27 | 35 | 43 |
-| Segundos del método rápido | 0,003 | 0,005 | 0,005 | 0,005 | 0,006 | 0,007 | 0,007 | 0,008 | 0,009 | 0,010 |
 
-(Con N = 1 no hay pares: se comparan frecuencia y amplitud.)
+El método propio tarda menos de 0,05 s en cada uno. Para la pregunta "¿E/A promedio bajo 0,05?", los dos responden igual en 269 de 270 casos.
 
-## Qué dio
+## ngspice también se equivoca
 
-- **Hasta N = 7 se puede usar caso a caso:** coinciden 209 de 210. El único distinto, en N = 5, difiere en 0,03.
-- **De N = 8 a 10 coinciden 69 de 90.** Los distintos se juntan donde el acoplamiento es débil: 14 de 21 casos con Rc de 10 a 20 MΩ, contra 7 de 69 con menos de 10 MΩ.
-- **La frecuencia sale siempre corrida lo mismo:** entre 3,5 y 4,0 Hz más alta hasta N = 7 (0,33 %). Falta el ancho de banda de los opamps.
-- **La amplitud de x difiere 0,03 %** (mediana).
-- **Para la pregunta "¿E/A promedio bajo 0,05?"** los dos responden igual en 267 de 270 casos.
+ngspice avanza con un paso de hasta 10 µs. En 24 casos dudosos se repitió con un paso de 2 µs y tolerancia 100 veces más estricta, como árbitro:
 
-## ¿Por qué no coinciden los 22 distintos?
+- **En los 7 que comparten frecuencia, el método corregido coincide con el árbitro en los 7.** El método anterior coincidía en 2 y ngspice con el paso de siempre, en 4.
+- En N = 5 (repetición 19), N = 8 (18) y N = 10 (6), ngspice con 10 µs terminaba en **otro estado final**.
+- Los otros 17 no comparten frecuencia o recién se están enganchando. Ahí el E/A cambia a cada momento y ninguno de los tres coincide siempre.
 
-Se repitió cada uno moviendo la carga inicial **1 mV**:
+## Con Rc = 50 MΩ
 
-- **En 12 de los 22, ngspice o el método rápido tampoco se repite a sí mismo.** El arranque está en un borde entre dos estados finales y cualquier diferencia mínima decide. En 22 casos de control que sí coincidían, eso pasó solo en 2.
-- **En los otros 10 el borde no lo explica.** Ocho se simularon 1,6 s: en tres la diferencia desapareció, en otros tres quedó entre 0,02 y 0,04, uno va suelto (sin frecuencia común) y en uno sigue grande (0,20).
-- **Ese último es una diferencia real entre los dos métodos** (N = 10, repetición 20, R4 = 39,9 kΩ, Rc = 3,7 MΩ): los dos llegan a un estado fijo, pero distinto. No se buscó la causa.
+Es donde hay más estados finales. 10 placas por N, con R4 ajustado, 2 s por caso, ngspice con paso de 4 µs:
+
+| N | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| Coinciden, de 10 | 10 | 10 | 10 | 5 | 7 |
+
+De los 8 distintos: tres parten en un borde entre dos estados (1 mV en la carga inicial cambia el final); dos difieren solo en 0,02 y 0,04; uno todavía se está moviendo. Los otros dos terminan en estados distintos, y el árbitro le dio la razón una vez a cada método.
 
 ## Cómo usarlo
 
-- **N = 1 a 7:** sirve para casos sueltos y para estadística.
-- **N = 8 o más con Rc de 10 MΩ o más:** sirve para ver la tendencia, pero un caso particular hay que confirmarlo en ngspice.
-- Los anillos de N = 1 a 30 de [nube contra PC](nube_vs_pc.md) coinciden mejor (29 de 30) que estos. Tienen componentes idénticos y 4 s de simulación, o sea, son un caso más fácil.
+- **N = 1 a 4:** sirve para casos sueltos y para estadística, en todo el rango probado.
+- **N = 5 y 6:** igual hasta 20 MΩ. A 50 MΩ, para estadística; un caso particular hay que confirmarlo en ngspice.
+- **N = 8 o más:** para estadística y tendencias. Los que comparten frecuencia coinciden casi siempre; los sueltos, no.
+- En ngspice, si importa en qué estado termina un caso, conviene un paso de 2 a 4 µs.
 
-**Límites:** no prueba Rc sobre 20 MΩ, R4 bajo 38 kΩ (caos) ni osciladores trabados.
+**Límites:** no se probó R4 bajo 38 kΩ (caos), ni más de N = 10 con componentes sorteados. No sirve para osciladores trabados, porque no satura los opamps.
+
+## ¿Qué cambió en los otros resultados?
+
+Se repitieron los ocho experimentos hechos con el método propio. **Ninguna conclusión cambia:**
+
+| Experimento | Mayor cambio |
+|---|---|
+| R de quiebre (carpeta 10) | medianas, menos de 3 % |
+| Pares sincronizados | E/A, 0,002 |
+| Patrones según la carga inicial | 1 a 2 puntos |
+| Cargados o descargados | 4 a 5 puntos |
+| Barrido de R4 (carpeta 08) | 0,1 a 0,2 kΩ en los bordes; 4 puntos en las redes |
+| Multiestabilidad | de 75 placas, 3 más con varios estados |
+| Opamps | 3 puntos |
+| **R4 y carga inicial** | **19 puntos, en 34 kΩ con 2 MΩ (caos)**; hasta 12 con 50 MΩ |
+
+## Tablas y programas
+
+En `resultados/csv/validacion/`: `validacion.csv` (corregido), `validacion_version_anterior.csv`, `validacion_50M.csv`, `arbitro_paso_fino.csv`. `sensibilidad.csv` y `largo.csv` son de la versión anterior.
 
 ```
 cd 01_programas_python/experimentos
 python3 valida_rapido.py --reps 30 --salida validacion.csv
-python3 valida_sensibilidad.py validacion.csv
+python3 valida_rapido.py --N 2 3 4 5 6 --reps 10 --Rc 50 --paso 4u --salida validacion_50M.csv
 ```
 
 Los circuitos no se guardan: el programa los arma con su semilla (N, repetición) y salen siempre iguales.

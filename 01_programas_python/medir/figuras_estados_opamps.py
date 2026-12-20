@@ -37,7 +37,8 @@ def mapa(tabla, salida):
 def catalogo(tabla, salida):
     pos = {2: [(-.6, 0), (.6, 0)], 3: [(0, .8), (-.75, -.5), (.75, -.5)], 4: [(-.6, .6), (.6, .6), (-.6, -.6), (.6, -.6)], 5: [(-.7, .7), (.7, .7), (-.7, -.7), (.7, -.7), (0, .1)],
            6: [(np.sin(-k * np.pi / 3) * .9, np.cos(k * np.pi / 3) * .9) for k in range(6)]}
-    c = pd.read_csv(tabla, dtype={"patron": str}); fig, axs = plt.subplots(5, 9, figsize=(7.2, 6.1)); fig.subplots_adjust(left=.065, right=.995, top=.9, bottom=.06, hspace=.8, wspace=.05)
+    c = pd.read_csv(tabla, dtype={"patron": str}); n_ = c.groupby(["N", "Rc_Mohm", "patron"]).patron.transform("size"); c = c[n_ >= 5];   # sin los raros (menos de 5 en 1000)
+    fig, axs = plt.subplots(5, 9, figsize=(7.2, 6.1)); fig.subplots_adjust(left=.065, right=.995, top=.9, bottom=.06, hspace=.8, wspace=.05)
     for r, N in enumerate(range(2, 7)):
         x = c[c.N == N]; p50, p20 = (x[x.Rc_Mohm == v].patron.value_counts(normalize=True) * 100 for v in (50, 20)); L = list((p20 if N == 5 else p50).index)
         L = ["juntos"] + [q for q in L if q not in ("juntos", "onda")] + (["onda"] if "onda" in L else [])
@@ -62,7 +63,7 @@ def catalogo(tabla, salida):
 def opamps(d, quiebre, salida):
     u, s, R, Q = (pd.read_csv(os.path.join(d, f"opamps_{n}.csv")) for n in ("N1", "sensibilidad", "redes", "quiebre"))
     fig, ax = plt.subplots(2, 2, figsize=(7.2, 5)); fig.subplots_adjust(hspace=.55, wspace=.34, left=.09, right=.98, top=.93, bottom=.1)
-    for v, c, l in (("resistencias", AZ, "resistencias al 1 %"), ("opamps", NA, "offset de opamps")): ax[0, 0].hist(u[u.variante == v].f_Hz - 3.7, np.linspace(1124, 1159, 36), histtype="step", lw=1.6, color=c, ls="-" if c == AZ else "--", label=l)
+    for v, c, l in (("resistencias", AZ, "resistencias al 1 %"), ("opamps", NA, "offset de opamps")): ax[0, 0].hist(u[u.variante == v].f_Hz, np.linspace(1124, 1159, 36), histtype="step", lw=1.6, color=c, ls="-" if c == AZ else "--", label=l)
     ax[0, 0].set(xlabel="Frecuencia de un oscilador (Hz)", ylabel="Osciladores de 500", ylim=(0, 90), title="La frecuencia se mueve casi igual")
     n = {"x": "integrador x", "y": "integrador y", "z": "integrador z", "inv": "inversor (U8)", "dio": "etapa del diodo"}
     y = sorted(((s[(s.opamp == k) & (s.offset_V > 0)].f_Hz.iloc[0] - s.f_Hz[0], l) for k, l in n.items()), key=lambda q: abs(q[0]))

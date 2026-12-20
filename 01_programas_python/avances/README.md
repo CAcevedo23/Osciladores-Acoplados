@@ -7,6 +7,7 @@
 | `compara_arranques.py` | Monte Carlo con condensadores cargados o descargados |
 | `arranques_vs_R4.py` | Lo mismo para varios valores de R4 |
 | `compara_ic.py` | ngspice con y sin condiciones iniciales fijas |
+| `figuras_arranques.py` | Figuras de cargados o descargados, y de R4 con carga inicial |
 | `estados_iniciales.py` | Patrón final según la carga inicial, N = 1 a 6 |
 | `valida_rapido.py`, `valida_sensibilidad.py`, `figura_validacion.py` | Cientos de circuitos al azar en ngspice y en el método propio |
 | `multiestabilidad.py`, `figura_multiestabilidad.py` | Cuántos estados finales tiene una misma placa |

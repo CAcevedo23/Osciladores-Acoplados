@@ -37,14 +37,14 @@ Si parte con demasiada carga, sus opamps se saturan y deja de oscilar. Con tres 
 → [Osciladores trabados y barrido de Rc](09_replicar_resultados_RO/avances/README.md)
 
 **7. Hay un programa propio miles de veces más rápido que ngspice, con casi los mismos resultados.**
-En 300 circuitos al azar coincide con ngspice en 209 de 210 hasta N = 7, y en 69 de 90 de N = 8 a 10, donde falla sobre todo con acoplamiento débil. No sirve para osciladores trabados, porque no satura los opamps.
-→ [Validación con 300 comparaciones](05_limite_ngspice_anillos/avances/validacion_metodo_rapido.md) · [Nube contra PC](05_limite_ngspice_anillos/avances/nube_vs_pc.md) · [Límites de ngspice](05_limite_ngspice_anillos/avances/README.md)
+En 350 circuitos al azar coincide con ngspice en 206 de 210 hasta N = 7, en 76 de 90 de N = 8 a 10, y en 42 de 50 con Rc = 50 MΩ. En varios de los distintos el que fallaba era ngspice, por su paso de tiempo. No sirve para osciladores trabados, porque no satura los opamps.
+→ [Validación con 350 comparaciones](05_limite_ngspice_anillos/avances/validacion_metodo_rapido.md) · [Nube contra PC](05_limite_ngspice_anillos/avances/nube_vs_pc.md) · [Límites de ngspice](05_limite_ngspice_anillos/avances/README.md)
 
 ## Qué falta
 
 - Sortear también los condensadores.
 - Calcular el exponente de Lyapunov a lo largo del barrido de R4.
-- Anillos de 31 a 50 en ngspice, para completar la comparación.
+- Anillos de 41 a 50 en ngspice, para completar la comparación.
 
 ## Carpetas
 

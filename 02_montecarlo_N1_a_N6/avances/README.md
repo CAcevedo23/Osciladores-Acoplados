@@ -1,5 +1,7 @@
 # Simulaciones y avances
 
+> Cifras del 20-12-2026, con el [método propio corregido](../../05_limite_ngspice_anillos/avances/validacion_metodo_rapido.md#qué-se-le-corrigió-al-método).
+
 ## 1. Condensadores cargados o descargados (19-12-2026)
 
 ![Arranques](../resultados/png/carga_inicial/arranques.png)
@@ -8,21 +10,21 @@
 
 | Rc | N | Descargados (0 V) | Cargados nº 1 (0,05 a 0,15 V) | Cargados al azar (±0,3 V) |
 |---|---|---|---|---|
-| 2 MΩ | 2 | 72 / 72 | 72 / 72 | 72 / 72 |
-| 2 MΩ | 3 | 88 / 64 | 88 / 64 | 88 / 64 |
-| 2 MΩ | 4 | 89 / 44 | 89 / 44 | 89 / 44 |
-| 2 MΩ | 5 | 86 / 22 | 86 / 23 | 86 / 22 |
-| 2 MΩ | 6 | 94 / 24 | 94 / 24 | 87 / 22 |
+| 2 MΩ | 2 | 74 / 74 | 74 / 74 | 74 / 74 |
+| 2 MΩ | 3 | 88 / 66 | 88 / 66 | 88 / 66 |
+| 2 MΩ | 4 | 90 / 46 | 90 / 46 | 90 / 46 |
+| 2 MΩ | 5 | 87 / 26 | 87 / 26 | 87 / 26 |
+| 2 MΩ | 6 | 94 / 26 | 94 / 26 | 87 / 24 |
 | 10 MΩ | 2 | 50 / 50 | 50 / 50 | 50 / 50 |
-| 10 MΩ | 3 | 46 / 23 | 46 / 23 | 46 / 23 |
-| 10 MΩ | 4 | 38 / 10 | 38 / 10 | 38 / 10 |
-| 10 MΩ | 5 | 24 / 2 | 21 / 2 | 22 / 2 |
-| 10 MΩ | 6 | 32 / 1 | 29 / 1 | 26 / 1 |
-| 50 MΩ | 2 | 46 / 46 | 46 / 46 | 26 / 26 |
-| 50 MΩ | 3 | 31 / 16 | 23 / 12 | 14 / 6 |
-| 50 MΩ | 4 | 23 / 6 | 24 / 6 | 4 / 0 |
-| 50 MΩ | 5 | 14 / 2 | 1 / 0 | 0 / 0 |
-| 50 MΩ | 6 | 14 / 1 | 2 / 0 | 1 / 0 |
+| 10 MΩ | 3 | 47 / 24 | 47 / 24 | 47 / 24 |
+| 10 MΩ | 4 | 40 / 11 | 40 / 11 | 40 / 11 |
+| 10 MΩ | 5 | 24 / 3 | 21 / 3 | 22 / 2 |
+| 10 MΩ | 6 | 34 / 1 | 31 / 1 | 28 / 1 |
+| 50 MΩ | 2 | 46 / 46 | 46 / 46 | 28 / 28 |
+| 50 MΩ | 3 | 34 / 18 | 24 / 12 | 14 / 6 |
+| 50 MΩ | 4 | 26 / 6 | 26 / 6 | 5 / 0 |
+| 50 MΩ | 5 | 12 / 1 | 0 / 0 | 1 / 0 |
+| 50 MΩ | 6 | 15 / 1 | 2 / 0 | 1 / 0 |
 
 - **Hasta 5 MΩ da casi lo mismo partir cargado o descargado.** El acoplamiento borra el estado inicial. La excepción es N = 6 al azar: en 7 % de las placas (14 de 199 a 2 MΩ) se forma una onda que da la vuelta al anillo (ver punto 4).
 - **Desde 10 MΩ (N = 5 y 6) o 20 MΩ (todos) el arranque pesa**, y a 50 MΩ decide en casi todas las placas de N = 5 y 6.
@@ -51,8 +53,8 @@
 
 **No.** Con Rc = 2 MΩ, tres pruebas dan lo mismo:
 
-1. **Cambiar el mejor par no arregla al peor.** Con otros dos osciladores en el lugar del mejor par, el error del peor queda casi igual (correlación 0,91 a 0,94). De las placas de N = 6 que fallaban, 81 de 87 siguen fallando. Cambiando el peor par, siguen fallando solo 23 de 87.
-2. **La frecuencia común la fijan todos por igual.** Es el promedio de las frecuencias propias de todos los osciladores, con un error de 0,10 a 0,13 Hz. Con solo las del mejor par el error es de 2,2 a 2,9 Hz.
+1. **Cambiar el mejor par no arregla al peor.** Con otros dos osciladores en el lugar del mejor par, el error del peor queda casi igual (correlación 0,91 a 0,94). De las placas de N = 6 que fallaban, 81 de 86 siguen fallando. Cambiando el peor par, siguen fallando solo 23 de 86.
+2. **La frecuencia común la fijan todos por igual.** Es el promedio de las frecuencias propias de todos los osciladores, con un error de 0,10 a 0,12 Hz. Con solo las del mejor par el error es de 2,2 a 2,9 Hz.
 3. **Cada par trae su propio error.** Simulado solo, un par tiene casi el mismo error que dentro de la red (correlación 0,90 a 0,997).
 
 Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los demás. Por eso el promedio engaña y hay que mirar el peor par.
@@ -66,9 +68,10 @@ Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los
 100 placas por punto, Rc = 2, 10 y 50 MΩ, programa `arranques_vs_R4.py`.
 
 - **Desde 46 kΩ la carga inicial deja de importar** para N = 2 a 5, incluso con 50 MΩ: todos los picos son iguales y no pueden quedar al revés.
-- **Entre 40 y 44 kΩ importa mucho con 50 MΩ:** partiendo de 0 V se sincroniza el 94 % o más; al azar, entre 2 y 76 % según N.
-- **En 45 kΩ**, justo donde cambia de dos picos a uno, sincroniza entre 50 y 65 % casi sin importar el arranque.
-- **En 34 y 37 kΩ con 50 MΩ** falla casi todo, también desde 0 V.
+- **Entre 40 y 44 kΩ importa mucho con 50 MΩ:** partiendo de 0 V se sincroniza el 94 % o más; al azar, entre 2 y 69 % según N.
+- **En 45 kΩ**, justo donde cambia de dos picos a uno, sincroniza entre 53 y 69 % casi sin importar el arranque.
+- **En 34 y 37 kΩ con 50 MΩ** falla casi todo, también desde 0 V (lo mejor es 40 %, con N = 2 y 37 kΩ).
+- **En 34 kΩ con 2 MΩ** sincronizan 65, 62, 60, 35 y 46 % (N = 2 a 6, desde 0 V). Es zona de caos y la cifra más sensible al método: antes de corregirlo daba 75, 75, 70, 54 y 64 %.
 - **N = 6 tiene otro estado:** una onda con 60° entre vecinos que da una vuelta al anillo. Aparece en 4 a 11 % de las placas al azar, con R4 de 43 y 48 kΩ, y no depende de los picos al revés.
 
 ![Onda](../resultados/png/carga_inicial/onda_anillo_6.png)
@@ -83,7 +86,7 @@ Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los
 
 - Los estados finales son pocos y cada uno tiene su E/A: 2 patrones para N = 2 y 3, 4 para N = 4, 16 más una onda para N = 5, y 8 más una onda para N = 6. La carga inicial solo elige cuál.
 - Un oscilador al revés que está solo se corrige al acoplar más fuerte; un bloque de vecinos al revés aguanta más.
-- Simular cada oscilador solo ya predice con 50 MΩ si un par quedará al revés, en 82 a 93 % de los casos.
+- Simular cada oscilador solo ya predice con 50 MΩ si un par quedará al revés, en 82 a 94 % de los casos.
 
 [Detalle, mapa de N = 1 y tablas](patrones_carga_inicial.md)
 
@@ -124,6 +127,8 @@ python3 compara_arranques.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv
 python3 compara_ic.py --salida ../../02_montecarlo_N1_a_N6/circuitos/cir/condiciones_iniciales --correr
 python3 pares_dominantes.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/pares
 python3 estados_iniciales.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/estados_iniciales
+python3 arranques_vs_R4.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/carga_inicial
+python3 ../medir/figuras_arranques.py ../../02_montecarlo_N1_a_N6/resultados/csv/carga_inicial --salida ../../02_montecarlo_N1_a_N6/resultados/png/carga_inicial
 python3 mc_opamps.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/opamps
 python3 multiestabilidad.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/multiestabilidad
 ```
