@@ -13,6 +13,8 @@
 | `multiestabilidad.py`, `figura_multiestabilidad.py` | Cuántos estados finales tiene una misma placa |
 | `mc_opamps.py` | Monte Carlo del offset de los opamps |
 | `figuras_estados_opamps.py` | Figuras de los dos anteriores |
+| `mc_condensadores.py` | Monte Carlo de los condensadores (1 a 10 %) |
+| `figura_condensadores.py` | Figura del anterior |
 | `compara_anillos.py`, `nube_vs_pc.py` | Anillos de ngspice contra el método propio, y PC contra nube |
 | `pares_dominantes.py` | Prueba si los pares sincronizados mandan sobre el resto |
 | `r_quiebre.py` | Rc en que se pierde la sincronía, por placa y por N |

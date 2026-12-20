@@ -110,14 +110,21 @@ Un par bien sincronizado es un par con resistencias parecidas; no arrastra a los
 
 [Detalle y tablas](multiestabilidad.md)
 
-## 8. Antes
+## 8. Monte Carlo de los condensadores (20-12-2026)
+
+![Monte Carlo de condensadores](../resultados/png/condensadores/condensadores.png)
+
+- **Condensadores al 1 % equivalen a resistencias al 1 %.** Desde 2 % pesan más, y al 5 % la frecuencia de un oscilador se dispersa 14,8 Hz (resistencias al 1 %: 4,0 Hz).
+- Los de x e y mandan la frecuencia (−6,7 y −5,4 Hz por +1 %); el de z casi no.
+- El R de quiebre baja unas 5 veces al pasar de 1 a 5 %: con N = 6, de 28 a 6 MΩ.
+- Ajustar R4 iguala las frecuencias hasta 2 %; con 5 % ya no alcanza.
+
+[Detalle y tablas](montecarlo_condensadores.md)
+
+## 9. Antes
 
 - [Monte Carlo a 50 MΩ](10_montecarlo.md): sin ajustar R4, casi ninguna placa se sincroniza.
 - [Monte Carlo a 2 MΩ, 200 placas](sincronizacion_Rc_2M.md): pasan por peor par 72, 64, 45, 24 y 25 % (N = 2 a 6).
-
-## Qué falta
-
-- Sortear también los condensadores.
 
 ## Cómo repetirlo
 
@@ -131,4 +138,5 @@ python3 arranques_vs_R4.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/c
 python3 ../medir/figuras_arranques.py ../../02_montecarlo_N1_a_N6/resultados/csv/carga_inicial --salida ../../02_montecarlo_N1_a_N6/resultados/png/carga_inicial
 python3 mc_opamps.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/opamps
 python3 multiestabilidad.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/multiestabilidad
+python3 mc_condensadores.py --salida ../../02_montecarlo_N1_a_N6/resultados/csv/condensadores
 ```

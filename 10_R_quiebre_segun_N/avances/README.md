@@ -44,7 +44,7 @@ Resistencias al 1 %, R4 = 43 kΩ en todos **sin ajustar**, condensadores en 0 V,
 
 - "Quiebre" es perder la frecuencia común. Estar sincronizado con E/A < 0,05 exige un Rc bastante menor (carpeta 02).
 - Si se ajusta R4 para igualar frecuencias, el quiebre sube mucho: estos valores son para placas sin ajustar.
-- Solo se sortean resistencias. La tolerancia de los condensadores reales suele ser mayor que 1 % y bajaría el quiebre.
+- Solo se sortean resistencias. Con condensadores al 5 % el quiebre baja unas 5 veces ([Monte Carlo de condensadores](../../02_montecarlo_N1_a_N6/avances/montecarlo_condensadores.md#r-de-quiebre)).
 
 ```
 python3 r_quiebre.py --validar

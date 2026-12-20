@@ -59,7 +59,7 @@ static void f(int N,int G,const double*p,const long*J,const double*W,const doubl
     d[3*i]=c[0]*x+c[1]*y+c[2]*z+c[10]; d[3*i+1]=a+c[11]; d[3*i+2]=c[5]*z+c[6]*om(c[7]+c[8]*x)-c[9]; } }
 /* Con el ancho de banda de los opamps a primer orden: se calculan las derivadas ideales y con ellas el atraso de cada etapa.
    e: (B, N, 15) = tinv c14 | gx tx | gy ty ts | gz tz | vtr tt cj vt | rg r11c */
-static double*Y0;
+static __thread double*Y0;
 #define F(a,b) (e?fb(N,G,pq,eq,J,Wq,a,b):f(N,G,pq,J,Wq,a,b))
 static void fb(int N,int G,const double*p,const double*e,const long*J,const double*W,const double*s,double*d){
   double*w=Y0+3*N; for(int i=0;i<N;i++){ const double*c=p+12*i; double x=s[3*i],y=s[3*i+1],z=s[3*i+2]; w[i]=om(c[7]+c[8]*x);
@@ -89,7 +89,7 @@ def _compila():
     if not gcc or os.environ.get("ROSSLER_MOTOR") == "numpy":
         return None
     d = os.path.join(tempfile.gettempdir(), f"rossler_{os.getuid() if hasattr(os, 'getuid') else 0}"); os.makedirs(d, exist_ok=True)
-    so = os.path.join(d, hashlib.md5((C_FUENTE + "v3").encode()).hexdigest() + ".so")
+    so = os.path.join(d, hashlib.md5((C_FUENTE + "v4").encode()).hexdigest() + ".so")
     if not os.path.exists(so):
         c = f"{so}.{os.getpid()}"
         open(c + ".c", "w").write(C_FUENTE)
