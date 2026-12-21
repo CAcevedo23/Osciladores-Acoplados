@@ -16,6 +16,6 @@
 - Hasta N = 7 coinciden 206 de 210; de N = 8 a 10, 76 de 90; a 50 MΩ con N = 2 a 6, 42 de 50. En varios de los distintos el que fallaba era ngspice, por su paso de 10 µs. [Detalle y figura](validacion_metodo_rapido.md).
 
 **Nube contra PC, 20-12-2026**
-- ngspice da lo mismo en el PC y en la nube (N = 1 a 6), y el método propio coincide con ngspice en 39 de 40 anillos. El distinto, N = 3, parte justo en un borde del mapa de carga inicial. [Detalle y figura](nube_vs_pc.md).
+- ngspice da lo mismo en el PC y en la nube (N = 1 a 6), y el método propio coincide con ngspice en 49 de 50 anillos. El distinto, N = 3, parte justo en un borde del mapa de carga inicial. [Detalle y figura](nube_vs_pc.md).
 
 Detalle: [límites de ngspice](11_limites_ngspice.md), [anillos de 1 a 50](09_anillos_N1_50.md), [anillo de 800](anillo_N800.md), [análisis espacio-temporal](02_anillos_espacio_temporal.md).
