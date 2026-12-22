@@ -371,6 +371,7 @@ FIX_ADD = {
 }
 COUPLER_PARTS = {1: ["U_coupler1", "R1_coupler1", "R2_coupler1", "R3_coupler1", "R4_coupler1", "R5_coupler1"],
                  2: ["U_coupler2", "R1_coupler2", "R2_coupler2", "R3_coupler2", "R4_coupler2", "R5_coupler2"]}
+DY_RESTADOR = 320              # alto de un restador: el 3 y el 4 son copias del 2, mas abajo
 SUM_PARTS = ["U_sum", "R1_sum", "R_coupling"]
 PINS = {"res": [(16, 16), (16, 96)], "cap": [(16, 0), (16, 64)], "diode": [(16, 0), (16, 64)],
         "voltage": [(0, 16), (0, 96)], "opamp": [(-32, 80), (-32, 48), (0, 32), (0, 96), (32, 64)]}
@@ -476,6 +477,8 @@ def cell(i, nb, R4, Rc, coupler, opamp):
                            f"SYMATTR InstName R3_coupler{k}_osc{i}", "SYMATTR Value 1k"])
             blocks += [[w] for w in ws]
     blocks = [b for b in blocks if inst(b) not in drop]
+    if len(nb) > 2:
+        blocks += restadores_extra(blocks, nb, i)
     blocks = prune(blocks)
     # valores y modelo
     out = []
@@ -492,6 +495,28 @@ def cell(i, nb, R4, Rc, coupler, opamp):
         out.append(b)
     # etiquetas en las entradas de los integradores (para el .ic)
     out += [[f"FLAG 688 -160 nx_{i}"], [f"FLAG 688 208 ny_{i}"], [f"FLAG 688 544 nz_{i}"]]
+    return out
+
+
+def restadores_extra(blocks, nb, i):
+    """Restadores 3, 4, ... para redes con mas de dos vecinos (6b): copias del 2, unidas a las mismas dos barras
+    verticales (y propia, x = -496, y entrada del sumador, x = -48)."""
+    barras = {"WIRE -496 432 -496 112", "WIRE -48 448 -48 128"}
+    partes = {p + f"_osc{i}" for p in COUPLER_PARTS[2]}
+    def es_del_2(b):
+        t = b[0].split()
+        if t[0] == "SYMBOL": return inst(b) in partes
+        if t[0] == "WIRE": return b[0] not in barras and max(int(t[1]), int(t[3])) <= -48 and min(int(t[2]), int(t[4])) >= 352
+        return t[0] in ("FLAG", "IOPIN") and int(t[1]) <= -240 and int(t[2]) >= 416
+    base, out = [b for b in blocks if es_del_2(b)], []
+    for k in range(3, len(nb) + 1):
+        d = (k - 2) * DY_RESTADOR
+        for b in shift(base, 0, d):
+            b = [l.replace("coupler2_", f"coupler{k}_") for l in b]
+            if b[0].startswith("FLAG") and b[0].endswith(f" y{nb[1]}"):
+                b[0] = b[0].rsplit(" ", 1)[0] + f" y{nb[k - 1]}"
+            out.append(b)
+        out += [[f"WIRE -496 {432 + d} -496 {432 + d - DY_RESTADOR}"], [f"WIRE -48 {448 + d} -48 {448 + d - DY_RESTADOR}"]]
     return out
 
 
@@ -517,6 +542,8 @@ def build(N, R4="43k", Rc="50Meg", topology="ring", coupler="fixed", tstop="1", 
     r4_uniform = len(set(R4s)) == 1
     cols = 1 if N == 1 else (2 if N <= 4 else 3)
     blocks = []
+    nmax = max(len(neighbors(i, N, topology)) for i in range(1, N + 1))
+    DY = globals()["DY"] + max(0, nmax - 2) * DY_RESTADOR
     for i in range(1, N + 1):
         r, c = divmod(i - 1, cols)
         R4v = "{R4val}" if r4_uniform else R4s[i - 1]
@@ -568,9 +595,6 @@ def main():
     ap.add_argument("--title", default=None)
     ap.add_argument("-o", "--out", required=True)
     a = ap.parse_args()
-    nmax = max(len(neighbors(i, a.N, a.topology)) for i in range(1, a.N + 1))
-    if nmax > 2:
-        sys.exit("La celda dibujada tiene 2 restadores: cada oscilador puede recibir de 2 vecinos como máximo")
     txt = build(a.N, a.R4, a.Rc, a.topology, a.coupler, a.tstop, a.tstart, a.tmax, seed=a.seed,
                 opamp=a.opamp, step=a.step, title=a.title, vcc=a.vcc)
     txt.encode("ascii")

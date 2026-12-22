@@ -46,7 +46,7 @@ En 350 circuitos al azar coincide con ngspice en 206 de 210 hasta N = 7, en 76 d
 
 ## Qué falta
 
-- Calcular el exponente de Lyapunov a lo largo del barrido de R4.
+- ~~Calcular el exponente de Lyapunov a lo largo del barrido de R4.~~ Listo: [cuándo hay caos](03_exponente_lyapunov/avances/04_cuando_hay_caos.md).
 
 ## Carpetas
 
